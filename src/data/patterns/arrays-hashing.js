@@ -4,68 +4,73 @@ export const arraysHashing = {
     id: 'arrays-hashing',
     name: 'Arrays & Hashing',
     cheatSheet: {
-      summary: 'Arrays and Hashing provide constant-time O(1) lookups and linear-time traversals by combining contiguous memory indexing with hash-based key-value tables.',
+      videoUrl: 'https://www.youtube.com/watch?v=bGw2-Pdg_78',
+      summary: 'Using HashSets and HashMaps optimizes common interview problems by storing state information for instant O(1) lookups, reducing time complexity from O(n²) to O(n).',
       sections: [
         {
-          title: 'Common Use Cases',
+          title: 'When to Apply (Core Cues)',
           items: [
             {
-              label: 'Frequency Counting',
-              text: 'Count element occurrences to solve anagrams, frequency thresholds, or character distributions.'
+              label: 'Finding Duplicates',
+              text: 'Use a HashSet to track seen elements and verify uniqueness instantly in average O(1) time.'
             },
             {
-              label: 'Target Complement Search',
-              text: 'Find pair values matching target sum in one pass by storing seen values in a HashMap or HashSet.'
+              label: 'Counting Frequencies',
+              text: 'Use a HashMap to count element occurrences for anagrams, thresholds, and character distributions.'
             },
             {
-              label: 'Uniqueness and Duplicates',
-              text: 'Verify set membership or duplicate items instantly in average O(1) time.'
+              label: 'Tracking State',
+              text: 'Store visited items, matrix coordinates, or cumulative prefix sums to avoid rescanning.'
             },
             {
-              label: 'Prefix and Suffix Accumulation',
-              text: 'Precompute running totals or products to answer range queries without nested loops.'
+              label: 'Avoiding Brute Force',
+              text: 'Replace nested O(n²) pair or subset searches with a single linear O(n) pass using a lookup table.'
             }
           ]
         },
         {
-          title: 'Key Strategies',
+          title: 'Key Problem Applications',
+          items: [
+            {
+              label: 'Two Sum (Unsorted)',
+              text: 'Store scanned numbers in a HashMap and check if target - current complement exists.'
+            },
+            {
+              label: 'Valid Sudoku',
+              text: 'Use HashSets to verify that numbers 1-9 do not duplicate in any row, column, or 3×3 sub-box.'
+            },
+            {
+              label: 'Zero Stripping',
+              text: 'Use HashSets to record row and column indices that contain zeros before modifying the matrix.'
+            },
+            {
+              label: 'Longest Consecutive Sequence',
+              text: 'Use a HashSet to check for sequence starts (num - 1 absent) and build the consecutive chain in O(n).'
+            },
+            {
+              label: 'Valid Anagrams',
+              text: 'Count character frequencies with a HashMap or fixed array and verify both strings match.'
+            }
+          ]
+        },
+        {
+          title: 'Key Optimization Strategies',
           items: [
             {
               label: 'Direct Index Array',
-              text: 'Use fixed integer arrays like int[26] for lowercase letters to avoid HashMap hashing overhead.'
+              text: 'Use fixed int[26] arrays for lowercase characters to eliminate HashMap hashing overhead.'
             },
             {
-              label: 'Hash Map with Canonical Keys',
-              text: 'Sort strings or build character frequency signatures to group equivalent items like anagrams.'
+              label: 'Canonical Keys',
+              text: 'Sort strings or build frequency strings to group equivalent items like Group Anagrams.'
             },
             {
-              label: 'Prefix Sum Difference',
-              text: 'Store cumulative prefix sums in a HashMap to count subarrays summing up to target k.'
+              label: 'Prefix Sum Lookup',
+              text: 'Store running prefix sums in a HashMap to count subarrays that sum up to target k in O(n).'
             },
             {
-              label: 'Bucket Sort on Frequencies',
-              text: 'Use frequency as an array index from 0 to N to extract top-K items in O(n) linear time.'
-            }
-          ]
-        },
-        {
-          title: 'How to Identify When to Apply',
-          items: [
-            {
-              label: 'Repeated Lookups',
-              text: 'You are repeatedly searching an array for an item or target difference.'
-            },
-            {
-              label: 'Nested Loop Optimization',
-              text: 'An O(n²) pair search can be reduced to O(n) by checking previous entries in a hash table.'
-            },
-            {
-              label: 'Unordered Identity Questions',
-              text: 'The problem asks about counts, frequencies, or permutations where order does not matter.'
-            },
-            {
-              label: 'Constant Time Access',
-              text: 'You need instant O(1) index access or element verification.'
+              label: 'Bucket Sort by Frequency',
+              text: 'Use frequency counts as indices in a bucket array to extract Top K frequent items in O(n).'
             }
           ]
         }
