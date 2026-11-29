@@ -10,7 +10,7 @@ export const backtracking = {
       difficulty: 'Medium',
       leetcodeUrl: 'https://leetcode.com/problems/subsets/description/',
       image: null,
-      definition: 'Given an integer array nums of unique elements, return all possible subsets (the power set). The solution set must not contain duplicate subsets. Return the solution in any order.',
+      definition: 'Given an integer array nums of unique elements, return all possible subsets (the power set).',
       examples: [
         {
           input: 'nums = [1,2,3]',
@@ -62,7 +62,7 @@ export const backtracking = {
       difficulty: 'Medium',
       leetcodeUrl: 'https://leetcode.com/problems/combination-sum/description/',
       image: null,
-      definition: 'Given an array of distinct integers candidates and a target integer target, return a list of all unique combinations of candidates where the chosen numbers sum to target. You may return the combinations in any order. The same number may be chosen from candidates an unlimited number of times. Two combinations are unique if the frequency of at least one of the chosen numbers is different.',
+      definition: 'Given distinct integers candidates and a target, return all unique combinations where candidates sum to target (candidates can be reused).',
       examples: [
         {
           input: 'candidates = [2,3,6,7], target = 7',
@@ -126,7 +126,7 @@ export const backtracking = {
       difficulty: 'Medium',
       leetcodeUrl: 'https://leetcode.com/problems/combination-sum-ii/description/',
       image: null,
-      definition: 'Given a collection of candidate numbers (candidates) and a target number (target), find all unique combinations in candidates where the candidate numbers sum to target. Each number in candidates may only be used once in the combination. The solution set must not contain duplicate combinations.',
+      definition: 'Given candidates with duplicates and a target, find all unique combinations that sum to target (each number used at most once).',
       examples: [
         {
           input: 'candidates = [10,1,2,7,6,1,5], target = 8',
@@ -250,7 +250,7 @@ export const backtracking = {
       difficulty: 'Medium',
       leetcodeUrl: 'https://leetcode.com/problems/subsets-ii/description/',
       image: null,
-      definition: 'Given an integer array nums that may contain duplicates, return all possible subsets (the power set). The solution set must not contain duplicate subsets. Return the solution in any order.',
+      definition: 'Given an integer array nums that may contain duplicates, return all possible unique subsets.',
       examples: [
         {
           input: 'nums = [1,2,2]',
@@ -300,7 +300,7 @@ export const backtracking = {
       difficulty: 'Medium',
       leetcodeUrl: 'https://leetcode.com/problems/letter-combinations-of-a-phone-number/description/',
       image: null,
-      definition: 'Given a string containing digits from 2-9 inclusive, return all possible letter combinations that the number could represent. Return the answer in any order. A mapping of digits to letters is just like on telephone buttons.',
+      definition: 'Given a digit string from 2-9, return all possible letter combinations that the number could represent on a phone keypad.',
       examples: [
         {
           input: 'digits = "23"',
@@ -473,7 +473,7 @@ export const backtracking = {
       difficulty: 'Medium',
       leetcodeUrl: 'https://leetcode.com/problems/word-search/description/',
       image: null,
-      definition: 'Given an m x n grid of characters board and a string word, return true if word exists in the grid. The word can be constructed from letters of sequentially adjacent cells, where adjacent cells are horizontally or vertically neighboring. The same letter cell may not be used more than once.',
+      definition: 'Given an m x n grid of characters and a word, return true if the word can be formed by sequentially adjacent cells.',
       examples: [
         {
           input: 'board = [["A","B","C","E"],["S","F","C","S"],["A","D","E","E"]], word = "ABCCED"',
@@ -546,7 +546,7 @@ export const backtracking = {
       difficulty: 'Hard',
       leetcodeUrl: 'https://leetcode.com/problems/n-queens/description/',
       image: null,
-      definition: 'The n-queens puzzle is the problem of placing n queens on an n x n chessboard such that no two queens attack each other. Given an integer n, return all distinct solutions to the n-queens puzzle. You may return the answer in any order. Each solution contains a distinct board configuration of the n-queens placement, where "Q" and "." both indicate a queen and an empty space, respectively.',
+      definition: 'Place n queens on an n x n chessboard such that no two queens attack each other, and return all distinct board configurations.',
       examples: [
         {
           input: 'n = 4',

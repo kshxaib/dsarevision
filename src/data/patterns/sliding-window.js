@@ -70,7 +70,7 @@ export const slidingWindow = {
         title: 'Best Time to Buy and Sell Stock',
         difficulty: 'Easy',
         leetcodeUrl: 'https://leetcode.com/problems/best-time-to-buy-and-sell-stock/description/',
-        definition: 'You are given an array prices where prices[i] is the price of a given stock on the ith day. You want to maximize your profit by choosing a single day to buy one stock and choosing a different day in the future to sell that stock. Return the maximum profit you can achieve from this transaction. If you cannot achieve any profit, return 0.',
+        definition: 'Given an array prices where prices[i] is stock price on day i, return the maximum profit achievable by buying on one day and selling on a future day.',
         examples: [
           { input: 'prices = [7,1,5,3,6,4]', output: '5', explanation: 'Buy on day 2 (price = 1) and sell on day 5 (price = 6), profit = 6-1 = 5.' },
           { input: 'prices = [7,6,4,3,1]', output: '0', explanation: 'In this case, no transactions are done and the max profit = 0.' }
@@ -236,7 +236,7 @@ export const slidingWindow = {
         title: 'Longest Repeating Character Replacement',
         difficulty: 'Medium',
         leetcodeUrl: 'https://leetcode.com/problems/longest-repeating-character-replacement/description/',
-        definition: 'You are given a string s and an integer k. You can choose any character of the string and change it to any other uppercase English character at most k times. Return the length of the longest substring containing the same letter you can get after performing the above operations.',
+        definition: 'Given a string s and integer k, return the length of the longest substring with identical characters after changing at most k characters.',
         examples: [
           { input: 's = "ABAB", k = 2', output: '4', explanation: 'Replace the two \'A\'s with \'B\'s or vice versa to get "BBBB" or "AAAA".' },
           { input: 's = "AABABBA", k = 1', output: '4', explanation: 'Replace the one \'B\' in the middle to form "AABA" or "ABBB". The substring "AABA" has length 4.' }
@@ -336,7 +336,7 @@ export const slidingWindow = {
         title: 'Permutation in String',
         difficulty: 'Medium',
         leetcodeUrl: 'https://leetcode.com/problems/permutation-in-string/description/',
-        definition: 'Given two strings s1 and s2, return true if s2 contains a permutation of s1, or false otherwise. In other words, return true if one of s1\'s permutations is the substring of s2.',
+        definition: 'Given two strings s1 and s2, return true if s2 contains a permutation of s1 as a substring.',
         examples: [
           { input: 's1 = "ab", s2 = "eidbaooo"', output: 'true', explanation: 's2 contains one permutation of s1 ("ba").' },
           { input: 's1 = "ab", s2 = "eidboaoo"', output: 'false', explanation: 'None of s1\'s permutations ("ab", "ba") exist as a substring in s2.' }
@@ -444,7 +444,7 @@ export const slidingWindow = {
         title: 'Minimum Window Substring',
         difficulty: 'Hard',
         leetcodeUrl: 'https://leetcode.com/problems/minimum-window-substring/description/',
-        definition: 'Given two strings s and t of lengths m and n respectively, return the minimum window substring of s such that every character in t (including duplicates) is included in the window. If there is no such substring, return the empty string "".',
+        definition: 'Given strings s and t, return the minimum window substring of s that contains every character in t, or return \'\' if none exists.',
         examples: [
           { input: 's = "ADOBECODEBANC", t = "ABC"', output: '"BANC"', explanation: 'The minimum window substring "BANC" includes \'A\', \'B\', and \'C\' from string t.' },
           { input: 's = "a", t = "a"', output: '"a"', explanation: 'The entire string s is the minimum window.' },
@@ -586,7 +586,7 @@ export const slidingWindow = {
         title: 'Sliding Window Maximum',
         difficulty: 'Hard',
         leetcodeUrl: 'https://leetcode.com/problems/sliding-window-maximum/description/',
-        definition: 'You are given an array of integers nums, there is a sliding window of size k which is moving from the very left of the array to the very right. You can only see the k numbers in the window. Each time the sliding window moves right by one position. Return the max sliding window.',
+        definition: 'Given an integer array nums and a sliding window of size k, return the maximum element in the window at each step.',
         examples: [
           { input: 'nums = [1,3,-1,-3,5,3,6,7], k = 3', output: '[3,3,5,5,6,7]', explanation: 'Window positions and max:\n[1  3  -1] -3  5  3  6  7 -> 3\n 1 [3  -1  -3] 5  3  6  7 -> 3\n 1  3 [-1  -3  5] 3  6  7 -> 5\n 1  3  -1 [-3  5  3] 6  7 -> 5\n 1  3  -1  -3 [5  3  6] 7 -> 6\n 1  3  -1  -3  5 [3  6  7] -> 7' },
           { input: 'nums = [1], k = 1', output: '[1]' }

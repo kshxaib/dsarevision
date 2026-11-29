@@ -70,7 +70,7 @@ export const stack = {
         title: 'Valid Parentheses',
         difficulty: 'Easy',
         leetcodeUrl: 'https://leetcode.com/problems/valid-parentheses/description/',
-        definition: 'Given a string s containing just the characters "(", ")", "{", "}", "[" and "]", determine if the input string is valid. An input string is valid if open brackets are closed by the same type of brackets, in the correct order, and every close bracket has a corresponding open bracket.',
+        definition: "Given a string containing brackets '(', ')', '{', '}', '[', ']', return true if all brackets close in the correct order.",
         examples: [
           { input: 's = "()"', output: 'true' },
           { input: 's = "()[]{}"', output: 'true' },
@@ -153,7 +153,7 @@ export const stack = {
         title: 'Min Stack',
         difficulty: 'Medium',
         leetcodeUrl: 'https://leetcode.com/problems/min-stack/description/',
-        definition: 'Design a stack that supports push, pop, top, and retrieving the minimum element in constant time O(1). Implement the MinStack class with push(val), pop(), top(), and getMin() methods.',
+        definition: 'Design a stack that supports push, pop, top, and retrieving the minimum element in O(1) time.',
         examples: [
           {
             input: '["MinStack","push","push","push","getMin","pop","top","getMin"]\n[[],[-2],[0],[-3],[],[],[],[]]',
@@ -256,7 +256,7 @@ export const stack = {
         title: 'Evaluate Reverse Polish Notation',
         difficulty: 'Medium',
         leetcodeUrl: 'https://leetcode.com/problems/evaluate-reverse-polish-notation/description/',
-        definition: 'You are given an array of strings tokens that represents an arithmetic expression in a Reverse Polish Notation. Evaluate the expression and return an integer that represents the value of the expression. Valid operators are "+", "-", "*", and "/". Each operand may be an integer or another expression.',
+        definition: "Evaluate the value of an arithmetic expression given in Reverse Polish Notation (postfix) using operators '+', '-', '*', and '/'.",
         examples: [
           { input: 'tokens = ["2","1","+","3","*"]', output: '9', explanation: '((2 + 1) * 3) = 9' },
           { input: 'tokens = ["4","13","5","/","+"]', output: '6', explanation: '(4 + (13 / 5)) = 6' },
@@ -315,7 +315,7 @@ export const stack = {
         title: 'Daily Temperatures',
         difficulty: 'Medium',
         leetcodeUrl: 'https://leetcode.com/problems/daily-temperatures/description/',
-        definition: 'Given an array of integers temperatures represents the daily temperatures, return an array answer such that answer[i] is the number of days you have to wait after the ith day to get a warmer temperature. If there is no future day for which this is possible, keep answer[i] == 0 instead.',
+        definition: 'Given daily temperatures, return an array where answer[i] is the number of days until a warmer temperature, or 0 if none.',
         examples: [
           { input: 'temperatures = [73,74,75,71,69,72,76,73]', output: '[1,1,4,2,1,1,0,0]' },
           { input: 'temperatures = [30,40,50,60]', output: '[1,1,1,0]' },
@@ -400,7 +400,7 @@ export const stack = {
         title: 'Car Fleet',
         difficulty: 'Medium',
         leetcodeUrl: 'https://leetcode.com/problems/car-fleet/description/',
-        definition: 'There are n cars at given miles away from the starting mile 0, traveling to reach the mile target. You are given two integer arrays position and speed, both of size n. A car fleet is some non-empty set of cars driving at the same position and same speed. Return the number of car fleets that will arrive at the destination.',
+        definition: 'Given n cars with positions and speeds along a one-lane road to target mile, return the number of car fleets that arrive at the destination.',
         examples: [
           { input: 'target = 12, position = [10,8,0,5,3], speed = [2,4,1,1,3]', output: '3', explanation: 'The cars starting at 10 (speed 2) and 8 (speed 4) become a fleet, meeting each other at 12. The fleet arrives at target (time 1).\nThe car starting at 0 (speed 1) does not catch up to any other car, so it is a fleet by itself (time 12).\nThe cars starting at 5 (speed 1) and 3 (speed 3) become a fleet, meeting each other at 6. The fleet moves at speed 1 until it reaches target (time 7).' },
           { input: 'target = 10, position = [3], speed = [3]', output: '1' },
@@ -497,7 +497,7 @@ export const stack = {
         title: 'Largest Rectangle In Histogram',
         difficulty: 'Hard',
         leetcodeUrl: 'https://leetcode.com/problems/largest-rectangle-in-histogram/description/',
-        definition: 'Given an array of integers heights representing the histogram\'s bar height where the width of each bar is 1, return the area of the largest rectangle in the histogram.',
+        definition: 'Given an array of bar heights representing a histogram, return the area of the largest rectangle that can be formed.',
         examples: [
           { input: 'heights = [2,1,5,6,2,3]', output: '10', explanation: 'The largest rectangle has area = 10 units (formed by heights 5 and 6 with min height 5 and width 2).' },
           { input: 'heights = [2,4]', output: '4' }

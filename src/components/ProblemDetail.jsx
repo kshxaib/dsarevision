@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { ArrowLeft, Copy, CheckCircle2, Link as LinkIcon, Check, ChevronDown } from 'lucide-react';
+import { ArrowLeft, Copy, CheckCircle2, Link as LinkIcon, Check, ChevronDown, ExternalLink } from 'lucide-react';
 import Editor from '@monaco-editor/react';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';

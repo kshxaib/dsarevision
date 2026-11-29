@@ -9,7 +9,7 @@ export const heapPriorityQueue = {
         title: 'Kth Largest Element in an Array',
         difficulty: 'Medium',
         leetcodeUrl: 'https://leetcode.com/problems/kth-largest-element-in-an-array/description/',
-        definition: 'Given an integer array nums and an integer k, return the kth largest element in the array. Note that it is the kth largest element in the sorted order, not the kth distinct element. Can you solve it without sorting?',
+        definition: 'Given an integer array nums and integer k, return the kth largest element in the array.',
         examples: [
           {
             input: 'nums = [3,2,1,5,6,4], k = 2',
@@ -63,7 +63,7 @@ export const heapPriorityQueue = {
         difficulty: 'Easy',
         leetcodeUrl: 'https://leetcode.com/problems/last-stone-weight/description/',
         youtubeUrl: 'https://www.youtube.com/watch?v=8txOQt0ZwTg',
-        definition: 'You are given an array of integers stones where stones[i] is the weight of the ith stone. We play a game with the stones. On each turn, we choose the heaviest two stones with weights x and y with x <= y. If x == y, both stones are destroyed. If x != y, the stone of weight x is destroyed, and the stone of weight y has new weight y - x. At the end of the game, there is at most one stone left. Return the weight of the last remaining stone. If there are no stones left, return 0.',
+        definition: 'Simulate smashing the two heaviest stones together until at most one stone remains, and return its weight.',
         examples: [
           {
             input: 'stones = [2,7,4,1,8,1]',
@@ -117,7 +117,7 @@ export const heapPriorityQueue = {
         difficulty: 'Medium',
         leetcodeUrl: 'https://leetcode.com/problems/k-closest-points-to-origin/description/',
         youtubeUrl: 'https://www.youtube.com/watch?v=rI2EBUEMfTk',
-        definition: 'Given an array of points where points[i] = [xi, yi] represents a point on the X-Y plane and an integer k, return the k closest points to the origin (0, 0). The distance between two points on the X-Y plane is the Euclidean distance (i.e., √(x1 - x2)² + (y1 - y2)²). You may return the answer in any order.',
+        definition: 'Given points on an X-Y plane, return the k closest points to the origin (0, 0) based on Euclidean distance.',
         examples: [
           {
             input: 'points = [[1,3],[-2,2]], k = 1',
@@ -168,7 +168,7 @@ export const heapPriorityQueue = {
         title: 'Kth Largest Element in a Stream',
         difficulty: 'Easy',
         leetcodeUrl: 'https://leetcode.com/problems/kth-largest-element-in-a-stream/description/',
-        definition: 'Design a class to find the kth largest element in a stream. Note that it is the kth largest element in the sorted order, not the kth distinct element. Implement the KthLargest class:\n• KthLargest(int k, int[] nums) Initializes the object with the integer k and the stream of integers nums.\n• int add(int val) Appends the integer val to the stream and returns the element representing the kth largest element in the stream.',
+        definition: 'Design a class that dynamically maintains and returns the kth largest element in a stream of numbers.',
         examples: [
           {
             input: '["KthLargest", "add", "add", "add", "add", "add"]\n[[3, [4, 5, 8, 2]], [3], [5], [10], [9], [4]]',
@@ -222,7 +222,7 @@ export const heapPriorityQueue = {
         difficulty: 'Medium',
         leetcodeUrl: 'https://leetcode.com/problems/task-scheduler/description/',
         youtubeUrl: 'https://www.youtube.com/watch?v=rYh-Kkbzsnw',
-        definition: 'Given a characters array tasks, representing the tasks a CPU needs to do, where each letter represents a different task. Tasks could be done in any order. Each task is done in one unit of time. For each unit of time, the CPU could complete either one task or just be idle. However, there is a non-negative integer n that represents the cooldown period between two same tasks, meaning there must be at least n units of time between any two identical tasks. Return the least number of units of time that the CPU will take to finish all the given tasks.',
+        definition: 'Given CPU tasks and cooldown period n between identical tasks, return the minimum CPU intervals needed to complete all tasks.',
         examples: [
           {
             input: 'tasks = ["A","A","A","B","B","B"], n = 2',
@@ -295,7 +295,7 @@ export const heapPriorityQueue = {
         title: 'Find Median from Data Stream',
         difficulty: 'Hard',
         leetcodeUrl: 'https://leetcode.com/problems/find-median-from-data-stream/description/',
-        definition: 'The median is the middle value in an ordered integer list. If the size of the list is even, there is no middle value, and the median is the mean of the two middle values. Implement the MedianFinder class:\n• MedianFinder() initializes the MedianFinder object.\n• void addNum(int num) adds the integer num from the data stream to the data structure.\n• double findMedian() returns the median of all elements so far. Answers within 10⁻⁵ of the actual answer will be accepted.',
+        definition: 'Design a data structure that efficiently inserts integers and finds the running median of all numbers added so far.',
         examples: [
           {
             input: '["MedianFinder", "addNum", "addNum", "findMedian", "addNum", "findMedian"]\n[[], [1], [2], [], [3], []]',
@@ -351,7 +351,7 @@ export const heapPriorityQueue = {
         difficulty: 'Medium',
         leetcodeUrl: 'https://leetcode.com/problems/design-twitter/description/',
         youtubeUrl: 'https://www.youtube.com/watch?v=tH051S6aM5M',
-        definition: 'Design a simplified version of Twitter where users can post tweets, follow/unfollow another user, and see the 10 most recent tweets in the user\'s news feed. Implement the Twitter class:\n• Twitter() Initializes your twitter object.\n• void postTweet(int userId, int tweetId) Composes a new tweet with ID tweetId by the user userId.\n• List<Integer> getNewsFeed(int userId) Retrieves the 10 most recent tweet IDs in the user\'s news feed. Each item must be posted by users who the user followed or by the user themself, ordered from most recent to least recent.\n• void follow(int followerId, int followeeId) The user with ID followerId started following the user with ID followeeId.\n• void unfollow(int followerId, int followeeId) The user with ID followerId started unfollowing the user with ID followeeId.',
+        definition: 'Design a simplified Twitter service supporting postTweet, getNewsFeed (10 most recent), follow, and unfollow operations.',
         examples: [
           {
             input: '["Twitter", "postTweet", "getNewsFeed", "follow", "postTweet", "getNewsFeed", "unfollow", "getNewsFeed"]\n[[], [1, 5], [1], [1, 2], [2, 6], [1], [1, 2], [1]]',

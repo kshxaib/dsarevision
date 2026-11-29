@@ -94,7 +94,7 @@ export const linkedList = {
         title: 'Merge Two Sorted Lists',
         difficulty: 'Easy',
         leetcodeUrl: 'https://leetcode.com/problems/merge-two-sorted-lists/description/',
-        definition: 'You are given the heads of two sorted linked lists list1 and list2. Merge the two lists into one sorted list. The list should be made by splicing together the nodes of the first two lists. Return the head of the merged linked list.',
+        definition: 'Merge two sorted linked lists into one sorted list by splicing the nodes together.',
         examples: [
           { input: 'list1 = [1,2,4], list2 = [1,3,4]', output: '[1,1,2,3,4,4]' },
           { input: 'list1 = [], list2 = []', output: '[]' },
@@ -209,7 +209,7 @@ export const linkedList = {
         title: 'Linked List Cycle',
         difficulty: 'Easy',
         leetcodeUrl: 'https://leetcode.com/problems/linked-list-cycle/description/',
-        definition: 'Given head, the head of a linked list, determine if the linked list has a cycle in it. There is a cycle in a linked list if there is some node in the list that can be reached again by continuously following the next pointer. Return true if there is a cycle in the linked list. Otherwise, return false.',
+        definition: 'Given the head of a linked list, return true if there is a cycle in the list; otherwise return false.',
         examples: [
           { input: 'head = [3,2,0,-4], pos = 1', output: 'true', explanation: 'There is a cycle in the linked list, where the tail connects to the 1st node (0-indexed).' },
           { input: 'head = [1,2], pos = 0', output: 'true', explanation: 'There is a cycle in the linked list, where the tail connects to the 0th node.' },
@@ -382,7 +382,7 @@ export const linkedList = {
         title: 'Reorder List',
         difficulty: 'Medium',
         leetcodeUrl: 'https://leetcode.com/problems/reorder-list/description/',
-        definition: 'You are given the head of a singly linked-list: L0 → L1 → … → Ln - 1 → Ln. Reorder the list to be on the following form: L0 → Ln → L1 → Ln - 1 → L2 → Ln - 2 → … You may not modify the values in the list\'s nodes. Only nodes themselves may be changed.',
+        definition: 'Reorder a linked list to L0 -> Ln -> L1 -> Ln-1 -> L2 -> Ln-2 -> ... in-place without altering node values.',
         examples: [
           { input: 'head = [1,2,3,4]', output: '[1,4,2,3]' },
           { input: 'head = [1,2,3,4,5]', output: '[1,5,2,4,3]' }
@@ -502,7 +502,7 @@ export const linkedList = {
         title: 'Add Two Numbers',
         difficulty: 'Medium',
         leetcodeUrl: 'https://leetcode.com/problems/add-two-numbers/description/',
-        definition: 'You are given two non-empty linked lists representing two non-negative integers. The digits are stored in reverse order, and each of their nodes contains a single digit. Add the two numbers and return the sum as a linked list.',
+        definition: 'Given two non-empty linked lists representing non-negative integers in reverse order, add them and return the sum as a linked list.',
         examples: [
           { input: 'l1 = [2,4,3], l2 = [5,6,4]', output: '[7,0,8]', explanation: '342 + 465 = 807.' },
           { input: 'l1 = [0], l2 = [0]', output: '[0]' },
@@ -561,7 +561,7 @@ export const linkedList = {
         title: 'Find the Duplicate Number',
         difficulty: 'Medium',
         leetcodeUrl: 'https://leetcode.com/problems/find-the-duplicate-number/description/',
-        definition: 'Given an array of integers nums containing n + 1 integers where each integer is in the range [1, n] inclusive. There is only one repeated number in nums, return this repeated number. You must solve the problem without modifying the array nums and using only constant extra space.',
+        definition: 'Given an array of n + 1 integers where each integer is in range [1, n], find the repeated number in O(1) extra space.',
         examples: [
           { input: 'nums = [1,3,4,2,2]', output: '2' },
           { input: 'nums = [3,1,3,4,2]', output: '3' },
@@ -609,7 +609,7 @@ export const linkedList = {
         title: 'Copy List with Random Pointer',
         difficulty: 'Medium',
         leetcodeUrl: 'https://leetcode.com/problems/copy-list-with-random-pointer/description/',
-        definition: 'A linked list of length n is given such that each node contains an additional random pointer, which could point to any node in the list, or null. Construct a deep copy of the list. The deep copy should consist of exactly n brand new nodes, where each new node has its value set to the value of its corresponding original node. Both the next and random pointer of the new nodes should point to new nodes in the copied list.',
+        definition: 'Construct a deep copy of a linked list where each node contains an additional random pointer to any node or null.',
         examples: [
           { input: 'head = [[7,null],[13,0],[11,4],[10,2],[1,0]]', output: '[[7,null],[13,0],[11,4],[10,2],[1,0]]' },
           { input: 'head = [[1,1],[2,1]]', output: '[[1,1],[2,1]]' },
@@ -740,7 +740,7 @@ export const linkedList = {
         title: 'Merge K Sorted Lists',
         difficulty: 'Hard',
         leetcodeUrl: 'https://leetcode.com/problems/merge-k-sorted-lists/description/',
-        definition: 'You are given an array of k linked-lists lists, each linked-list is sorted in ascending order. Merge all the linked-lists into one sorted linked-list and return it.',
+        definition: 'Merge k sorted linked lists into one sorted linked list and return its head.',
         examples: [
           { input: 'lists = [[1,4,5],[1,3,4],[2,6]]', output: '[1,1,2,3,4,4,5,6]', explanation: 'The lists merged into one sorted list: 1->1->2->3->4->4->5->6.' },
           { input: 'lists = []', output: '[]' },
@@ -904,7 +904,7 @@ export const linkedList = {
         title: 'Reverse Nodes in k-Group',
         difficulty: 'Hard',
         leetcodeUrl: 'https://leetcode.com/problems/reverse-nodes-in-k-group/description/',
-        definition: 'Given the head of a linked list, reverse the nodes of the list k at a time, and return the modified list. k is a positive integer and is less than or equal to the length of the linked list. If the number of nodes is not a multiple of k then left-out nodes, in the end, should remain as it is. You may not alter the values in the list\'s nodes, only nodes themselves may be changed.',
+        definition: 'Reverse the nodes of a linked list k at a time and return the modified list, leaving remaining nodes < k unchanged.',
         examples: [
           { input: 'head = [1,2,3,4,5], k = 2', output: '[2,1,4,3,5]' },
           { input: 'head = [1,2,3,4,5], k = 3', output: '[3,2,1,4,5]' }
@@ -991,7 +991,7 @@ export const linkedList = {
         title: 'LRU Cache',
         difficulty: 'Medium',
         leetcodeUrl: 'https://leetcode.com/problems/lru-cache/description/',
-        definition: 'Design a data structure that follows the constraints of a Least Recently Used (LRU) cache. Implement the LRUCache class with get(key) and put(key, value) in O(1) average time complexity.',
+        definition: 'Design a Least Recently Used (LRU) cache supporting get(key) and put(key, value) operations in O(1) average time.',
         examples: [
           {
             input: '["LRUCache", "put", "put", "get", "put", "get", "put", "get", "get", "get"]\n[[2], [1, 1], [2, 2], [1], [3, 3], [2], [4, 4], [1], [3], [4]]',

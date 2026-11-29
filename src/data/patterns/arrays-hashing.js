@@ -641,7 +641,7 @@ export const arraysHashing = {
         title: 'Product of Array Except Self',
         difficulty: 'Medium',
         leetcodeUrl: 'https://leetcode.com/problems/product-of-array-except-self/description/',
-        definition: 'Given an integer array nums, return an array answer such that answer[i] is equal to the product of all the elements of nums except nums[i]. The product of any prefix or suffix of nums is guaranteed to fit in a 32-bit integer.',
+        definition: 'Given an integer array nums, return an array answer where answer[i] is the product of all elements in nums except nums[i] in O(n) time without division.',
         examples: [
           { input: 'nums = [1,2,3,4]', output: '[24,12,8,6]' },
           { input: 'nums = [-1,1,0,-3,3]', output: '[0,0,9,0,0]' }
@@ -764,7 +764,7 @@ export const arraysHashing = {
         title: 'Valid Sudoku',
         difficulty: 'Medium',
         leetcodeUrl: 'https://leetcode.com/problems/valid-sudoku/description/',
-        definition: 'Determine if a 9 x 9 Sudoku board is valid. Only the filled cells need to be validated according to the rules: each row, each column, and each of the nine 3 x 3 sub-boxes must contain the digits 1-9 without repetition.',
+        definition: 'Determine if a 9x9 Sudoku board is valid by checking that each row, column, and 3x3 sub-box contains digits 1-9 without duplicates.',
         examples: [
           {
             input: 'board = [["5","3",".",".","7",".",".",".","."],["6",".",".","1","9","5",".",".","."],[".","9","8",".",".",".",".","6","."],["8",".",".",".","6",".",".",".","3"],["4",".",".","8",".","3",".",".","1"],["7",".",".",".","2",".",".",".","6"],[".","6",".",".",".",".","2","8","."],[".",".",".","4","1","9",".",".","5"],[".",".",".",".","8",".",".","7","9"]]',
@@ -841,7 +841,7 @@ export const arraysHashing = {
         title: 'Longest Consecutive Sequence',
         difficulty: 'Medium',
         leetcodeUrl: 'https://leetcode.com/problems/longest-consecutive-sequence/description/',
-        definition: 'Given an unsorted array of integers nums, return the length of the longest consecutive elements sequence. You must write an algorithm that runs in O(n) time.',
+        definition: 'Given an unsorted array of integers, return the length of the longest consecutive elements sequence in O(n) time.',
         examples: [
           { input: 'nums = [100,4,200,1,3,2]', output: '4' },
           { input: 'nums = [0,3,7,2,5,8,4,6,0,1]', output: '9' }

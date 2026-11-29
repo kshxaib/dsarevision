@@ -10,7 +10,7 @@ export const graphs = {
         difficulty: 'Medium',
         leetcodeUrl: 'https://leetcode.com/problems/number-of-islands/description/',
         image: null,
-        definition: 'Given an m x n 2D binary grid grid which represents a map of "1"s (land) and "0"s (water), return the number of islands. An island is surrounded by water and is formed by connecting adjacent lands horizontally or vertically. You may assume all four edges of the grid are all surrounded by water.',
+        definition: 'Given an m x n 2D binary grid of \'1\'s (land) and \'0\'s (water), count and return the number of 4-directionally connected islands.',
         examples: [
           {
             input: 'grid = [\n  ["1","1","1","1","0"],\n  ["1","1","0","1","0"],\n  ["1","1","0","0","0"],\n  ["0","0","0","0","0"]\n]',
@@ -76,7 +76,7 @@ export const graphs = {
         difficulty: 'Medium',
         leetcodeUrl: 'https://leetcode.com/problems/max-area-of-island/description/',
         image: null,
-        definition: 'You are given an m x n binary matrix grid. An island is a group of 1s (representing land) connected 4-directionally (horizontal or vertical). You may assume all four edges of the grid are surrounded by water. The area of an island is the number of cells with a value 1 in the island. Return the maximum area of an island in grid. If there is no island, return 0.',
+        definition: 'Given a binary grid where 1 is land and 0 is water, return the maximum area of any 4-directionally connected island.',
         examples: [
           {
             input: 'grid = [\n  [0,0,1,0,0,0,0,1,0,0,0,0,0],\n  [0,0,0,0,0,0,0,1,1,1,0,0,0],\n  [0,1,1,0,1,0,0,0,0,0,0,0,0],\n  [0,1,0,0,1,1,0,0,1,0,1,0,0],\n  [0,1,0,0,1,1,0,0,1,1,1,0,0],\n  [0,0,0,0,0,0,0,0,0,0,1,0,0],\n  [0,0,0,0,0,0,0,1,1,1,0,0,0],\n  [0,0,0,0,0,0,0,1,1,0,0,0,0]\n]',
@@ -148,7 +148,7 @@ export const graphs = {
         difficulty: 'Medium',
         leetcodeUrl: 'https://leetcode.com/problems/clone-graph/description/',
         image: null,
-        definition: 'Given a reference of a node in a connected undirected graph. Return a deep copy (clone) of the graph. Each node in the graph contains a value (int) and a list (List[Node]) of its neighbors.',
+        definition: 'Given a reference to a node in a connected undirected graph, return a deep copy (clone) of the graph.',
         examples: [
           {
             input: 'adjList = [[2,4],[1,3],[2,4],[1,3]]',
@@ -214,7 +214,7 @@ export const graphs = {
         difficulty: 'Medium',
         leetcodeUrl: 'https://leetcode.com/problems/rotting-oranges/description/',
         image: null,
-        definition: 'You are given an m x n grid where each cell can have one of three values: 0 representing an empty cell, 1 representing a fresh orange, or 2 representing a rotten orange. Every minute, any fresh orange that is 4-directionally adjacent to a rotten orange becomes rotten. Return the minimum number of minutes that must elapse until no cell has a fresh orange. If this is impossible, return -1.',
+        definition: 'Given a grid with empty cells, fresh oranges, and rotten oranges, return the minimum minutes until no fresh oranges remain, or -1 if impossible.',
         examples: [
           {
             input: 'grid = [[2,1,1],[1,1,0],[0,1,1]]',
@@ -300,7 +300,7 @@ export const graphs = {
         difficulty: 'Medium',
         leetcodeUrl: 'https://neetcode.io/problems/islands-and-treasure',
         image: null,
-        definition: 'You are given an m x n 2D grid initialized with these possible values: -1 representing a water cell or obstacle, 0 representing a treasure chest, and 2147483647 (Integer.MAX_VALUE) representing an empty land cell. Fill each empty land cell with the distance to its nearest treasure chest. If it is impossible to reach a treasure chest, it should remain 2147483647.',
+        definition: 'Given an m x n grid of rooms, obstacles, and gates, fill each empty room with the shortest distance to its nearest gate.',
         examples: [
           {
             input: 'grid = [\n  [2147483647,-1,0,2147483647],\n  [2147483647,2147483647,2147483647,-1],\n  [2147483647,-1,2147483647,-1],\n  [0,-1,2147483647,2147483647]\n]',
@@ -363,7 +363,7 @@ export const graphs = {
         difficulty: 'Medium',
         leetcodeUrl: 'https://leetcode.com/problems/pacific-atlantic-water-flow/description/',
         image: null,
-        definition: 'There is an m x n rectangular island that borders both the Pacific Ocean and Atlantic Ocean. The Pacific Ocean touches the island\'s top and left edges, and the Atlantic Ocean touches the island\'s bottom and right edges. Rain water can flow to neighboring cells directly north, south, east, and west if the neighboring cell\'s height is less than or equal to the current cell\'s height. Water can flow from any cell adjacent to an ocean into the ocean. Return a 2D list of grid coordinates result where result[i] = [ri, ci] denotes that rain water can flow from cell (ri, ci) to both the Pacific and Atlantic oceans.',
+        definition: 'Find all grid coordinates from which rain water can flow 4-directionally downhill to reach both the Pacific and Atlantic oceans.',
         examples: [
           {
             input: 'heights = [\n  [1,2,2,3,5],\n  [3,2,3,4,4],\n  [2,4,5,3,1],\n  [6,7,1,4,5],\n  [5,1,1,2,4]\n]',
@@ -462,7 +462,7 @@ export const graphs = {
         difficulty: 'Medium',
         leetcodeUrl: 'https://leetcode.com/problems/surrounded-regions/description/',
         image: null,
-        definition: 'You are given an m x n matrix board containing letters \'X\' and \'O\'. Capture regions that are surrounded: connect adjacent \'O\' cells horizontally or vertically, and flip surrounded \'O\' regions to \'X\'. An \'O\' region is NOT surrounded if any of its cells touches the border of the board.',
+        definition: 'Given an m x n board of \'X\' and \'O\', capture all \'O\' regions completely surrounded by \'X\' by flipping them to \'X\'.',
         examples: [
           {
             input: 'board = [\n  ["X","X","X","X"],\n  ["X","O","O","X"],\n  ["X","X","O","X"],\n  ["X","O","X","X"]\n]',
@@ -568,7 +568,7 @@ export const graphs = {
         leetcodeUrl: 'https://leetcode.com/problems/course-schedule/description/',
         youtubeUrl: 'https://www.youtube.com/watch?v=Oa4Srx9mDqs',
         image: null,
-        definition: 'There are a total of numCourses courses you have to take, labeled from 0 to numCourses - 1. You are given an array prerequisites where prerequisites[i] = [ai, bi] indicates that you must take course bi first if you want to take course ai. Return true if you can finish all courses. Otherwise, return false.',
+        definition: 'Given numCourses and prerequisite pairs [a, b], determine if it is possible to finish all courses without cyclic dependencies.',
         examples: [
           {
             input: 'numCourses = 2, prerequisites = [[1,0]]',
@@ -641,7 +641,7 @@ export const graphs = {
         difficulty: 'Medium',
         leetcodeUrl: 'https://leetcode.com/problems/course-schedule-ii/description/',
         image: null,
-        definition: 'There are a total of numCourses courses you have to take, labeled from 0 to numCourses - 1. You are given an array prerequisites where prerequisites[i] = [ai, bi] indicates that you must take course bi first if you want to take course ai. Return the ordering of courses you should take to finish all courses. If there are many valid answers, return any of them. If it is impossible to finish all courses, return an empty array.',
+        definition: 'Given numCourses and prerequisites, return a valid topological ordering of courses to finish all of them, or empty array if impossible.',
         examples: [
           {
             input: 'numCourses = 2, prerequisites = [[1,0]]',
@@ -726,7 +726,7 @@ export const graphs = {
         difficulty: 'Medium',
         leetcodeUrl: 'https://neetcode.io/problems/count-connected-components',
         image: null,
-        definition: 'You have a graph of n nodes labeled from 0 to n - 1. You are given an integer n and an array edges where edges[i] = [ai, bi] indicates that there is an undirected edge between ai and bi in the graph. Return the number of connected components in the graph.',
+        definition: 'Given n nodes and a list of undirected edges, return the total number of connected components in the graph.',
         examples: [
           {
             input: 'n = 5, edges = [[0,1],[1,2],[3,4]]',
@@ -791,7 +791,7 @@ export const graphs = {
         difficulty: 'Medium',
         leetcodeUrl: 'https://neetcode.io/problems/valid-tree',
         image: null,
-        definition: 'Given n nodes labeled from 0 to n - 1 and a list of undirected edges (each edge is a pair of nodes), write a function to check whether these edges make up a valid tree. A valid tree must be fully connected and contain no cycles.',
+        definition: 'Given n nodes and undirected edges, return true if the edges form a valid tree (fully connected with exactly n - 1 edges and no cycles).',
         examples: [
           {
             input: 'n = 5, edges = [[0,1],[0,2],[0,3],[1,4]]',
@@ -860,7 +860,7 @@ export const graphs = {
         difficulty: 'Medium',
         leetcodeUrl: 'https://leetcode.com/problems/redundant-connection/description/',
         image: null,
-        definition: 'In this problem, a tree is an undirected graph that is connected and has no cycles. You are given a graph that started as a tree with n nodes labeled from 1 to n, with one additional edge added. The added edge has two different vertices chosen from 1 to n, and was not an edge that already existed. The graph is represented as an array edges of length n where edges[i] = [ai, bi] indicates that there is an edge between nodes ai and bi in the graph. Return an edge that can be removed so that the resulting graph is a tree of n nodes. If there are multiple answers, return the answer that occurs last in the input.',
+        definition: 'Given an undirected graph of n nodes with one extra cycle-creating edge added, return the redundant edge that can be removed.',
         examples: [
           {
             input: 'edges = [[1,2],[1,3],[2,3]]',
@@ -930,7 +930,7 @@ export const graphs = {
         difficulty: 'Hard',
         leetcodeUrl: 'https://leetcode.com/problems/word-ladder/description/',
         image: null,
-        definition: 'A transformation sequence from word beginWord to word endWord using a dictionary wordList is a sequence of words beginWord -> s1 -> s2 -> ... -> sk such that every adjacent pair of words differs by a single letter, and each si is in wordList. Note that beginWord does not need to be in wordList. Return the number of words in the shortest transformation sequence from beginWord to endWord, or 0 if no such sequence exists.',
+        definition: 'Given beginWord, endWord, and wordList, return the minimum length of a transformation sequence changing one letter at a time, or 0 if impossible.',
         examples: [
           {
             input: 'beginWord = "hit", endWord = "cog", wordList = ["hot","dot","dog","lot","log","cog"]',
@@ -1004,7 +1004,7 @@ export const graphs = {
         difficulty: 'Medium',
         leetcodeUrl: 'https://leetcode.com/problems/network-delay-time/description/',
         image: null,
-        definition: 'You are given a network of n nodes, labeled from 1 to n. You are also given times, a list of travel times as directed edges times[i] = (ui, vi, wi), where ui is the source node, vi is the target node, and wi is the time it takes for a signal to travel from source to target. We will send a signal from a given node k. Return the minimum time it takes for all the n nodes to receive the signal. If it is impossible for all the n nodes to receive the signal, return -1.',
+        definition: 'Given directed weighted travel times between n nodes from source k, return the minimum time for all nodes to receive the signal, or -1.',
         examples: [
           {
             input: 'times = [[2,1,1],[2,3,1],[3,4,1]], n = 4, k = 2',
@@ -1090,7 +1090,7 @@ export const graphs = {
         difficulty: 'Medium',
         leetcodeUrl: 'https://leetcode.com/problems/cheapest-flights-within-k-stops/description/',
         image: null,
-        definition: 'There are n cities connected by some number of flights. You are given an array flights where flights[i] = [fromi, toi, pricei] indicates that there is a flight from city fromi to city toi with cost pricei. You are also given three integers src, dst, and k, return the cheapest price from src to dst with at most k stops. If there is no such route, return -1.',
+        definition: 'Given flights with costs between n cities, find the cheapest price from src to dst with at most k intermediate stops.',
         examples: [
           {
             input: 'n = 4, flights = [[0,1,100],[1,2,100],[2,0,100],[1,3,600],[2,3,200]], src = 0, dst = 3, k = 1',
@@ -1181,7 +1181,7 @@ export const graphs = {
         difficulty: 'Medium',
         leetcodeUrl: 'https://leetcode.com/problems/min-cost-to-connect-all-points/description/',
         image: null,
-        definition: 'You are given an array points representing integer coordinates of some points on a 2D-plane, where points[i] = [xi, yi]. The cost of connecting two points [xi, yi] and [xj, yj] is the manhattan distance between them: |xi - xj| + |yi - yj|, where |val| denotes the absolute value of val. Return the minimum cost to make all points connected. All points are connected if there is exactly one simple path between any two points.',
+        definition: 'Given 2D coordinates, return the minimum total Manhattan distance cost to connect all points into a spanning tree.',
         examples: [
           {
             input: 'points = [[0,0],[2,2],[3,10],[5,2],[7,0]]',
@@ -1251,7 +1251,7 @@ export const graphs = {
         difficulty: 'Hard',
         leetcodeUrl: 'https://leetcode.com/problems/swim-in-rising-water/description/',
         image: null,
-        definition: 'You are given an n x n integer matrix grid where each cell (i, j) has elevation grid[i][j]. The rain starts to fall at time t = 0. At time t, the depth of the water everywhere is t. You can swim from a square to another 4-directionally adjacent square if and only if the elevation of both squares is at most t. You can swim infinite distances in zero time. You must stay within the boundaries of the grid during your swim. Return the least time until you can reach the bottom right square (n - 1, n - 1) starting from the top left square (0, 0).',
+        definition: 'In an n x n grid of elevations, find the minimum time t to swim from (0,0) to (n-1, n-1) keeping path elevations <= t.',
         examples: [
           {
             input: 'grid = [[0,2],[1,3]]',

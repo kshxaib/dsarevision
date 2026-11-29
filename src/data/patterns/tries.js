@@ -10,7 +10,7 @@ export const tries = {
       difficulty: 'Medium',
       leetcodeUrl: 'https://leetcode.com/problems/implement-trie-prefix-tree/description/',
       youtubeUrl: 'https://www.youtube.com/watch?v=dBGUmUQhjaM',
-      definition: 'A trie (pronounced as "try") or prefix tree is a tree data structure used to efficiently store and retrieve keys in a dataset of strings. Implement the Trie class with insert, search, and startsWith methods.',
+      definition: 'Implement a Trie (Prefix Tree) supporting insert(word), search(word), and startsWith(prefix) operations.',
       examples: [
         {
           input: '["Trie", "insert", "search", "search", "startsWith", "insert", "search"]\n[[], ["apple"], ["apple"], ["app"], ["app"], ["app"], ["app"]]',
@@ -104,7 +104,7 @@ export const tries = {
       difficulty: 'Medium',
       leetcodeUrl: 'https://leetcode.com/problems/design-add-and-search-words-data-structure/description/',
       youtubeUrl: 'https://www.youtube.com/watch?v=wyUO7Oq9uS4',
-      definition: 'Design a data structure that supports adding new words and finding if a string matches any previously added string. Implement the WordDictionary class with addWord and search methods. The search string may contain dots \'.\' where dots can match any letter.',
+      definition: 'Design a data structure that supports adding words and searching words with \'.\' matching any single character.',
       examples: [
         {
           input: '["WordDictionary", "addWord", "addWord", "addWord", "search", "search", "search", "search"]\n[[], ["bad"], ["dad"], ["mad"], ["pad"], ["bad"], [".ad"], ["b.."]]',
@@ -200,7 +200,7 @@ export const tries = {
       difficulty: 'Hard',
       leetcodeUrl: 'https://leetcode.com/problems/word-search-ii/description/',
       youtubeUrl: 'https://www.youtube.com/watch?v=DMP2bqW6URA',
-      definition: 'Given an m x n board of characters and a list of strings words, return all words on the board. Each word must be constructed from letters of sequentially adjacent cells, where adjacent cells are horizontally or vertically neighboring. The same letter cell may not be used more than once in a word.',
+      definition: 'Given an m x n board of characters and a list of words, return all words from the list that can be formed by sequentially adjacent cells.',
       examples: [
         {
           input: 'board = [\n  ["o","a","a","n"],\n  ["e","t","a","e"],\n  ["i","h","k","r"],\n  ["i","f","l","v"]\n],\nwords = ["oath","pea","eat","rain"]',

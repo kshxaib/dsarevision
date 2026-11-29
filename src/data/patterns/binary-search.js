@@ -3,13 +3,74 @@ import { p } from '../helper.js';
 export const binarySearch = {
     id: 'binary-search',
     name: 'Binary Search',
+    cheatSheet: {
+      videoUrl: 'https://www.youtube.com/watch?v=y6SG0rE6nn4',
+      summary: 'Binary Search repeatedly halves a monotonic search space in O(log n) time, applying to sorted arrays, peak-finding, rotated sequences, and monotonic answer ranges.',
+      sections: [
+        {
+          title: 'Fundamentals & Recognition Cues',
+          items: [
+            {
+              label: 'Core Mechanism',
+              text: 'Uses left and right pointers to repeatedly halve the search space in O(log n) logarithmic time.'
+            },
+            {
+              label: 'Input Properties',
+              text: 'Look for sorted, monotonic, or bounded ranges where lower and upper boundaries are defined.'
+            },
+            {
+              label: 'Target Goal',
+              text: 'Finding an exact target, minimum or maximum feasible value, or testing a boundary condition.'
+            },
+            {
+              label: 'Discarding Logic',
+              text: 'If a boolean test lets you reliably eliminate half the remaining search space, binary search is applicable.'
+            }
+          ]
+        },
+        {
+          title: 'Core Binary Search Patterns',
+          items: [
+            {
+              label: 'First & Last Position',
+              text: 'Run two separate binary searches (left-biased and right-biased) to find the boundary occurrences of a target.'
+            },
+            {
+              label: 'Mountain Array Peak',
+              text: 'Search for an element greater than its neighbors where values increase then decrease by comparing mid with mid + 1.'
+            },
+            {
+              label: 'Rotated Sorted Arrays',
+              text: 'Compare endpoints to identify which half is normally sorted, then check if target lies within that sorted range.'
+            }
+          ]
+        },
+        {
+          title: 'Binary Search on Answer Space',
+          items: [
+            {
+              label: 'Concept',
+              text: 'Instead of searching index positions, binary search across the range of all possible answer values (e.g. minimum speed or capacity).'
+            },
+            {
+              label: 'Feasibility Function',
+              text: 'Define [low, high] bounds, test midpoint with a boolean check function canAchieve(mid), and narrow the search space.'
+            },
+            {
+              label: 'Adaptability Tip',
+              text: 'Do not limit binary search to arrays; whenever you can define a monotonic range of answer values, apply it to the answer space.'
+            }
+          ]
+        }
+      ]
+    },
     problems: [
       {
         id: 'binary-search-problem',
         title: 'Binary Search',
         difficulty: 'Easy',
         leetcodeUrl: 'https://leetcode.com/problems/binary-search/description/',
-        definition: 'Given an array of integers nums which is sorted in ascending order, and an integer target, write a function to search target in nums. If target exists, then return its index. Otherwise, return -1. You must write an algorithm with O(log n) runtime complexity.',
+        definition: 'Given a sorted array of integers nums and a target value, return the index of target in O(log n) time, or -1 if not found.',
         examples: [
           { input: 'nums = [-1,0,3,5,9,12], target = 9', output: '4', explanation: '9 exists in nums and its index is 4' },
           { input: 'nums = [-1,0,3,5,9,12], target = 2', output: '-1', explanation: '2 does not exist in nums so return -1' }
@@ -86,7 +147,7 @@ export const binarySearch = {
         title: 'Search a 2D Matrix',
         difficulty: 'Medium',
         leetcodeUrl: 'https://leetcode.com/problems/search-a-2d-matrix/description/',
-        definition: 'You are given an m x n integer matrix matrix with the following two properties: each row is sorted in non-decreasing order, and the first integer of each row is greater than the last integer of the previous row. Given an integer target, return true if target is in matrix or false otherwise. You must write a solution in O(log(m * n)) time complexity.',
+        definition: 'Given an m x n matrix where each row is sorted and each row starts with a value greater than the previous row\'s end, determine in O(log(m*n)) time if target exists.',
         examples: [
           { input: 'matrix = [[1,3,5,7],[10,11,16,20],[23,30,34,60]], target = 3', output: 'true' },
           { input: 'matrix = [[1,3,5,7],[10,11,16,20],[23,30,34,60]], target = 13', output: 'false' }
@@ -172,7 +233,7 @@ export const binarySearch = {
         title: 'Koko Eating Bananas',
         difficulty: 'Medium',
         leetcodeUrl: 'https://leetcode.com/problems/koko-eating-bananas/description/',
-        definition: 'Koko loves to eat bananas. There are n piles of bananas, the ith pile has piles[i] bananas. The guards have gone and will come back in h hours. Koko can decide her bananas-per-hour eating speed of k. Each hour, she chooses some pile of bananas and eats k bananas from that pile. If the pile has less than k bananas, she eats all of them and will not eat any more bananas during this hour. Return the minimum integer k such that she can eat all the bananas within h hours.',
+        definition: 'Given n banana piles and h hours, find the minimum hourly eating speed k to finish all bananas within h hours.',
         examples: [
           { input: 'piles = [3,6,7,11], h = 8', output: '4' },
           { input: 'piles = [30,11,23,4,20], h = 5', output: '30' },
@@ -287,7 +348,7 @@ export const binarySearch = {
         title: 'Search in Rotated Sorted Array',
         difficulty: 'Medium',
         leetcodeUrl: 'https://leetcode.com/problems/search-in-rotated-sorted-array/description/',
-        definition: 'Given the array nums after the possible rotation and an integer target (k), return the index of target if it is in nums, or -1 if it is not in nums. You must write an algorithm with O(log n) runtime complexity.',
+        definition: 'Given a rotated sorted array of unique integers and a target, return the index of target in O(log n) time, or -1 if not found.',
         examples: [
           { input: 'nums = [4,5,6,7,0,1,2], k = 0', output: '4', explanation: 'k = 0 exists in nums at index 4' },
           { input: 'nums = [4,5,6,7,0,1,2], k = 3', output: '-1', explanation: 'k = 3 does not exist in nums so return -1' },
@@ -373,7 +434,7 @@ export const binarySearch = {
         title: 'Find Minimum in Rotated Sorted Array',
         difficulty: 'Medium',
         leetcodeUrl: 'https://leetcode.com/problems/find-minimum-in-rotated-sorted-array/description/',
-        definition: 'Suppose an array of length n sorted in ascending order is rotated between 1 and n times. Given the sorted rotated array nums of unique elements, return the minimum element of this array. You must write an algorithm that runs in O(log n) time.',
+        definition: 'Given a rotated sorted array of unique integers, find and return the minimum element in O(log n) time.',
         examples: [
           { input: 'nums = [3,4,5,1,2]', output: '1', explanation: 'The original array was [1,2,3,4,5] rotated 3 times.' },
           { input: 'nums = [4,5,6,7,0,1,2]', output: '0', explanation: 'The original array was [0,1,2,4,5,6,7] and it was rotated 4 times.' },
@@ -450,7 +511,7 @@ export const binarySearch = {
         title: 'Time Based Key-Value Store',
         difficulty: 'Medium',
         leetcodeUrl: 'https://leetcode.com/problems/time-based-key-value-store/description/',
-        definition: 'Design a time-based key-value data structure that can store multiple values for the same key at different time stamps and retrieve the key\'s value at a certain timestamp.\n\nImplement the TimeMap class:\n• TimeMap() Initializes the object of the data structure.\n• void set(String key, String value, int timestamp) Stores the key with the value at the given time stamp.\n• String get(String key, int timestamp) Returns a value such that set was called previously, with timestamp_prev <= timestamp. If there are multiple such values, it returns the value associated with the largest timestamp_prev. If there are no values, it returns "".',
+        definition: 'Design a time-based key-value store that supports storing values at specific timestamps and retrieving the value with the largest timestamp <= query timestamp.',
         examples: [
           {
             input: '["TimeMap", "set", "get", "get", "set", "get", "get"]\n[[], ["foo", "bar", 1], ["foo", 1], ["foo", 3], ["foo", "bar2", 4], ["foo", 4], ["foo", 5]]',
@@ -575,7 +636,7 @@ export const binarySearch = {
         title: 'Median of Two Sorted Arrays',
         difficulty: 'Hard',
         leetcodeUrl: 'https://leetcode.com/problems/median-of-two-sorted-arrays/description/',
-        definition: 'Given two sorted arrays nums1 and nums2 of size m and n respectively, return the median of the two sorted arrays. The overall run time complexity should be O(log (m+n)).',
+        definition: 'Given two sorted arrays nums1 and nums2, return their combined median in O(log(m+n)) runtime complexity.',
         examples: [
           { input: 'nums1 = [1,3], nums2 = [2]', output: '2.00000', explanation: 'merged array = [1,2,3] and median is 2.' },
           { input: 'nums1 = [1,2], nums2 = [3,4]', output: '2.50000', explanation: 'merged array = [1,2,3,4] and median is (2 + 3) / 2 = 2.5.' }

@@ -74,7 +74,7 @@ export const twoPointers = {
         title: 'Valid Palindrome',
         difficulty: 'Easy',
         leetcodeUrl: 'https://leetcode.com/problems/valid-palindrome/description/',
-        definition: 'A phrase is a palindrome if, after converting all uppercase letters into lowercase letters and removing all non-alphanumeric characters, it reads the same forward and backward. Alphanumeric characters include letters and numbers. Given a string s, return true if it is a palindrome, or false otherwise.',
+        definition: 'Given a string s, return true if it is a palindrome after converting all letters to lowercase and removing non-alphanumeric characters.',
         examples: [
           { input: 's = "A man, a plan, a canal: Panama"', output: 'true' },
           { input: 's = "race a car"', output: 'false' }
@@ -159,7 +159,7 @@ export const twoPointers = {
         title: 'Two Sum II Input Array Is Sorted',
         difficulty: 'Medium',
         leetcodeUrl: 'https://leetcode.com/problems/two-sum-ii-input-array-is-sorted/description/',
-        definition: 'Given a 1-indexed array of integers numbers that is already sorted in non-decreasing order, find two numbers such that they add up to a specific target number. Return the indices of the two numbers, index1 and index2, added by one as an integer array [index1, index2] of length 2.',
+        definition: 'Given a 1-indexed sorted array of integers, find two numbers that sum up to target and return their 1-based indices in O(1) extra space.',
         examples: [
           { input: 'numbers = [2,7,11,15], target = 9', output: '[1,2]' },
           { input: 'numbers = [2,3,4], target = 6', output: '[1,3]' }
@@ -231,7 +231,7 @@ export const twoPointers = {
         title: '3Sum',
         difficulty: 'Medium',
         leetcodeUrl: 'https://leetcode.com/problems/3sum/description/',
-        definition: 'Given an integer array nums, return all the triplets [nums[i], nums[j], nums[k]] such that i != j, i != k, and j != k, and nums[i] + nums[j] + nums[k] == 0. Notice that the solution set must not contain duplicate triplets.',
+        definition: 'Given an integer array nums, return all unique triplets [nums[i], nums[j], nums[k]] that sum up to zero.',
         examples: [
           { input: 'nums = [-1,0,1,2,-1,-4]', output: '[[-1,-1,2],[-1,0,1]]' },
           { input: 'nums = [0,1,1]', output: '[]' }
@@ -336,7 +336,7 @@ export const twoPointers = {
         title: 'Container With Most Water',
         difficulty: 'Medium',
         leetcodeUrl: 'https://leetcode.com/problems/container-with-most-water/description/',
-        definition: 'You are given an integer array height of length n. There are n vertical lines drawn such that the two endpoints of the ith line are (i, 0) and (i, height[i]). Find two lines that together with the x-axis form a container, such that the container contains the most water. Return the maximum amount of water a container can store.',
+        definition: 'Given an integer array height representing vertical lines, choose two lines that together with the x-axis form a container holding the maximum water.',
         examples: [
           { input: 'height = [1,8,6,2,5,4,8,3,7]', output: '49' },
           { input: 'height = [1,1]', output: '1' }

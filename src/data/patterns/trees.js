@@ -97,7 +97,7 @@ export const trees = {
         title: 'Maximum Depth of Binary Tree',
         difficulty: 'Easy',
         leetcodeUrl: 'https://leetcode.com/problems/maximum-depth-of-binary-tree/description/',
-        definition: 'Given the root of a binary tree, return its maximum depth. A binary tree maximum depth is the number of nodes along the longest path from the root node down to the farthest leaf node.',
+        definition: 'Given the root of a binary tree, return its maximum depth (the number of nodes along the longest path from root to leaf).',
         examples: [
           { input: 'root = [3,9,20,null,null,15,7]', output: '3' },
           { input: 'root = [1,null,2]', output: '2' }
@@ -131,7 +131,7 @@ export const trees = {
         title: 'Same Tree',
         difficulty: 'Easy',
         leetcodeUrl: 'https://leetcode.com/problems/same-tree/description/',
-        definition: 'Given the roots of two binary trees p and q, write a function to check if they are the same or not. Two binary trees are considered the same if they are structurally identical, and the nodes have the same value.',
+        definition: 'Given the roots of two binary trees, return true if they are structurally identical and have the same node values.',
         examples: [
           { input: 'p = [1,2,3], q = [1,2,3]', output: 'true' },
           { input: 'p = [1,2], q = [1,null,2]', output: 'false' },
@@ -171,7 +171,7 @@ export const trees = {
         title: 'Diameter of Binary Tree',
         difficulty: 'Easy',
         leetcodeUrl: 'https://leetcode.com/problems/diameter-of-binary-tree/description/',
-        definition: 'Given the root of a binary tree, return the length of the diameter of the tree. The diameter of a binary tree is the length of the longest path between any two nodes in a tree. This path may or may not pass through the root.',
+        definition: 'Return the length of the diameter (longest path between any two nodes) of a binary tree.',
         examples: [
           { input: 'root = [1,2,3,4,5]', output: '3' },
           { input: 'root = [1,2]', output: '1' }
@@ -216,7 +216,7 @@ export const trees = {
         title: 'Balanced Binary Tree',
         difficulty: 'Easy',
         leetcodeUrl: 'https://leetcode.com/problems/balanced-binary-tree/description/',
-        definition: 'Given a binary tree, determine if it is height-balanced. A height-balanced binary tree is a binary tree in which the depth of the two subtrees of every node never differs by more than one.',
+        definition: 'Given a binary tree, determine if the heights of the two subtrees of every node never differ by more than 1.',
         examples: [
           { input: 'root = [3,9,20,null,null,15,7]', output: 'true' },
           { input: 'root = [1,2,2,3,3,null,null,4,4]', output: 'false' },
@@ -305,7 +305,7 @@ export const trees = {
         title: 'Subtree of Another Tree',
         difficulty: 'Easy',
         leetcodeUrl: 'https://leetcode.com/problems/subtree-of-another-tree/description/',
-        definition: 'Given the roots of two binary trees root and subRoot, return true if there is a subtree of root with the same structure and node values of subRoot and false otherwise.',
+        definition: 'Given roots of trees root and subRoot, return true if subRoot has the exact same structure and node values as a subtree of root.',
         examples: [
           { input: 'root = [3,4,5,1,2], subRoot = [4,1,2]', output: 'true' },
           { input: 'root = [3,4,5,1,2,null,null,null,null,0], subRoot = [4,1,2]', output: 'false' }
@@ -391,7 +391,7 @@ export const trees = {
         title: 'Lowest Common Ancestor of a Binary Search Tree',
         difficulty: 'Medium',
         leetcodeUrl: 'https://leetcode.com/problems/lowest-common-ancestor-of-a-binary-search-tree/description/',
-        definition: 'Given a binary search tree (BST), find the lowest common ancestor (LCA) node of two given nodes in the BST. The lowest common ancestor is defined between two nodes p and q as the lowest node in T that has both p and q as descendants (where we allow a node to be a descendant of itself).',
+        definition: 'Given a BST and two nodes p and q, find their Lowest Common Ancestor (the lowest node that has both p and q as descendants).',
         examples: [
           { input: 'root = [6,2,8,0,4,7,9,null,null,3,5], p = 2, q = 8', output: '6' },
           { input: 'root = [6,2,8,0,4,7,9,null,null,3,5], p = 2, q = 4', output: '2' },
@@ -546,7 +546,7 @@ export const trees = {
         title: 'Binary Tree Right Side View',
         difficulty: 'Medium',
         leetcodeUrl: 'https://leetcode.com/problems/binary-tree-right-side-view/description/',
-        definition: 'Given the root of a binary tree, imagine yourself standing on the right side of it, return the values of the nodes you can see ordered from top to bottom.',
+        definition: 'Given the root of a binary tree, return the values of the nodes you can see ordered from top to bottom when looking from the right side.',
         examples: [
           { input: 'root = [1,2,3,null,5,null,4]', output: '[1,3,4]' },
           { input: 'root = [1,null,3]', output: '[1,3]' },
@@ -606,7 +606,7 @@ export const trees = {
         title: 'Count Good Nodes in Binary Tree',
         difficulty: 'Medium',
         leetcodeUrl: 'https://leetcode.com/problems/count-good-nodes-in-binary-tree/description/',
-        definition: 'Given a binary tree root, a node X in the tree is named good if in the path from root to X there are no nodes with a value greater than X. Return the number of good nodes in the binary tree.',
+        definition: 'Given a binary tree root, return the count of nodes whose value is >= all node values along the path from root to that node.',
         examples: [
           { input: 'root = [3,1,4,3,null,1,5]', output: '4' },
           { input: 'root = [3,3,null,4,2]', output: '3' },
@@ -728,7 +728,7 @@ export const trees = {
         title: 'Validate Binary Search Tree',
         difficulty: 'Medium',
         leetcodeUrl: 'https://leetcode.com/problems/validate-binary-search-tree/description/',
-        definition: 'Given the root of a binary tree, determine if it is a valid binary search tree (BST). The left subtree of a node contains only keys strictly less than the node key, the right subtree contains only keys strictly greater than the node key, and both left and right subtrees must also be valid BSTs.',
+        definition: 'Determine if a binary tree is a valid Binary Search Tree where left subtree values are strictly less and right subtree values are strictly greater than the root.',
         examples: [
           { input: 'root = [2,1,3]', output: 'true' },
           { input: 'root = [5,1,4,null,null,3,6]', output: 'false' }
@@ -851,7 +851,7 @@ export const trees = {
         title: 'Construct Binary Tree From Preorder and Inorder Traversal',
         difficulty: 'Medium',
         leetcodeUrl: 'https://leetcode.com/problems/construct-binary-tree-from-preorder-and-inorder-traversal/description/',
-        definition: 'Given two integer arrays preorder and inorder where preorder is the preorder traversal of a binary tree and inorder is the inorder traversal of the same tree, construct and return the binary tree.',
+        definition: 'Given preorder and inorder traversal arrays of a binary tree with unique values, reconstruct and return the binary tree.',
         examples: [
           { input: 'preorder = [3,9,20,15,7], inorder = [9,3,15,20,7]', output: '[3,9,20,null,null,15,7]' },
           { input: 'preorder = [-1], inorder = [-1]', output: '[-1]' }
@@ -905,7 +905,7 @@ export const trees = {
         title: 'Binary Tree Maximum Path Sum',
         difficulty: 'Hard',
         leetcodeUrl: 'https://leetcode.com/problems/binary-tree-maximum-path-sum/description/',
-        definition: 'A path in a binary tree is a sequence of nodes where each pair of adjacent nodes has an edge connecting them. A node can only appear at most once. Given the root of a binary tree, return the maximum path sum of any non-empty path.',
+        definition: 'Find the maximum path sum in a non-empty binary tree along any sequence of adjacent nodes.',
         examples: [
           { input: 'root = [1,2,3]', output: '6' },
           { input: 'root = [-10,9,20,null,null,15,7]', output: '42' }
@@ -956,7 +956,7 @@ export const trees = {
         title: 'Serialize and Deserialize Binary Tree',
         difficulty: 'Hard',
         leetcodeUrl: 'https://leetcode.com/problems/serialize-and-deserialize-binary-tree/description/',
-        definition: 'Serialization is the process of converting a data structure or object into a sequence of bits so that it can be stored in a file or memory buffer, or transmitted across a network connection link. Design an algorithm to serialize and deserialize a binary tree.',
+        definition: 'Design an algorithm to encode a binary tree to a string and decode that string back to the original tree structure.',
         examples: [
           { input: 'root = [1,2,3,null,null,4,5]', output: '[1,2,3,null,null,4,5]' },
           { input: 'root = []', output: '[]' }
