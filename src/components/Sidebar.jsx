@@ -298,13 +298,14 @@ export default function AppSidebar({
 
         {/* 5. Niche Vault Lock Ka Button */}
         {onLock && (
-          <div className="border-x-sidebar-border border-t border-t-sidebar-border border-b-sidebar-border p-3 shrink-0 bg-sidebar">
+          <div className="border-x-sidebar-border border-t border-t-sidebar-border border-b-sidebar-border p-2 shrink-0 bg-sidebar flex items-center justify-start">
             <button
               onClick={onLock}
-              className="rounded-md text-sidebar-foreground/80 hover:text-sidebar-accent-foreground text-sm flex px-3 items-center gap-3 h-9 hover:bg-sidebar-accent cursor-pointer transition-colors w-full text-left"
+              title="Lock Vault"
+              aria-label="Lock Vault"
+              className="rounded-md text-sidebar-foreground/80 hover:text-sidebar-accent-foreground flex items-center justify-center size-9 hover:bg-sidebar-accent cursor-pointer transition-colors"
             >
-              <Lock className="size-4 text-muted-foreground" />
-              <span>Lock Vault</span>
+              <Lock className="size-4 text-muted-foreground hover:text-foreground" />
             </button>
           </div>
         )}

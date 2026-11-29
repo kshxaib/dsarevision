@@ -1,81 +1,11 @@
 // Auto-generated TCS 190 Problems divided across the 17 DSA Patterns
 export const tcsPatterns = [
   {
-    "id": "sorting",
-    "name": "Sorting Algorithms",
-    "problems": [
-      {
-        "seq": 1,
-        "title": "Sort Colors",
-        "difficulty": "Medium",
-        "frequency": 73.6,
-        "link": "https://leetcode.com/problems/sort-colors",
-        "topics": "Array, Two Pointers, Sorting, Quicksort, Bubble Sort"
-      },
-      {
-        "seq": 2,
-        "title": "Squares of a Sorted Array",
-        "difficulty": "Easy",
-        "frequency": 53.7,
-        "link": "https://leetcode.com/problems/squares-of-a-sorted-array",
-        "topics": "Array, Two Pointers, Sorting"
-      },
-      {
-        "seq": 3,
-        "title": "Sort an Array",
-        "difficulty": "Medium",
-        "frequency": 48.7,
-        "link": "https://leetcode.com/problems/sort-an-array",
-        "topics": "Array, Divide and Conquer, Sorting, Heap (Priority Queue), Merge Sort, Bucket Sort, Radix Sort, Counting Sort"
-      },
-      {
-        "seq": 4,
-        "title": "Maximum Product of Three Numbers",
-        "difficulty": "Easy",
-        "frequency": 42.2,
-        "link": "https://leetcode.com/problems/maximum-product-of-three-numbers",
-        "topics": "Array, Math, Sorting"
-      },
-      {
-        "seq": 5,
-        "title": "Minimum Moves to Equal Array Elements II",
-        "difficulty": "Medium",
-        "frequency": 42.2,
-        "link": "https://leetcode.com/problems/minimum-moves-to-equal-array-elements-ii",
-        "topics": "Array, Math, Sorting"
-      },
-      {
-        "seq": 6,
-        "title": "Third Maximum Number",
-        "difficulty": "Easy",
-        "frequency": 42.2,
-        "link": "https://leetcode.com/problems/third-maximum-number",
-        "topics": "Array, Sorting"
-      },
-      {
-        "seq": 7,
-        "title": "How Many Numbers Are Smaller Than the Current Number",
-        "difficulty": "Easy",
-        "frequency": 33.3,
-        "link": "https://leetcode.com/problems/how-many-numbers-are-smaller-than-the-current-number",
-        "topics": "Array, Hash Table, Sorting, Counting Sort"
-      },
-      {
-        "seq": 8,
-        "title": "Maximum Product of Two Elements in an Array",
-        "difficulty": "Easy",
-        "frequency": 33.3,
-        "link": "https://leetcode.com/problems/maximum-product-of-two-elements-in-an-array",
-        "topics": "Array, Sorting, Heap (Priority Queue)"
-      }
-    ]
-  },
-  {
     "id": "arrays-hashing",
     "name": "Arrays & Hashing",
     "problems": [
       {
-        "seq": 9,
+        "seq": 1,
         "title": "Two Sum",
         "difficulty": "Easy",
         "frequency": 100,
@@ -83,7 +13,7 @@ export const tcsPatterns = [
         "topics": "Array, Hash Table"
       },
       {
-        "seq": 10,
+        "seq": 2,
         "title": "Majority Element",
         "difficulty": "Easy",
         "frequency": 77.2,
@@ -91,7 +21,7 @@ export const tcsPatterns = [
         "topics": "Array, Hash Table, Divide and Conquer, Sorting, Counting, Boyer–Moore Majority Vote Algorithm"
       },
       {
-        "seq": 11,
+        "seq": 3,
         "title": "Second Highest Salary",
         "difficulty": "Medium",
         "frequency": 73.6,
@@ -99,7 +29,7 @@ export const tcsPatterns = [
         "topics": "Database"
       },
       {
-        "seq": 12,
+        "seq": 4,
         "title": "Valid Anagram",
         "difficulty": "Easy",
         "frequency": 73.6,
@@ -107,7 +37,7 @@ export const tcsPatterns = [
         "topics": "Hash Table, String, Sorting"
       },
       {
-        "seq": 13,
+        "seq": 5,
         "title": "Subarray Sum Equals K",
         "difficulty": "Medium",
         "frequency": 73.6,
@@ -115,7 +45,7 @@ export const tcsPatterns = [
         "topics": "Array, Hash Table, Prefix Sum"
       },
       {
-        "seq": 14,
+        "seq": 6,
         "title": "Contains Duplicate",
         "difficulty": "Easy",
         "frequency": 71.7,
@@ -123,7 +53,7 @@ export const tcsPatterns = [
         "topics": "Array, Hash Table, Sorting"
       },
       {
-        "seq": 15,
+        "seq": 7,
         "title": "Check if Array Is Sorted and Rotated",
         "difficulty": "Easy",
         "frequency": 64.4,
@@ -131,7 +61,7 @@ export const tcsPatterns = [
         "topics": "Array"
       },
       {
-        "seq": 16,
+        "seq": 8,
         "title": "Length of Last Word",
         "difficulty": "Easy",
         "frequency": 53.7,
@@ -139,7 +69,7 @@ export const tcsPatterns = [
         "topics": "String"
       },
       {
-        "seq": 17,
+        "seq": 9,
         "title": "Duplicate Emails",
         "difficulty": "Easy",
         "frequency": 53.7,
@@ -147,7 +77,7 @@ export const tcsPatterns = [
         "topics": "Database"
       },
       {
-        "seq": 18,
+        "seq": 10,
         "title": "Employees Earning More Than Their Managers",
         "difficulty": "Easy",
         "frequency": 53.7,
@@ -155,7 +85,7 @@ export const tcsPatterns = [
         "topics": "Database"
       },
       {
-        "seq": 19,
+        "seq": 11,
         "title": "First Unique Character in a String",
         "difficulty": "Easy",
         "frequency": 48.7,
@@ -163,7 +93,7 @@ export const tcsPatterns = [
         "topics": "Hash Table, String, Queue, Counting"
       },
       {
-        "seq": 20,
+        "seq": 12,
         "title": "Group Anagrams",
         "difficulty": "Medium",
         "frequency": 48.7,
@@ -171,7 +101,7 @@ export const tcsPatterns = [
         "topics": "Array, Hash Table, String, Sorting"
       },
       {
-        "seq": 21,
+        "seq": 13,
         "title": "Product Sales Analysis I",
         "difficulty": "Easy",
         "frequency": 48.7,
@@ -179,7 +109,7 @@ export const tcsPatterns = [
         "topics": "Database"
       },
       {
-        "seq": 22,
+        "seq": 14,
         "title": "Product of Array Except Self",
         "difficulty": "Medium",
         "frequency": 48.7,
@@ -187,7 +117,7 @@ export const tcsPatterns = [
         "topics": "Array, Prefix Sum"
       },
       {
-        "seq": 23,
+        "seq": 15,
         "title": "Article Views I",
         "difficulty": "Easy",
         "frequency": 42.2,
@@ -195,7 +125,7 @@ export const tcsPatterns = [
         "topics": "Database"
       },
       {
-        "seq": 24,
+        "seq": 16,
         "title": "Range Sum Query - Immutable",
         "difficulty": "Easy",
         "frequency": 42.2,
@@ -203,7 +133,7 @@ export const tcsPatterns = [
         "topics": "Array, Design, Prefix Sum"
       },
       {
-        "seq": 25,
+        "seq": 17,
         "title": "String to Integer (atoi)",
         "difficulty": "Medium",
         "frequency": 42.2,
@@ -211,7 +141,7 @@ export const tcsPatterns = [
         "topics": "String"
       },
       {
-        "seq": 26,
+        "seq": 18,
         "title": "Employee Bonus",
         "difficulty": "Easy",
         "frequency": 33.3,
@@ -219,7 +149,7 @@ export const tcsPatterns = [
         "topics": "Database"
       },
       {
-        "seq": 27,
+        "seq": 19,
         "title": "Longest Consecutive Sequence",
         "difficulty": "Medium",
         "frequency": 33.3,
@@ -227,7 +157,7 @@ export const tcsPatterns = [
         "topics": "Array, Hash Table, Union-Find"
       },
       {
-        "seq": 28,
+        "seq": 20,
         "title": "Recyclable and Low Fat Products",
         "difficulty": "Easy",
         "frequency": 33.3,
@@ -235,7 +165,7 @@ export const tcsPatterns = [
         "topics": "Database"
       },
       {
-        "seq": 29,
+        "seq": 21,
         "title": "First Missing Positive",
         "difficulty": "Hard",
         "frequency": 33.3,
@@ -243,7 +173,7 @@ export const tcsPatterns = [
         "topics": "Array, Hash Table"
       },
       {
-        "seq": 30,
+        "seq": 22,
         "title": "Running Sum of 1d Array",
         "difficulty": "Easy",
         "frequency": 33.3,
@@ -251,7 +181,7 @@ export const tcsPatterns = [
         "topics": "Array, Prefix Sum"
       },
       {
-        "seq": 31,
+        "seq": 23,
         "title": "Replace Employee ID With The Unique Identifier",
         "difficulty": "Easy",
         "frequency": 33.3,
@@ -259,7 +189,7 @@ export const tcsPatterns = [
         "topics": "Database"
       },
       {
-        "seq": 32,
+        "seq": 24,
         "title": "Repeated Substring Pattern",
         "difficulty": "Easy",
         "frequency": 33.3,
@@ -267,7 +197,7 @@ export const tcsPatterns = [
         "topics": "String, String Matching, Z Algorithm, Knuth–Morris–Pratt Algorithm"
       },
       {
-        "seq": 33,
+        "seq": 25,
         "title": "Return Length of Arguments Passed",
         "difficulty": "Easy",
         "frequency": 33.3,
@@ -275,7 +205,7 @@ export const tcsPatterns = [
         "topics": ""
       },
       {
-        "seq": 34,
+        "seq": 26,
         "title": "Find the Original Typed String I",
         "difficulty": "Easy",
         "frequency": 33.3,
@@ -283,7 +213,7 @@ export const tcsPatterns = [
         "topics": "String"
       },
       {
-        "seq": 35,
+        "seq": 27,
         "title": "Valid Word",
         "difficulty": "Easy",
         "frequency": 33.3,
@@ -291,7 +221,7 @@ export const tcsPatterns = [
         "topics": "String"
       },
       {
-        "seq": 36,
+        "seq": 28,
         "title": "Longest Balanced Substring II",
         "difficulty": "Medium",
         "frequency": 33.3,
@@ -299,7 +229,7 @@ export const tcsPatterns = [
         "topics": "Hash Table, String, Prefix Sum"
       },
       {
-        "seq": 37,
+        "seq": 29,
         "title": "Max Consecutive Ones",
         "difficulty": "Easy",
         "frequency": 33.3,
@@ -307,7 +237,7 @@ export const tcsPatterns = [
         "topics": "Array"
       },
       {
-        "seq": 38,
+        "seq": 30,
         "title": "Zigzag Conversion",
         "difficulty": "Medium",
         "frequency": 33.3,
@@ -315,7 +245,7 @@ export const tcsPatterns = [
         "topics": "String"
       },
       {
-        "seq": 39,
+        "seq": 31,
         "title": "Teemo Attacking",
         "difficulty": "Easy",
         "frequency": 33.3,
@@ -323,7 +253,7 @@ export const tcsPatterns = [
         "topics": "Array, Simulation"
       },
       {
-        "seq": 40,
+        "seq": 32,
         "title": "Continuous Subarray Sum",
         "difficulty": "Medium",
         "frequency": 33.3,
@@ -331,7 +261,7 @@ export const tcsPatterns = [
         "topics": "Array, Hash Table, Math, Prefix Sum, Pigeonhole Principle"
       },
       {
-        "seq": 41,
+        "seq": 33,
         "title": "Department Highest Salary",
         "difficulty": "Medium",
         "frequency": 33.3,
@@ -339,7 +269,7 @@ export const tcsPatterns = [
         "topics": "Database"
       },
       {
-        "seq": 42,
+        "seq": 34,
         "title": "Find All Numbers Disappeared in an Array",
         "difficulty": "Easy",
         "frequency": 33.3,
@@ -347,7 +277,7 @@ export const tcsPatterns = [
         "topics": "Array, Hash Table"
       },
       {
-        "seq": 43,
+        "seq": 35,
         "title": "Managers with at Least 5 Direct Reports",
         "difficulty": "Medium",
         "frequency": 33.3,
@@ -355,7 +285,7 @@ export const tcsPatterns = [
         "topics": "Database"
       },
       {
-        "seq": 44,
+        "seq": 36,
         "title": "Customer Who Visited but Did Not Make Any Transactions",
         "difficulty": "Easy",
         "frequency": 33.3,
@@ -363,7 +293,7 @@ export const tcsPatterns = [
         "topics": "Database"
       },
       {
-        "seq": 45,
+        "seq": 37,
         "title": "Count and Say",
         "difficulty": "Medium",
         "frequency": 33.3,
@@ -371,7 +301,7 @@ export const tcsPatterns = [
         "topics": "String"
       },
       {
-        "seq": 46,
+        "seq": 38,
         "title": "Find Pivot Index",
         "difficulty": "Easy",
         "frequency": 33.3,
@@ -379,7 +309,7 @@ export const tcsPatterns = [
         "topics": "Array, Prefix Sum"
       },
       {
-        "seq": 47,
+        "seq": 39,
         "title": "Top K Frequent Elements",
         "difficulty": "Medium",
         "frequency": 33.3,
@@ -387,7 +317,7 @@ export const tcsPatterns = [
         "topics": "Array, Hash Table, Divide and Conquer, Sorting, Heap (Priority Queue), Bucket Sort, Counting, Quickselect"
       },
       {
-        "seq": 48,
+        "seq": 40,
         "title": "Combine Two Tables",
         "difficulty": "Easy",
         "frequency": 33.3,
@@ -395,12 +325,82 @@ export const tcsPatterns = [
         "topics": "Database"
       },
       {
-        "seq": 49,
+        "seq": 41,
         "title": "Detect Capital",
         "difficulty": "Easy",
         "frequency": 33.3,
         "link": "https://leetcode.com/problems/detect-capital",
         "topics": "String"
+      }
+    ]
+  },
+  {
+    "id": "sorting",
+    "name": "Sorting Algorithms",
+    "problems": [
+      {
+        "seq": 42,
+        "title": "Sort Colors",
+        "difficulty": "Medium",
+        "frequency": 73.6,
+        "link": "https://leetcode.com/problems/sort-colors",
+        "topics": "Array, Two Pointers, Sorting, Quicksort, Bubble Sort"
+      },
+      {
+        "seq": 43,
+        "title": "Squares of a Sorted Array",
+        "difficulty": "Easy",
+        "frequency": 53.7,
+        "link": "https://leetcode.com/problems/squares-of-a-sorted-array",
+        "topics": "Array, Two Pointers, Sorting"
+      },
+      {
+        "seq": 44,
+        "title": "Sort an Array",
+        "difficulty": "Medium",
+        "frequency": 48.7,
+        "link": "https://leetcode.com/problems/sort-an-array",
+        "topics": "Array, Divide and Conquer, Sorting, Heap (Priority Queue), Merge Sort, Bucket Sort, Radix Sort, Counting Sort"
+      },
+      {
+        "seq": 45,
+        "title": "Maximum Product of Three Numbers",
+        "difficulty": "Easy",
+        "frequency": 42.2,
+        "link": "https://leetcode.com/problems/maximum-product-of-three-numbers",
+        "topics": "Array, Math, Sorting"
+      },
+      {
+        "seq": 46,
+        "title": "Minimum Moves to Equal Array Elements II",
+        "difficulty": "Medium",
+        "frequency": 42.2,
+        "link": "https://leetcode.com/problems/minimum-moves-to-equal-array-elements-ii",
+        "topics": "Array, Math, Sorting"
+      },
+      {
+        "seq": 47,
+        "title": "Third Maximum Number",
+        "difficulty": "Easy",
+        "frequency": 42.2,
+        "link": "https://leetcode.com/problems/third-maximum-number",
+        "topics": "Array, Sorting"
+      },
+      {
+        "seq": 48,
+        "title": "How Many Numbers Are Smaller Than the Current Number",
+        "difficulty": "Easy",
+        "frequency": 33.3,
+        "link": "https://leetcode.com/problems/how-many-numbers-are-smaller-than-the-current-number",
+        "topics": "Array, Hash Table, Sorting, Counting Sort"
+      },
+      {
+        "seq": 49,
+        "title": "Maximum Product of Two Elements in an Array",
+        "difficulty": "Easy",
+        "frequency": 33.3,
+        "link": "https://leetcode.com/problems/maximum-product-of-two-elements-in-an-array",
+        "topics": "Array, Sorting, Heap (Priority Queue)"
       }
     ]
   },
@@ -625,105 +625,11 @@ export const tcsPatterns = [
     ]
   },
   {
-    "id": "stack",
-    "name": "Stack",
-    "problems": [
-      {
-        "seq": 76,
-        "title": "Valid Parentheses",
-        "difficulty": "Easy",
-        "frequency": 73.6,
-        "link": "https://leetcode.com/problems/valid-parentheses",
-        "topics": "String, Stack, Bracket Sequences"
-      },
-      {
-        "seq": 77,
-        "title": "Trapping Rain Water",
-        "difficulty": "Hard",
-        "frequency": 53.7,
-        "link": "https://leetcode.com/problems/trapping-rain-water",
-        "topics": "Array, Two Pointers, Dynamic Programming, Stack, Monotonic Stack"
-      },
-      {
-        "seq": 78,
-        "title": "Min Stack",
-        "difficulty": "Medium",
-        "frequency": 48.7,
-        "link": "https://leetcode.com/problems/min-stack",
-        "topics": "Stack, Design"
-      },
-      {
-        "seq": 79,
-        "title": "Remove All Occurrences of a Substring",
-        "difficulty": "Medium",
-        "frequency": 33.3,
-        "link": "https://leetcode.com/problems/remove-all-occurrences-of-a-substring",
-        "topics": "String, Stack, Simulation"
-      },
-      {
-        "seq": 80,
-        "title": "Maximum Nesting Depth of the Parentheses",
-        "difficulty": "Easy",
-        "frequency": 33.3,
-        "link": "https://leetcode.com/problems/maximum-nesting-depth-of-the-parentheses",
-        "topics": "String, Stack, Bracket Sequences"
-      },
-      {
-        "seq": 81,
-        "title": "Next Greater Element II",
-        "difficulty": "Medium",
-        "frequency": 33.3,
-        "link": "https://leetcode.com/problems/next-greater-element-ii",
-        "topics": "Array, Stack, Monotonic Stack"
-      },
-      {
-        "seq": 82,
-        "title": "Daily Temperatures",
-        "difficulty": "Medium",
-        "frequency": 33.3,
-        "link": "https://leetcode.com/problems/daily-temperatures",
-        "topics": "Array, Stack, Monotonic Stack"
-      },
-      {
-        "seq": 83,
-        "title": "Next Greater Element I",
-        "difficulty": "Easy",
-        "frequency": 33.3,
-        "link": "https://leetcode.com/problems/next-greater-element-i",
-        "topics": "Array, Hash Table, Stack, Monotonic Stack"
-      },
-      {
-        "seq": 84,
-        "title": "Decode String",
-        "difficulty": "Medium",
-        "frequency": 33.3,
-        "link": "https://leetcode.com/problems/decode-string",
-        "topics": "String, Stack, Recursion"
-      },
-      {
-        "seq": 85,
-        "title": "Asteroid Collision",
-        "difficulty": "Medium",
-        "frequency": 33.3,
-        "link": "https://leetcode.com/problems/asteroid-collision",
-        "topics": "Array, Stack, Simulation"
-      },
-      {
-        "seq": 86,
-        "title": "Largest Rectangle in Histogram",
-        "difficulty": "Hard",
-        "frequency": 33.3,
-        "link": "https://leetcode.com/problems/largest-rectangle-in-histogram",
-        "topics": "Array, Stack, Monotonic Stack, Range Minimum/Maximum Query"
-      }
-    ]
-  },
-  {
     "id": "binary-search",
     "name": "Binary Search",
     "problems": [
       {
-        "seq": 87,
+        "seq": 76,
         "title": "Median of Two Sorted Arrays",
         "difficulty": "Hard",
         "frequency": 64.4,
@@ -731,7 +637,7 @@ export const tcsPatterns = [
         "topics": "Array, Binary Search, Divide and Conquer"
       },
       {
-        "seq": 88,
+        "seq": 77,
         "title": "Search in Rotated Sorted Array",
         "difficulty": "Medium",
         "frequency": 61.4,
@@ -739,7 +645,7 @@ export const tcsPatterns = [
         "topics": "Array, Binary Search"
       },
       {
-        "seq": 89,
+        "seq": 78,
         "title": "Find First and Last Position of Element in Sorted Array",
         "difficulty": "Medium",
         "frequency": 57.8,
@@ -747,7 +653,7 @@ export const tcsPatterns = [
         "topics": "Array, Binary Search"
       },
       {
-        "seq": 90,
+        "seq": 79,
         "title": "Sqrt(x)",
         "difficulty": "Easy",
         "frequency": 53.7,
@@ -755,7 +661,7 @@ export const tcsPatterns = [
         "topics": "Math, Binary Search, Newton's Method"
       },
       {
-        "seq": 91,
+        "seq": 80,
         "title": "Peak Index in a Mountain Array",
         "difficulty": "Medium",
         "frequency": 53.7,
@@ -763,7 +669,7 @@ export const tcsPatterns = [
         "topics": "Array, Binary Search, Ternary Search"
       },
       {
-        "seq": 92,
+        "seq": 81,
         "title": "Search in Rotated Sorted Array II",
         "difficulty": "Medium",
         "frequency": 48.7,
@@ -771,7 +677,7 @@ export const tcsPatterns = [
         "topics": "Array, Binary Search"
       },
       {
-        "seq": 93,
+        "seq": 82,
         "title": "Single Element in a Sorted Array",
         "difficulty": "Medium",
         "frequency": 48.7,
@@ -779,7 +685,7 @@ export const tcsPatterns = [
         "topics": "Array, Binary Search"
       },
       {
-        "seq": 94,
+        "seq": 83,
         "title": "Find the Duplicate Number",
         "difficulty": "Medium",
         "frequency": 42.2,
@@ -787,7 +693,7 @@ export const tcsPatterns = [
         "topics": "Array, Two Pointers, Binary Search, Bit Manipulation, Pigeonhole Principle, Floyd's Cycle Finding Algorithm"
       },
       {
-        "seq": 95,
+        "seq": 84,
         "title": "Search Insert Position",
         "difficulty": "Easy",
         "frequency": 42.2,
@@ -795,7 +701,7 @@ export const tcsPatterns = [
         "topics": "Array, Binary Search"
       },
       {
-        "seq": 96,
+        "seq": 85,
         "title": "Koko Eating Bananas",
         "difficulty": "Medium",
         "frequency": 42.2,
@@ -803,7 +709,7 @@ export const tcsPatterns = [
         "topics": "Array, Binary Search"
       },
       {
-        "seq": 97,
+        "seq": 86,
         "title": "Two Sum II - Input Array Is Sorted",
         "difficulty": "Medium",
         "frequency": 42.2,
@@ -811,7 +717,7 @@ export const tcsPatterns = [
         "topics": "Array, Two Pointers, Binary Search"
       },
       {
-        "seq": 98,
+        "seq": 87,
         "title": "K-diff Pairs in an Array",
         "difficulty": "Medium",
         "frequency": 33.3,
@@ -819,7 +725,7 @@ export const tcsPatterns = [
         "topics": "Array, Hash Table, Two Pointers, Binary Search, Sorting"
       },
       {
-        "seq": 99,
+        "seq": 88,
         "title": "Count the Number of Fair Pairs",
         "difficulty": "Medium",
         "frequency": 33.3,
@@ -827,7 +733,7 @@ export const tcsPatterns = [
         "topics": "Array, Two Pointers, Binary Search, Sorting"
       },
       {
-        "seq": 100,
+        "seq": 89,
         "title": "Binary Search",
         "difficulty": "Easy",
         "frequency": 33.3,
@@ -835,7 +741,7 @@ export const tcsPatterns = [
         "topics": "Array, Binary Search"
       },
       {
-        "seq": 101,
+        "seq": 90,
         "title": "Find Smallest Letter Greater Than Target",
         "difficulty": "Easy",
         "frequency": 33.3,
@@ -843,7 +749,7 @@ export const tcsPatterns = [
         "topics": "Array, Binary Search"
       },
       {
-        "seq": 102,
+        "seq": 91,
         "title": "Intersection of Two Arrays II",
         "difficulty": "Easy",
         "frequency": 33.3,
@@ -851,7 +757,7 @@ export const tcsPatterns = [
         "topics": "Array, Hash Table, Two Pointers, Binary Search, Sorting"
       },
       {
-        "seq": 103,
+        "seq": 92,
         "title": "Search a 2D Matrix",
         "difficulty": "Medium",
         "frequency": 33.3,
@@ -859,12 +765,106 @@ export const tcsPatterns = [
         "topics": "Array, Binary Search, Matrix"
       },
       {
-        "seq": 104,
+        "seq": 93,
         "title": "Find Minimum in Rotated Sorted Array",
         "difficulty": "Medium",
         "frequency": 33.3,
         "link": "https://leetcode.com/problems/find-minimum-in-rotated-sorted-array",
         "topics": "Array, Binary Search"
+      }
+    ]
+  },
+  {
+    "id": "stack",
+    "name": "Stack",
+    "problems": [
+      {
+        "seq": 94,
+        "title": "Valid Parentheses",
+        "difficulty": "Easy",
+        "frequency": 73.6,
+        "link": "https://leetcode.com/problems/valid-parentheses",
+        "topics": "String, Stack, Bracket Sequences"
+      },
+      {
+        "seq": 95,
+        "title": "Trapping Rain Water",
+        "difficulty": "Hard",
+        "frequency": 53.7,
+        "link": "https://leetcode.com/problems/trapping-rain-water",
+        "topics": "Array, Two Pointers, Dynamic Programming, Stack, Monotonic Stack"
+      },
+      {
+        "seq": 96,
+        "title": "Min Stack",
+        "difficulty": "Medium",
+        "frequency": 48.7,
+        "link": "https://leetcode.com/problems/min-stack",
+        "topics": "Stack, Design"
+      },
+      {
+        "seq": 97,
+        "title": "Remove All Occurrences of a Substring",
+        "difficulty": "Medium",
+        "frequency": 33.3,
+        "link": "https://leetcode.com/problems/remove-all-occurrences-of-a-substring",
+        "topics": "String, Stack, Simulation"
+      },
+      {
+        "seq": 98,
+        "title": "Maximum Nesting Depth of the Parentheses",
+        "difficulty": "Easy",
+        "frequency": 33.3,
+        "link": "https://leetcode.com/problems/maximum-nesting-depth-of-the-parentheses",
+        "topics": "String, Stack, Bracket Sequences"
+      },
+      {
+        "seq": 99,
+        "title": "Next Greater Element II",
+        "difficulty": "Medium",
+        "frequency": 33.3,
+        "link": "https://leetcode.com/problems/next-greater-element-ii",
+        "topics": "Array, Stack, Monotonic Stack"
+      },
+      {
+        "seq": 100,
+        "title": "Daily Temperatures",
+        "difficulty": "Medium",
+        "frequency": 33.3,
+        "link": "https://leetcode.com/problems/daily-temperatures",
+        "topics": "Array, Stack, Monotonic Stack"
+      },
+      {
+        "seq": 101,
+        "title": "Next Greater Element I",
+        "difficulty": "Easy",
+        "frequency": 33.3,
+        "link": "https://leetcode.com/problems/next-greater-element-i",
+        "topics": "Array, Hash Table, Stack, Monotonic Stack"
+      },
+      {
+        "seq": 102,
+        "title": "Decode String",
+        "difficulty": "Medium",
+        "frequency": 33.3,
+        "link": "https://leetcode.com/problems/decode-string",
+        "topics": "String, Stack, Recursion"
+      },
+      {
+        "seq": 103,
+        "title": "Asteroid Collision",
+        "difficulty": "Medium",
+        "frequency": 33.3,
+        "link": "https://leetcode.com/problems/asteroid-collision",
+        "topics": "Array, Stack, Simulation"
+      },
+      {
+        "seq": 104,
+        "title": "Largest Rectangle in Histogram",
+        "difficulty": "Hard",
+        "frequency": 33.3,
+        "link": "https://leetcode.com/problems/largest-rectangle-in-histogram",
+        "topics": "Array, Stack, Monotonic Stack, Range Minimum/Maximum Query"
       }
     ]
   },
@@ -1033,25 +1033,11 @@ export const tcsPatterns = [
     ]
   },
   {
-    "id": "tries",
-    "name": "Tries",
-    "problems": [
-      {
-        "seq": 124,
-        "title": "Longest Common Prefix",
-        "difficulty": "Easy",
-        "frequency": 71.7,
-        "link": "https://leetcode.com/problems/longest-common-prefix",
-        "topics": "Array, String, Trie"
-      }
-    ]
-  },
-  {
     "id": "heap-priority-queue",
     "name": "Heap & Priority Queue",
     "problems": [
       {
-        "seq": 125,
+        "seq": 124,
         "title": "Task Scheduler",
         "difficulty": "Medium",
         "frequency": 69.5,
@@ -1059,7 +1045,7 @@ export const tcsPatterns = [
         "topics": "Array, Hash Table, Greedy, Sorting, Heap (Priority Queue), Counting"
       },
       {
-        "seq": 126,
+        "seq": 125,
         "title": "Find Subsequence of Length K With the Largest Sum",
         "difficulty": "Easy",
         "frequency": 33.3,
@@ -1073,7 +1059,7 @@ export const tcsPatterns = [
     "name": "Backtracking",
     "problems": [
       {
-        "seq": 127,
+        "seq": 126,
         "title": "Letter Combinations of a Phone Number",
         "difficulty": "Medium",
         "frequency": 53.7,
@@ -1081,7 +1067,7 @@ export const tcsPatterns = [
         "topics": "Hash Table, String, Backtracking"
       },
       {
-        "seq": 128,
+        "seq": 127,
         "title": "Generate Parentheses",
         "difficulty": "Medium",
         "frequency": 42.2,
@@ -1089,7 +1075,7 @@ export const tcsPatterns = [
         "topics": "String, Dynamic Programming, Backtracking, Bracket Sequences"
       },
       {
-        "seq": 129,
+        "seq": 128,
         "title": "Subsets",
         "difficulty": "Medium",
         "frequency": 42.2,
@@ -1097,7 +1083,7 @@ export const tcsPatterns = [
         "topics": "Array, Backtracking, Bit Manipulation"
       },
       {
-        "seq": 130,
+        "seq": 129,
         "title": "N-Queens",
         "difficulty": "Hard",
         "frequency": 42.2,
@@ -1105,7 +1091,7 @@ export const tcsPatterns = [
         "topics": "Array, Backtracking, Algorithm X"
       },
       {
-        "seq": 131,
+        "seq": 130,
         "title": "Permutations",
         "difficulty": "Medium",
         "frequency": 42.2,
@@ -1113,12 +1099,26 @@ export const tcsPatterns = [
         "topics": "Array, Backtracking"
       },
       {
-        "seq": 132,
+        "seq": 131,
         "title": "Subsets II",
         "difficulty": "Medium",
         "frequency": 42.2,
         "link": "https://leetcode.com/problems/subsets-ii",
         "topics": "Array, Backtracking, Bit Manipulation"
+      }
+    ]
+  },
+  {
+    "id": "tries",
+    "name": "Tries",
+    "problems": [
+      {
+        "seq": 132,
+        "title": "Longest Common Prefix",
+        "difficulty": "Easy",
+        "frequency": 71.7,
+        "link": "https://leetcode.com/problems/longest-common-prefix",
+        "topics": "Array, String, Trie"
       }
     ]
   },
@@ -1145,185 +1145,11 @@ export const tcsPatterns = [
     ]
   },
   {
-    "id": "dynamic-programming",
-    "name": "Dynamic Programming",
-    "problems": [
-      {
-        "seq": 135,
-        "title": "Maximum Subarray",
-        "difficulty": "Medium",
-        "frequency": 88.5,
-        "link": "https://leetcode.com/problems/maximum-subarray",
-        "topics": "Array, Divide and Conquer, Dynamic Programming"
-      },
-      {
-        "seq": 136,
-        "title": "Best Time to Buy and Sell Stock",
-        "difficulty": "Easy",
-        "frequency": 78.7,
-        "link": "https://leetcode.com/problems/best-time-to-buy-and-sell-stock",
-        "topics": "Array, Dynamic Programming"
-      },
-      {
-        "seq": 137,
-        "title": "Maximum Product Subarray",
-        "difficulty": "Medium",
-        "frequency": 67.1,
-        "link": "https://leetcode.com/problems/maximum-product-subarray",
-        "topics": "Array, Dynamic Programming"
-      },
-      {
-        "seq": 138,
-        "title": "Climbing Stairs",
-        "difficulty": "Easy",
-        "frequency": 61.4,
-        "link": "https://leetcode.com/problems/climbing-stairs",
-        "topics": "Math, Dynamic Programming, Memoization"
-      },
-      {
-        "seq": 139,
-        "title": "Fibonacci Number",
-        "difficulty": "Easy",
-        "frequency": 57.8,
-        "link": "https://leetcode.com/problems/fibonacci-number",
-        "topics": "Math, Dynamic Programming, Recursion, Memoization"
-      },
-      {
-        "seq": 140,
-        "title": "Smallest Sufficient Team",
-        "difficulty": "Hard",
-        "frequency": 57.8,
-        "link": "https://leetcode.com/problems/smallest-sufficient-team",
-        "topics": "Array, Dynamic Programming, Bit Manipulation, Bitmask"
-      },
-      {
-        "seq": 141,
-        "title": "Burst Balloons",
-        "difficulty": "Hard",
-        "frequency": 57.8,
-        "link": "https://leetcode.com/problems/burst-balloons",
-        "topics": "Array, Dynamic Programming"
-      },
-      {
-        "seq": 142,
-        "title": "Unique Paths",
-        "difficulty": "Medium",
-        "frequency": 53.7,
-        "link": "https://leetcode.com/problems/unique-paths",
-        "topics": "Math, Dynamic Programming, Combinatorics"
-      },
-      {
-        "seq": 143,
-        "title": "Pascal's Triangle",
-        "difficulty": "Easy",
-        "frequency": 53.7,
-        "link": "https://leetcode.com/problems/pascals-triangle",
-        "topics": "Array, Dynamic Programming"
-      },
-      {
-        "seq": 144,
-        "title": "Tallest Billboard",
-        "difficulty": "Hard",
-        "frequency": 48.7,
-        "link": "https://leetcode.com/problems/tallest-billboard",
-        "topics": "Array, Dynamic Programming, Meet in the Middle, Knapsack Problem, 0-1 Knapsack"
-      },
-      {
-        "seq": 145,
-        "title": "Partition Equal Subset Sum",
-        "difficulty": "Medium",
-        "frequency": 42.2,
-        "link": "https://leetcode.com/problems/partition-equal-subset-sum",
-        "topics": "Array, Dynamic Programming, Knapsack Problem, 0-1 Knapsack"
-      },
-      {
-        "seq": 146,
-        "title": "House Robber",
-        "difficulty": "Medium",
-        "frequency": 42.2,
-        "link": "https://leetcode.com/problems/house-robber",
-        "topics": "Array, Dynamic Programming"
-      },
-      {
-        "seq": 147,
-        "title": "Best Time to Buy and Sell Stock II",
-        "difficulty": "Medium",
-        "frequency": 42.2,
-        "link": "https://leetcode.com/problems/best-time-to-buy-and-sell-stock-ii",
-        "topics": "Array, Dynamic Programming, Greedy"
-      },
-      {
-        "seq": 148,
-        "title": "Regular Expression Matching",
-        "difficulty": "Hard",
-        "frequency": 42.2,
-        "link": "https://leetcode.com/problems/regular-expression-matching",
-        "topics": "String, Dynamic Programming, Recursion"
-      },
-      {
-        "seq": 149,
-        "title": "Longest Palindromic Subsequence",
-        "difficulty": "Medium",
-        "frequency": 42.2,
-        "link": "https://leetcode.com/problems/longest-palindromic-subsequence",
-        "topics": "String, Dynamic Programming"
-      },
-      {
-        "seq": 150,
-        "title": "Longest Increasing Subsequence",
-        "difficulty": "Medium",
-        "frequency": 42.2,
-        "link": "https://leetcode.com/problems/longest-increasing-subsequence",
-        "topics": "Array, Binary Search, Dynamic Programming, Longest Increasing Subsequence"
-      },
-      {
-        "seq": 151,
-        "title": "Jump Game II",
-        "difficulty": "Medium",
-        "frequency": 33.3,
-        "link": "https://leetcode.com/problems/jump-game-ii",
-        "topics": "Array, Dynamic Programming, Greedy"
-      },
-      {
-        "seq": 152,
-        "title": "Maximal Rectangle",
-        "difficulty": "Hard",
-        "frequency": 33.3,
-        "link": "https://leetcode.com/problems/maximal-rectangle",
-        "topics": "Array, Dynamic Programming, Stack, Matrix, Monotonic Stack"
-      },
-      {
-        "seq": 153,
-        "title": "Maximum Number of Events That Can Be Attended II",
-        "difficulty": "Hard",
-        "frequency": 33.3,
-        "link": "https://leetcode.com/problems/maximum-number-of-events-that-can-be-attended-ii",
-        "topics": "Array, Binary Search, Dynamic Programming, Sorting"
-      },
-      {
-        "seq": 154,
-        "title": "Longest Common Subsequence",
-        "difficulty": "Medium",
-        "frequency": 33.3,
-        "link": "https://leetcode.com/problems/longest-common-subsequence",
-        "topics": "String, Dynamic Programming, Longest Common Subsequence"
-      },
-      {
-        "seq": 155,
-        "title": "Distinct Subsequences",
-        "difficulty": "Hard",
-        "frequency": 33.3,
-        "link": "https://leetcode.com/problems/distinct-subsequences",
-        "topics": "String, Dynamic Programming"
-      }
-    ]
-  },
-  {
     "id": "greedy",
     "name": "Greedy",
     "problems": [
       {
-        "seq": 156,
+        "seq": 135,
         "title": "Jump Game",
         "difficulty": "Medium",
         "frequency": 48.7,
@@ -1331,7 +1157,7 @@ export const tcsPatterns = [
         "topics": "Array, Dynamic Programming, Greedy"
       },
       {
-        "seq": 157,
+        "seq": 136,
         "title": "Assign Cookies",
         "difficulty": "Easy",
         "frequency": 42.2,
@@ -1339,7 +1165,7 @@ export const tcsPatterns = [
         "topics": "Array, Two Pointers, Greedy, Sorting, Quicksort"
       },
       {
-        "seq": 158,
+        "seq": 137,
         "title": "Lemonade Change",
         "difficulty": "Easy",
         "frequency": 33.3,
@@ -1353,7 +1179,7 @@ export const tcsPatterns = [
     "name": "Intervals",
     "problems": [
       {
-        "seq": 159,
+        "seq": 138,
         "title": "Merge Intervals",
         "difficulty": "Medium",
         "frequency": 57.8,
@@ -1361,7 +1187,7 @@ export const tcsPatterns = [
         "topics": "Array, Sorting, Quicksort"
       },
       {
-        "seq": 160,
+        "seq": 139,
         "title": "Non-overlapping Intervals",
         "difficulty": "Medium",
         "frequency": 42.2,
@@ -1369,12 +1195,186 @@ export const tcsPatterns = [
         "topics": "Array, Dynamic Programming, Greedy, Sorting"
       },
       {
-        "seq": 161,
+        "seq": 140,
         "title": "Insert Interval",
         "difficulty": "Medium",
         "frequency": 33.3,
         "link": "https://leetcode.com/problems/insert-interval",
         "topics": "Array"
+      }
+    ]
+  },
+  {
+    "id": "dynamic-programming",
+    "name": "Dynamic Programming",
+    "problems": [
+      {
+        "seq": 141,
+        "title": "Maximum Subarray",
+        "difficulty": "Medium",
+        "frequency": 88.5,
+        "link": "https://leetcode.com/problems/maximum-subarray",
+        "topics": "Array, Divide and Conquer, Dynamic Programming"
+      },
+      {
+        "seq": 142,
+        "title": "Best Time to Buy and Sell Stock",
+        "difficulty": "Easy",
+        "frequency": 78.7,
+        "link": "https://leetcode.com/problems/best-time-to-buy-and-sell-stock",
+        "topics": "Array, Dynamic Programming"
+      },
+      {
+        "seq": 143,
+        "title": "Maximum Product Subarray",
+        "difficulty": "Medium",
+        "frequency": 67.1,
+        "link": "https://leetcode.com/problems/maximum-product-subarray",
+        "topics": "Array, Dynamic Programming"
+      },
+      {
+        "seq": 144,
+        "title": "Climbing Stairs",
+        "difficulty": "Easy",
+        "frequency": 61.4,
+        "link": "https://leetcode.com/problems/climbing-stairs",
+        "topics": "Math, Dynamic Programming, Memoization"
+      },
+      {
+        "seq": 145,
+        "title": "Fibonacci Number",
+        "difficulty": "Easy",
+        "frequency": 57.8,
+        "link": "https://leetcode.com/problems/fibonacci-number",
+        "topics": "Math, Dynamic Programming, Recursion, Memoization"
+      },
+      {
+        "seq": 146,
+        "title": "Smallest Sufficient Team",
+        "difficulty": "Hard",
+        "frequency": 57.8,
+        "link": "https://leetcode.com/problems/smallest-sufficient-team",
+        "topics": "Array, Dynamic Programming, Bit Manipulation, Bitmask"
+      },
+      {
+        "seq": 147,
+        "title": "Burst Balloons",
+        "difficulty": "Hard",
+        "frequency": 57.8,
+        "link": "https://leetcode.com/problems/burst-balloons",
+        "topics": "Array, Dynamic Programming"
+      },
+      {
+        "seq": 148,
+        "title": "Unique Paths",
+        "difficulty": "Medium",
+        "frequency": 53.7,
+        "link": "https://leetcode.com/problems/unique-paths",
+        "topics": "Math, Dynamic Programming, Combinatorics"
+      },
+      {
+        "seq": 149,
+        "title": "Pascal's Triangle",
+        "difficulty": "Easy",
+        "frequency": 53.7,
+        "link": "https://leetcode.com/problems/pascals-triangle",
+        "topics": "Array, Dynamic Programming"
+      },
+      {
+        "seq": 150,
+        "title": "Tallest Billboard",
+        "difficulty": "Hard",
+        "frequency": 48.7,
+        "link": "https://leetcode.com/problems/tallest-billboard",
+        "topics": "Array, Dynamic Programming, Meet in the Middle, Knapsack Problem, 0-1 Knapsack"
+      },
+      {
+        "seq": 151,
+        "title": "Partition Equal Subset Sum",
+        "difficulty": "Medium",
+        "frequency": 42.2,
+        "link": "https://leetcode.com/problems/partition-equal-subset-sum",
+        "topics": "Array, Dynamic Programming, Knapsack Problem, 0-1 Knapsack"
+      },
+      {
+        "seq": 152,
+        "title": "House Robber",
+        "difficulty": "Medium",
+        "frequency": 42.2,
+        "link": "https://leetcode.com/problems/house-robber",
+        "topics": "Array, Dynamic Programming"
+      },
+      {
+        "seq": 153,
+        "title": "Best Time to Buy and Sell Stock II",
+        "difficulty": "Medium",
+        "frequency": 42.2,
+        "link": "https://leetcode.com/problems/best-time-to-buy-and-sell-stock-ii",
+        "topics": "Array, Dynamic Programming, Greedy"
+      },
+      {
+        "seq": 154,
+        "title": "Regular Expression Matching",
+        "difficulty": "Hard",
+        "frequency": 42.2,
+        "link": "https://leetcode.com/problems/regular-expression-matching",
+        "topics": "String, Dynamic Programming, Recursion"
+      },
+      {
+        "seq": 155,
+        "title": "Longest Palindromic Subsequence",
+        "difficulty": "Medium",
+        "frequency": 42.2,
+        "link": "https://leetcode.com/problems/longest-palindromic-subsequence",
+        "topics": "String, Dynamic Programming"
+      },
+      {
+        "seq": 156,
+        "title": "Longest Increasing Subsequence",
+        "difficulty": "Medium",
+        "frequency": 42.2,
+        "link": "https://leetcode.com/problems/longest-increasing-subsequence",
+        "topics": "Array, Binary Search, Dynamic Programming, Longest Increasing Subsequence"
+      },
+      {
+        "seq": 157,
+        "title": "Jump Game II",
+        "difficulty": "Medium",
+        "frequency": 33.3,
+        "link": "https://leetcode.com/problems/jump-game-ii",
+        "topics": "Array, Dynamic Programming, Greedy"
+      },
+      {
+        "seq": 158,
+        "title": "Maximal Rectangle",
+        "difficulty": "Hard",
+        "frequency": 33.3,
+        "link": "https://leetcode.com/problems/maximal-rectangle",
+        "topics": "Array, Dynamic Programming, Stack, Matrix, Monotonic Stack"
+      },
+      {
+        "seq": 159,
+        "title": "Maximum Number of Events That Can Be Attended II",
+        "difficulty": "Hard",
+        "frequency": 33.3,
+        "link": "https://leetcode.com/problems/maximum-number-of-events-that-can-be-attended-ii",
+        "topics": "Array, Binary Search, Dynamic Programming, Sorting"
+      },
+      {
+        "seq": 160,
+        "title": "Longest Common Subsequence",
+        "difficulty": "Medium",
+        "frequency": 33.3,
+        "link": "https://leetcode.com/problems/longest-common-subsequence",
+        "topics": "String, Dynamic Programming, Longest Common Subsequence"
+      },
+      {
+        "seq": 161,
+        "title": "Distinct Subsequences",
+        "difficulty": "Hard",
+        "frequency": 33.3,
+        "link": "https://leetcode.com/problems/distinct-subsequences",
+        "topics": "String, Dynamic Programming"
       }
     ]
   },
