@@ -12,6 +12,7 @@ import VaultSubjectView from './components/VaultSubjectView';
 import CommandPalette from './components/CommandPalette';
 import PasswordGate from './components/PasswordGate';
 import TcsSection from './components/TcsSection';
+import ErrorBoundary from './components/ErrorBoundary';
 
 function resolveInitialState() {
   const hash = window.location.hash.replace('#', '').trim();
@@ -539,15 +540,17 @@ export default function App() {
                   subject={activeVaultSubject}
                 />
               ) : currentProblem ? (
-                <ProblemDetail
-                  problem={currentProblem}
-                  patternName={activePattern?.name || ''}
-                  onBack={handleBackToPattern}
-                  allProblems={activePattern?.problems || []}
-                  onSelectProblem={handleSelectProblem}
-                  isRevised={revisedProblems.has(currentProblem.id)}
-                  onToggleRevised={() => handleToggleRevised(currentProblem.id)}
-                />
+                <ErrorBoundary onReset={handleBackToPattern}>
+                  <ProblemDetail
+                    problem={currentProblem}
+                    patternName={activePattern?.name || ''}
+                    onBack={handleBackToPattern}
+                    allProblems={activePattern?.problems || []}
+                    onSelectProblem={handleSelectProblem}
+                    isRevised={revisedProblems.has(currentProblem.id)}
+                    onToggleRevised={() => handleToggleRevised(currentProblem.id)}
+                  />
+                </ErrorBoundary>
               ) : (
                 <ProblemList
                   pattern={activePattern}

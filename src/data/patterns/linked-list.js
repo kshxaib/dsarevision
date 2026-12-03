@@ -3,6 +3,75 @@ import { p } from '../helper.js';
 export const linkedList = {
     id: 'linked-list',
     name: 'Linked List',
+    cheatSheet: {
+      videoUrl: 'https://www.youtube.com/watch?v=nWbD3BUymbI',
+      summary: 'Linked lists are linear data structures optimized for dynamic memory allocation and efficient insertion or deletion operations compared to arrays.',
+      sections: [
+        {
+          title: 'When to Use & Core Cues',
+          items: [
+            {
+              label: 'Dynamic Sizing',
+              text: 'Use when the total number of elements is unknown or frequently changes.'
+            },
+            {
+              label: 'Efficient Modification',
+              text: 'Choose for O(1) insertions and deletions without needing to shift elements.'
+            },
+            {
+              label: 'Memory Flexibility',
+              text: 'Ideal when non-contiguous memory allocation is required.'
+            }
+          ]
+        },
+        {
+          title: 'Key Techniques & Strategies',
+          items: [
+            {
+              label: 'Fast & Slow Pointers',
+              text: 'Use two pointers at different speeds to find midpoints or detect cycles.'
+            },
+            {
+              label: 'Pointer Reversal',
+              text: 'Manipulate three pointers (prev, current, temp) to reverse links in-place.'
+            },
+            {
+              label: 'Stack Integration',
+              text: 'Use stacks for LIFO access when you need to process nodes in reverse order.'
+            },
+            {
+              label: 'Merge Strategy',
+              text: 'Utilize two-pointer comparison to combine or sort separate linked structures.'
+            }
+          ]
+        },
+        {
+          title: 'Classic Problems & Applications',
+          items: [
+            {
+              label: 'Finding Midpoint',
+              text: 'Fast and slow pointer technique to locate middle node in a single pass.'
+            },
+            {
+              label: 'Cycle Detection',
+              text: "Floyd's cycle-finding algorithm using speed differential between pointers."
+            },
+            {
+              label: 'Reversing Lists',
+              text: 'Three-pointer iterative approach adjusting next references in-place.'
+            },
+            {
+              label: 'Merging Sorted Lists',
+              text: 'Two-pointer comparison and link adjustment across heads.'
+            },
+            {
+              label: 'Addition Operations',
+              text: 'Using stacks for digit-by-digit carry processing in reversed order.'
+            }
+          ]
+        }
+      ]
+    },
     problems: [
       {
         id: 'reverse-linked-list',
@@ -284,100 +353,6 @@ export const linkedList = {
         }
       },
       {
-        id: 'remove-nth-node-from-end-of-list',
-        title: 'Remove Nth Node From End of List',
-        difficulty: 'Medium',
-        leetcodeUrl: 'https://leetcode.com/problems/remove-nth-node-from-end-of-list/description/',
-        definition: 'Given the head of a linked list, remove the nth node from the end of the list and return its head.',
-        examples: [
-          { input: 'head = [1,2,3,4,5], n = 2', output: '[1,2,3,5]' },
-          { input: 'head = [1], n = 1', output: '[]' },
-          { input: 'head = [1,2], n = 1', output: '[1]' }
-        ],
-        brute: {
-          idea: 'Traverse the linked list and collect all node values into an ArrayList. Calculate the index to remove (size - n), remove it from the ArrayList, and rebuild a new linked list.',
-          code: `class Solution {
-    public ListNode removeNthFromEnd(ListNode head, int n) {
-        ArrayList<Integer> list = new ArrayList<>();
-
-        // Collect all node values into an ArrayList
-        ListNode curr = head;
-        while (curr != null) {
-            list.add(curr.val);
-            curr = curr.next;
-        }
-
-        // Identify and remove the target index
-        int removingIdx = list.size() - n;
-        list.remove(removingIdx);
-
-        // Reconstruct linked list from modified ArrayList
-        ListNode dummy = new ListNode(-1);
-        curr = dummy;
-        for (int i = 0; i < list.size(); i++) {
-            curr.next = new ListNode(list.get(i));
-            curr = curr.next;
-        }
-
-        return dummy.next;
-    }
-}`,
-          time: 'O(L)',
-          timeDesc: '• Traversing the list of length L: O(L).\n• Removing element at index (L - n): O(L).\n• Reconstructing the linked list: O(L).\n• Total Time: O(L)',
-          space: 'O(L)',
-          spaceDesc: 'O(L) auxiliary space to store elements in ArrayList and create new list nodes.',
-          walkthrough: [
-            "Initialize an ArrayList list to store integer values.",
-            "Traverse the linked list from head, adding each node's value to list.",
-            "Compute target index to remove: removingIdx = list.size() - n.",
-            "Remove the element at removingIdx from list.",
-            "Initialize dummy = ListNode(-1) and curr = dummy.",
-            "Iterate through remaining elements in list, creating new nodes and linking via curr.next.",
-            "Return dummy.next."
-          ]
-        },
-        optimal: {
-          idea: 'Use a two-pointer sliding window technique with a dummy node. First advance pointer2 by n nodes. Then advance both pointer1 and pointer2 together until pointer2 reaches the last node. pointer1 will then be positioned immediately before the node to be removed.',
-          code: `class Solution {
-    public ListNode removeNthFromEnd(ListNode head, int n) {
-        ListNode dummy = new ListNode(-1);
-        dummy.next = head;
-
-        ListNode pointer1 = dummy;        
-        ListNode pointer2 = dummy;
-
-        // Advance pointer2 by n steps ahead
-        for(int i=0; i<n; i++){
-            pointer2 = pointer2.next;
-        }      
-
-        // Move both pointers until pointer2 reaches the last node
-        while(pointer2.next != null){
-            pointer1 = pointer1.next;
-            pointer2 = pointer2.next;
-        } 
-
-        // Skip the nth node from the end
-        pointer1.next = pointer1.next.next;
-        return dummy.next;
-    }
-}`,
-          time: 'O(L)',
-          timeDesc: '• Single pass through the list of length L: O(L).\n• Total Time: O(L)',
-          space: 'O(1)',
-          spaceDesc: 'O(1) constant auxiliary space using two pointer references and a dummy node.',
-          walkthrough: [
-            "Create a dummy head node dummy with dummy.next = head to handle edge cases like removing the head node.",
-            "Initialize pointer1 = dummy and pointer2 = dummy.",
-            "Advance pointer2 forward by n steps.",
-            "While pointer2.next is not null, move both pointer1 and pointer2 forward by 1 step.",
-            "When pointer2 reaches the end, pointer1 points right before the node to delete.",
-            "Delete target node: pointer1.next = pointer1.next.next.",
-            "Return dummy.next."
-          ]
-        }
-      },
-      {
         id: 'reorder-list',
         title: 'Reorder List',
         difficulty: 'Medium',
@@ -498,109 +473,99 @@ export const linkedList = {
         }
       },
       {
-        id: 'add-two-numbers',
-        title: 'Add Two Numbers',
+        id: 'remove-nth-node-from-end-of-list',
+        title: 'Remove Nth Node From End of List',
         difficulty: 'Medium',
-        leetcodeUrl: 'https://leetcode.com/problems/add-two-numbers/description/',
-        definition: 'Given two non-empty linked lists representing non-negative integers in reverse order, add them and return the sum as a linked list.',
+        leetcodeUrl: 'https://leetcode.com/problems/remove-nth-node-from-end-of-list/description/',
+        definition: 'Given the head of a linked list, remove the nth node from the end of the list and return its head.',
         examples: [
-          { input: 'l1 = [2,4,3], l2 = [5,6,4]', output: '[7,0,8]', explanation: '342 + 465 = 807.' },
-          { input: 'l1 = [0], l2 = [0]', output: '[0]' },
-          { input: 'l1 = [9,9,9,9,9,9,9], l2 = [9,9,9,9]', output: '[8,9,9,9,0,0,0,1]' }
+          { input: 'head = [1,2,3,4,5], n = 2', output: '[1,2,3,5]' },
+          { input: 'head = [1], n = 1', output: '[]' },
+          { input: 'head = [1,2], n = 1', output: '[1]' }
         ],
-        optimal: {
-          idea: 'Simulate elementary addition column-by-column using a dummy node:\n\n• sum = carry + l1.val + l2.val\n• Create node with sum % 10, update carry = sum / 10\n• Advance pointers until both lists and carry are exhausted.',
+        brute: {
+          idea: 'Traverse the linked list and collect all node values into an ArrayList. Calculate the index to remove (size - n), remove it from the ArrayList, and rebuild a new linked list.',
           code: `class Solution {
-    public ListNode addTwoNumbers(ListNode l1, ListNode l2) {
+    public ListNode removeNthFromEnd(ListNode head, int n) {
+        ArrayList<Integer> list = new ArrayList<>();
+
+        // Collect all node values into an ArrayList
+        ListNode curr = head;
+        while (curr != null) {
+            list.add(curr.val);
+            curr = curr.next;
+        }
+
+        // Identify and remove the target index
+        int removingIdx = list.size() - n;
+        list.remove(removingIdx);
+
+        // Reconstruct linked list from modified ArrayList
         ListNode dummy = new ListNode(-1);
-        ListNode curr = dummy;
-
-        int carry = 0;
-
-        // Loop as long as either list has nodes or a leftover carry exists
-        while (l1 != null || l2 != null || carry != 0) {
-            int sum = carry;
-
-            if (l1 != null) {
-                sum += l1.val;
-                l1 = l1.next;
-            }
-
-            if (l2 != null) {
-                sum += l2.val;
-                l2 = l2.next;
-            }
-
-            carry = sum / 10;                              // Update carry for the next position
-
-            curr.next = new ListNode(sum % 10);            // Create node with current digit
+        curr = dummy;
+        for (int i = 0; i < list.size(); i++) {
+            curr.next = new ListNode(list.get(i));
             curr = curr.next;
         }
 
         return dummy.next;
     }
 }`,
-          time: 'O(max(n, m))',
-          timeDesc: '• n and m are the lengths of l1 and l2 respectively.\n• The loop runs at most max(n, m) + 1 times (if there is a trailing carry).\n• Total Time: O(max(n, m))',
-          space: 'O(max(n, m))',
-          spaceDesc: 'The length of the new linked list is at most max(n, m) + 1 (or O(1) auxiliary space excluding the output list).',
+          time: 'O(L)',
+          timeDesc: '• Traversing the list of length L: O(L).\n• Removing element at index (L - n): O(L).\n• Reconstructing the linked list: O(L).\n• Total Time: O(L)',
+          space: 'O(L)',
+          spaceDesc: 'O(L) auxiliary space to store elements in ArrayList and create new list nodes.',
           walkthrough: [
-            "Initialize dummy = new ListNode(-1) and curr = dummy to build the result list.",
-            "Initialize carry = 0.",
-            "Loop while l1 != null || l2 != null || carry != 0: set sum = carry.",
-            "If l1 != null, add l1.val to sum and advance l1 = l1.next.",
-            "If l2 != null, add l2.val to sum and advance l2 = l2.next.",
-            "Calculate new carry = sum / 10.",
-            "Create a new node with digit value sum % 10, attach it as curr.next, and advance curr.",
-            "Return dummy.next, which points to the start of the sum list."
+            "Initialize an ArrayList list to store integer values.",
+            "Traverse the linked list from head, adding each node's value to list.",
+            "Compute target index to remove: removingIdx = list.size() - n.",
+            "Remove the element at removingIdx from list.",
+            "Initialize dummy = ListNode(-1) and curr = dummy.",
+            "Iterate through remaining elements in list, creating new nodes and linking via curr.next.",
+            "Return dummy.next."
           ]
-        }
-      },
-      {
-        id: 'find-the-duplicate-number',
-        title: 'Find the Duplicate Number',
-        difficulty: 'Medium',
-        leetcodeUrl: 'https://leetcode.com/problems/find-the-duplicate-number/description/',
-        definition: 'Given an array of n + 1 integers where each integer is in range [1, n], find the repeated number in O(1) extra space.',
-        examples: [
-          { input: 'nums = [1,3,4,2,2]', output: '2' },
-          { input: 'nums = [3,1,3,4,2]', output: '3' },
-          { input: 'nums = [3,3,3,3,3]', output: '3' }
-        ],
+        },
         optimal: {
-          idea: 'Treat array as a linked list (i -> nums[i]) and use Floyd\'s Cycle Detection:\n\n• Phase 1: Move slow (1 step) and fast (2 steps) until they collide in the cycle.\n• Phase 2: Reset slow to 0. Move both by 1 step; they will meet at the cycle entrance (the duplicate number).',
+          idea: 'Use a two-pointer technique without a dummy node. Advance pointer2 by n nodes; if pointer2 becomes null, the head node itself is the nth node from the end so return head.next. Otherwise, advance both pointer1 and pointer2 together until pointer2 reaches the last node, then skip pointer1.next.',
           code: `class Solution {
-    public int findDuplicate(int[] nums) {
-        // Floyd's Tortoise and Hare (Cycle Detection)
-        int slow = 0;
-        int fast = 0;
+    public ListNode removeNthFromEnd(ListNode head, int n) {
+        ListNode pointer1 = head;
+        ListNode pointer2 = head;
 
-        // Phase 1: Detect cycle intersection
-        do {
-            slow = nums[slow];
-            fast = nums[nums[fast]];
-        } while (slow != fast);
-
-        // Phase 2: Find entrance to cycle (duplicate number)
-        slow = 0;
-        while(slow != fast){
-            slow = nums[slow];
-            fast = nums[fast];
+        // Advance pointer2 by n steps ahead
+        for(int i=0; i<n; i++){
+            pointer2 = pointer2.next;
         }
 
-        return slow;
+        // If pointer2 reached null, we need to remove the head node
+        if(pointer2 == null){
+            return head.next;
+        }
+
+        // Move both pointers until pointer2 reaches the last node
+        while(pointer2.next != null){
+            pointer1 = pointer1.next;
+            pointer2 = pointer2.next;
+        }
+
+        // Skip the nth node from the end
+        pointer1.next = pointer1.next.next;
+
+        return head;
     }
 }`,
-          time: 'O(n)',
-          timeDesc: '• Phase 1 takes at most O(n) steps inside the cycle.\n• Phase 2 takes at most O(n) steps to reach the cycle entrance.\n• Total Time: O(n)',
+          time: 'O(L)',
+          timeDesc: '• Single pass through the list of length L: O(L).\n• Total Time: O(L)',
           space: 'O(1)',
-          spaceDesc: 'O(1) constant auxiliary space using only two integer pointers (slow and fast).',
+          spaceDesc: 'O(1) constant auxiliary space using only two pointer references.',
           walkthrough: [
-            "Model the array as a directed graph / linked list where index i points to nums[i].",
-            "Phase 1: Initialize slow = 0 and fast = 0. In a do-while loop, advance slow by 1 step (nums[slow]) and fast by 2 steps (nums[nums[fast]]) until slow == fast.",
-            "Phase 2: Reset slow = 0 while keeping fast at the meeting point.",
-            "Advance both slow and fast by 1 step at a time (slow = nums[slow], fast = nums[fast]) until slow == fast.",
-            "Return slow (the entrance to the cycle is the duplicate value)."
+            "Initialize pointer1 = head and pointer2 = head.",
+            "Advance pointer2 forward by n steps.",
+            "If pointer2 == null, the node to remove is the head itself, so return head.next.",
+            "While pointer2.next is not null, move both pointer1 and pointer2 forward by 1 step.",
+            "When pointer2 reaches the last node, pointer1 points right before the node to delete.",
+            "Delete target node: pointer1.next = pointer1.next.next.",
+            "Return head."
           ]
         }
       },
@@ -732,6 +697,220 @@ export const linkedList = {
             "Step 2 (connectRandomPointers): Traverse interleaved list. For each original node curr, set curr.next.random = (curr.random != null) ? curr.random.next : null, and advance curr = curr.next.next.",
             "Step 3 (extractCopiedList): Use a dummy node to extract the copied nodes (dTemp.next = curr.next) while simultaneously restoring the original list links (curr.next = curr.next.next).",
             "Return dummy.next, which is the head of the deep copy list."
+          ]
+        }
+      },
+      {
+        id: 'add-two-numbers',
+        title: 'Add Two Numbers',
+        difficulty: 'Medium',
+        leetcodeUrl: 'https://leetcode.com/problems/add-two-numbers/description/',
+        definition: 'Given two non-empty linked lists representing non-negative integers in reverse order, add them and return the sum as a linked list.',
+        examples: [
+          { input: 'l1 = [2,4,3], l2 = [5,6,4]', output: '[7,0,8]', explanation: '342 + 465 = 807.' },
+          { input: 'l1 = [0], l2 = [0]', output: '[0]' },
+          { input: 'l1 = [9,9,9,9,9,9,9], l2 = [9,9,9,9]', output: '[8,9,9,9,0,0,0,1]' }
+        ],
+        optimal: {
+          idea: 'Simulate elementary addition column-by-column using a dummy node:\n\n• sum = carry + l1.val + l2.val\n• Create node with sum % 10, update carry = sum / 10\n• Advance pointers until both lists and carry are exhausted.',
+          code: `class Solution {
+    public ListNode addTwoNumbers(ListNode l1, ListNode l2) {
+        ListNode dummy = new ListNode(-1);
+        ListNode curr = dummy;
+
+        int carry = 0;
+
+        // Loop as long as either list has nodes or a leftover carry exists
+        while (l1 != null || l2 != null || carry != 0) {
+            int sum = carry;
+
+            if (l1 != null) {
+                sum += l1.val;
+                l1 = l1.next;
+            }
+
+            if (l2 != null) {
+                sum += l2.val;
+                l2 = l2.next;
+            }
+
+            carry = sum / 10;                              // Update carry for the next position
+
+            curr.next = new ListNode(sum % 10);            // Create node with current digit
+            curr = curr.next;
+        }
+
+        return dummy.next;
+    }
+}`,
+          time: 'O(max(n, m))',
+          timeDesc: '• n and m are the lengths of l1 and l2 respectively.\n• The loop runs at most max(n, m) + 1 times (if there is a trailing carry).\n• Total Time: O(max(n, m))',
+          space: 'O(max(n, m))',
+          spaceDesc: 'The length of the new linked list is at most max(n, m) + 1 (or O(1) auxiliary space excluding the output list).',
+          walkthrough: [
+            "Initialize dummy = new ListNode(-1) and curr = dummy to build the result list.",
+            "Initialize carry = 0.",
+            "Loop while l1 != null || l2 != null || carry != 0: set sum = carry.",
+            "If l1 != null, add l1.val to sum and advance l1 = l1.next.",
+            "If l2 != null, add l2.val to sum and advance l2 = l2.next.",
+            "Calculate new carry = sum / 10.",
+            "Create a new node with digit value sum % 10, attach it as curr.next, and advance curr.",
+            "Return dummy.next, which points to the start of the sum list."
+          ]
+        }
+      },
+      {
+        id: 'find-the-duplicate-number',
+        title: 'Find the Duplicate Number',
+        difficulty: 'Medium',
+        leetcodeUrl: 'https://leetcode.com/problems/find-the-duplicate-number/description/',
+        definition: 'Given an array of n + 1 integers where each integer is in range [1, n], find the repeated number in O(1) extra space.',
+        examples: [
+          { input: 'nums = [1,3,4,2,2]', output: '2' },
+          { input: 'nums = [3,1,3,4,2]', output: '3' },
+          { input: 'nums = [3,3,3,3,3]', output: '3' }
+        ],
+        optimal: {
+          idea: 'Treat array as a linked list (i -> nums[i]) and use Floyd\'s Cycle Detection:\n\n• Phase 1: Move slow (1 step) and fast (2 steps) until they collide in the cycle.\n• Phase 2: Reset slow to 0. Move both by 1 step; they will meet at the cycle entrance (the duplicate number).',
+          code: `class Solution {
+    public int findDuplicate(int[] nums) {
+        // Floyd's Tortoise and Hare (Cycle Detection)
+        int slow = 0;
+        int fast = 0;
+
+        // Phase 1: Detect cycle intersection
+        do {
+            slow = nums[slow];
+            fast = nums[nums[fast]];
+        } while (slow != fast);
+
+        // Phase 2: Find entrance to cycle (duplicate number)
+        slow = 0;
+        while(slow != fast){
+            slow = nums[slow];
+            fast = nums[fast];
+        }
+
+        return slow;
+    }
+}`,
+          time: 'O(n)',
+          timeDesc: '• Phase 1 takes at most O(n) steps inside the cycle.\n• Phase 2 takes at most O(n) steps to reach the cycle entrance.\n• Total Time: O(n)',
+          space: 'O(1)',
+          spaceDesc: 'O(1) constant auxiliary space using only two integer pointers (slow and fast).',
+          walkthrough: [
+            "Model the array as a directed graph / linked list where index i points to nums[i].",
+            "Phase 1: Initialize slow = 0 and fast = 0. In a do-while loop, advance slow by 1 step (nums[slow]) and fast by 2 steps (nums[nums[fast]]) until slow == fast.",
+            "Phase 2: Reset slow = 0 while keeping fast at the meeting point.",
+            "Advance both slow and fast by 1 step at a time (slow = nums[slow], fast = nums[fast]) until slow == fast.",
+            "Return slow (the entrance to the cycle is the duplicate value)."
+          ]
+        }
+      },
+      {
+        id: 'lru-cache',
+        title: 'LRU Cache',
+        difficulty: 'Medium',
+        leetcodeUrl: 'https://leetcode.com/problems/lru-cache/description/',
+        definition: 'Design a Least Recently Used (LRU) cache supporting get(key) and put(key, value) operations in O(1) average time.',
+        examples: [
+          {
+            input: '["LRUCache", "put", "put", "get", "put", "get", "put", "get", "get", "get"]\n[[2], [1, 1], [2, 2], [1], [3, 3], [2], [4, 4], [1], [3], [4]]',
+            output: '[null, null, null, 1, null, -1, null, -1, 3, 4]',
+            explanation: 'LRUCache lRUCache = new LRUCache(2);\nlRUCache.put(1, 1); // cache: {1=1}\nlRUCache.put(2, 2); // cache: {1=1, 2=2}\nlRUCache.get(1);    // return 1 (1 is MRU)\nlRUCache.put(3, 3); // evicts key 2, cache: {1=1, 3=3}\nlRUCache.get(2);    // return -1 (not found)\nlRUCache.put(4, 4); // evicts key 1, cache: {4=4, 3=3}\nlRUCache.get(1);    // return -1 (not found)\nlRUCache.get(3);    // return 3\nlRUCache.get(4);    // return 4'
+          }
+        ],
+        optimal: {
+          idea: 'Combine a Doubly Linked List (DLL) with a HashMap to achieve O(1) operations:\n\n• HashMap<Integer, Node>: Gives O(1) direct lookup to find any cached node.\n• Doubly Linked List: Tracks recency using a dummy head (MRU) and dummy tail (LRU).\n\nKey Operations:\n• get(key): If key exists, move its node to the MRU position (right after head) and return its value.\n• put(key, value): If key exists, update and move to MRU. If capacity is reached, evict the LRU node (tail.prev) from both the map and DLL.',
+          code: `class LRUCache {
+    class Node {
+        int key;
+        int val;
+        Node next;
+        Node prev;
+
+        Node(int key, int val){
+            this.key = key;
+            this.val = val;
+        }
+    }
+
+    Node head = new Node(-1, -1);                          // Dummy MRU head
+    Node tail = new Node(-1, -1);                          // Dummy LRU tail
+
+    int cap;
+    HashMap<Integer, Node> map = new HashMap<>();
+
+    public LRUCache(int capacity) {
+        cap = capacity;
+        head.next = tail;
+        tail.prev = head;
+    }
+
+    public int get(int key) {
+        if(map.containsKey(key)){
+            Node existingNode = map.get(key);
+            int val = existingNode.val;
+
+            map.remove(key);
+            deleteNode(existingNode);
+
+            addNode(existingNode);                         // Move to MRU position (right after head)
+
+            map.put(key, head.next);
+            return val;
+        }
+
+        return -1;
+    }
+
+    public void put(int key, int value) {
+        if(map.containsKey(key)){
+            Node existingNode = map.get(key);
+            map.remove(key);
+            deleteNode(existingNode);
+        }
+
+        if(map.size() == cap){
+            map.remove(tail.prev.key);                     // Evict LRU node (right before tail)
+            deleteNode(tail.prev);
+        }
+
+        addNode(new Node(key, value));                     // Add new node at MRU position
+        map.put(key, head.next);
+    }
+
+    // Insert node right after dummy head (MRU position)
+    public void addNode(Node newNode){
+        Node temp = head.next;
+        newNode.next = temp;
+        newNode.prev = head;
+
+        head.next = newNode;
+        temp.prev = newNode;
+    }
+
+    // Remove node from doubly linked list in O(1)
+    public void deleteNode(Node node){
+        Node prevNode = node.prev;
+        Node nextNode = node.next;
+
+        prevNode.next = nextNode;
+        nextNode.prev = prevNode;
+    }
+}`,
+          time: 'O(1)',
+          timeDesc: '• get(key): O(1) average time for hash map lookup, node deletion, and node insertion.\n• put(key, value): O(1) average time for hash map lookup, deletion, eviction, and insertion.\n• Total Time: O(1) per operation',
+          space: 'O(capacity)',
+          spaceDesc: 'O(capacity) auxiliary space to store at most capacity entries in the Doubly Linked List and HashMap.',
+          walkthrough: [
+            "Initialize LRUCache: store capacity cap and connect dummy head and tail (head.next = tail, tail.prev = head).",
+            "get(key): Check if map contains key. If found, extract val, remove from map, call deleteNode(existingNode), call addNode(existingNode) to put it at MRU, re-add to map, and return val. Otherwise return -1.",
+            "put(key, value): If key is already in map, remove it and delete existingNode from DLL.",
+            "If map.size() == cap: Evict the least recently used node by removing tail.prev.key from map and calling deleteNode(tail.prev).",
+            "Instantiate new Node(key, value), add it right after head via addNode, and insert into map.",
+            "addNode(newNode): Link newNode between head and head.next in O(1).",
+            "deleteNode(node): Reconnect node.prev and node.next in O(1)."
           ]
         }
       },
@@ -983,113 +1162,6 @@ export const linkedList = {
             "If temp == head, update head = kthNode (the k-th node is the new overall list head); otherwise set prev.next = kthNode.",
             "Set prev = temp (the original group head is now the group tail) and advance temp = nextNode.",
             "Return the updated head."
-          ]
-        }
-      },
-      {
-        id: 'lru-cache',
-        title: 'LRU Cache',
-        difficulty: 'Medium',
-        leetcodeUrl: 'https://leetcode.com/problems/lru-cache/description/',
-        definition: 'Design a Least Recently Used (LRU) cache supporting get(key) and put(key, value) operations in O(1) average time.',
-        examples: [
-          {
-            input: '["LRUCache", "put", "put", "get", "put", "get", "put", "get", "get", "get"]\n[[2], [1, 1], [2, 2], [1], [3, 3], [2], [4, 4], [1], [3], [4]]',
-            output: '[null, null, null, 1, null, -1, null, -1, 3, 4]',
-            explanation: 'LRUCache lRUCache = new LRUCache(2);\nlRUCache.put(1, 1); // cache: {1=1}\nlRUCache.put(2, 2); // cache: {1=1, 2=2}\nlRUCache.get(1);    // return 1 (1 is MRU)\nlRUCache.put(3, 3); // evicts key 2, cache: {1=1, 3=3}\nlRUCache.get(2);    // return -1 (not found)\nlRUCache.put(4, 4); // evicts key 1, cache: {4=4, 3=3}\nlRUCache.get(1);    // return -1 (not found)\nlRUCache.get(3);    // return 3\nlRUCache.get(4);    // return 4'
-          }
-        ],
-        optimal: {
-          idea: 'Combine a Doubly Linked List (DLL) with a HashMap to achieve O(1) operations:\n\n• HashMap<Integer, Node>: Gives O(1) direct lookup to find any cached node.\n• Doubly Linked List: Tracks recency using a dummy head (MRU) and dummy tail (LRU).\n\nKey Operations:\n• get(key): If key exists, move its node to the MRU position (right after head) and return its value.\n• put(key, value): If key exists, update and move to MRU. If capacity is reached, evict the LRU node (tail.prev) from both the map and DLL.',
-          code: `class LRUCache {
-    class Node {
-        int key;
-        int val;
-        Node next;
-        Node prev;
-
-        Node(int key, int val){
-            this.key = key;
-            this.val = val;
-        }
-    }
-
-    Node head = new Node(-1, -1);                          // Dummy MRU head
-    Node tail = new Node(-1, -1);                          // Dummy LRU tail
-
-    int cap;
-    HashMap<Integer, Node> map = new HashMap<>();
-
-    public LRUCache(int capacity) {
-        cap = capacity;
-        head.next = tail;
-        tail.prev = head;
-    }
-
-    public int get(int key) {
-        if(map.containsKey(key)){
-            Node existingNode = map.get(key);
-            int val = existingNode.val;
-
-            map.remove(key);
-            deleteNode(existingNode);
-
-            addNode(existingNode);                         // Move to MRU position (right after head)
-
-            map.put(key, head.next);
-            return val;
-        }
-
-        return -1;
-    }
-
-    public void put(int key, int value) {
-        if(map.containsKey(key)){
-            Node existingNode = map.get(key);
-            map.remove(key);
-            deleteNode(existingNode);
-        }
-
-        if(map.size() == cap){
-            map.remove(tail.prev.key);                     // Evict LRU node (right before tail)
-            deleteNode(tail.prev);
-        }
-
-        addNode(new Node(key, value));                     // Add new node at MRU position
-        map.put(key, head.next);
-    }
-
-    // Insert node right after dummy head (MRU position)
-    public void addNode(Node newNode){
-        Node temp = head.next;
-        newNode.next = temp;
-        newNode.prev = head;
-
-        head.next = newNode;
-        temp.prev = newNode;
-    }
-
-    // Remove node from doubly linked list in O(1)
-    public void deleteNode(Node node){
-        Node prevNode = node.prev;
-        Node nextNode = node.next;
-
-        prevNode.next = nextNode;
-        nextNode.prev = prevNode;
-    }
-}`,
-          time: 'O(1)',
-          timeDesc: '• get(key): O(1) average time for hash map lookup, node deletion, and node insertion.\n• put(key, value): O(1) average time for hash map lookup, deletion, eviction, and insertion.\n• Total Time: O(1) per operation',
-          space: 'O(capacity)',
-          spaceDesc: 'O(capacity) auxiliary space to store at most capacity entries in the Doubly Linked List and HashMap.',
-          walkthrough: [
-            "Initialize LRUCache: store capacity cap and connect dummy head and tail (head.next = tail, tail.prev = head).",
-            "get(key): Check if map contains key. If found, extract val, remove from map, call deleteNode(existingNode), call addNode(existingNode) to put it at MRU, re-add to map, and return val. Otherwise return -1.",
-            "put(key, value): If key is already in map, remove it and delete existingNode from DLL.",
-            "If map.size() == cap: Evict the least recently used node by removing tail.prev.key from map and calling deleteNode(tail.prev).",
-            "Instantiate new Node(key, value), add it right after head via addNode, and insert into map.",
-            "addNode(newNode): Link newNode between head and head.next in O(1).",
-            "deleteNode(node): Reconnect node.prev and node.next in O(1)."
           ]
         }
       },
