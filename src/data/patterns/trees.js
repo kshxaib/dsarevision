@@ -3,7 +3,150 @@ import { p } from '../helper.js';
 export const trees = {
     id: 'trees',
     name: 'Trees',
+    cheatSheet: {
+      videoUrl: 'https://www.youtube.com/watch?v=iVNIfu_HNPY',
+      summary: 'Tree problems follow repeatable patterns built on recursion and pointer traversal, spanning Depth-First Search (DFS), Breadth-First Search (BFS), and Binary Search Tree (BST) ordering.',
+      sections: [
+        {
+          title: 'Prerequisites & Core Cues',
+          items: [
+            {
+              label: 'Recursion Foundation',
+              text: 'Essential for roughly 75% of tree problems by solving subtrees and returning results up.'
+            },
+            {
+              label: 'Pointer Traversal',
+              text: 'Builds on linked list intuition for navigating non-indexed left and right child pointers.'
+            },
+            {
+              label: 'BST Ordering Cue',
+              text: 'Root is greater than its left subtree and smaller than its right subtree, enabling O(log n) search.'
+            }
+          ]
+        },
+        {
+          title: 'Core Traversal & Tree Patterns',
+          items: [
+            {
+              label: 'DFS (Depth-First Search)',
+              text: 'Explores depth-wise via recursion or stack for pre-order, in-order, and post-order traversals.'
+            },
+            {
+              label: 'BFS (Breadth-First Search)',
+              text: 'Uses a Queue to traverse level by level for level sums, averages, and tree views.'
+            },
+            {
+              label: 'Lowest Common Ancestor',
+              text: 'Recursive pattern to locate the shared ancestor of two nodes and compute node distances.'
+            },
+            {
+              label: 'Serialization & Construction',
+              text: 'Structural manipulation patterns such as mirroring or inverting a binary tree.'
+            }
+          ]
+        },
+        {
+          title: 'Classic Problems & BST Operations',
+          items: [
+            {
+              label: 'Depth & Diameter',
+              text: 'DFS recursion tracking subtree heights and longest paths.'
+            },
+            {
+              label: 'Level Order & Views',
+              text: 'BFS queue iteration to collect level-wise nodes or left and right views.'
+            },
+            {
+              label: 'Invert / Mirror Tree',
+              text: 'Swapping left and right child pointers recursively.'
+            },
+            {
+              label: 'BST Operations',
+              text: 'Searching, inserting, deleting, and converting trees to sorted arrays via in-order DFS.'
+            },
+            {
+              label: 'BST LCA & Range Queries',
+              text: 'Leveraging sorted BST bounds to prune one side during LCA or range lookups.'
+            }
+          ]
+        }
+      ]
+    },
     problems: [
+      {
+        id: 'maximum-depth-of-binary-tree',
+        title: 'Maximum Depth of Binary Tree',
+        difficulty: 'Easy',
+        leetcodeUrl: 'https://leetcode.com/problems/maximum-depth-of-binary-tree/description/',
+        definition: 'Given the root of a binary tree, return its maximum depth (the number of nodes along the longest path from root to leaf).',
+        examples: [
+          { input: 'root = [3,9,20,null,null,15,7]', output: '3' },
+          { input: 'root = [1,null,2]', output: '2' }
+        ],
+        optimal: {
+          idea: 'Recursive DFS (Post-order Traversal):\n\n• Base case: If root is null, return 0.\n• Recursively calculate left subtree depth (lh) and right subtree depth (rh).\n• Return 1 + Math.max(lh, rh).',
+          code: `class Solution {
+    public int maxDepth(TreeNode root) {
+        if(root == null) return 0;
+
+        int lh = maxDepth(root.left);
+        int rh = maxDepth(root.right);
+
+        return 1+ Math.max(lh, rh);
+    }
+}`,
+          time: 'O(n)',
+          timeDesc: '• Visits every node in the binary tree exactly once.\n• Total Time: O(n)',
+          space: 'O(h)',
+          spaceDesc: 'O(h) call stack memory where h is tree height (O(log n) balanced, O(n) skewed).',
+          walkthrough: [
+            "Base case: If root == null, return 0.",
+            "Compute left subtree depth: lh = maxDepth(root.left).",
+            "Compute right subtree depth: rh = maxDepth(root.right).",
+            "Return 1 + Math.max(lh, rh)."
+          ]
+        }
+      },
+      {
+        id: 'same-tree',
+        title: 'Same Tree',
+        difficulty: 'Easy',
+        leetcodeUrl: 'https://leetcode.com/problems/same-tree/description/',
+        definition: 'Given the roots of two binary trees, return true if they are structurally identical and have the same node values.',
+        examples: [
+          { input: 'p = [1,2,3], q = [1,2,3]', output: 'true' },
+          { input: 'p = [1,2], q = [1,null,2]', output: 'false' },
+          { input: 'p = [1,2,1], q = [1,1,2]', output: 'false' }
+        ],
+        optimal: {
+          idea: 'Recursive DFS traversal:\n\n• If both p and q are null, both trees are identical at this branch (return true).\n• If only one is null or values differ (p.val != q.val), trees are not identical (return false).\n• Recursively verify left and right subtrees match.',
+          code: `class Solution {
+    public boolean isSameTree(TreeNode p, TreeNode q) {
+        if(p == null && q == null) return true;
+        if(p == null || q == null) return false;
+
+        if(p.val != q.val) return false;
+
+        boolean left = isSameTree(p.left, q.left);
+        boolean right = isSameTree(p.right, q.right);
+
+        return left && right; 
+    }
+}`,
+          time: 'O(n)',
+          timeDesc: '• Visits every node up to min(n, m) where n and m are tree sizes.\n• Total Time: O(n)',
+          space: 'O(h)',
+          spaceDesc: 'O(h) call stack memory where h is the minimum tree height.',
+          walkthrough: [
+            "Base case: If both p == null && q == null, return true.",
+            "If only one is null (p == null || q == null), return false.",
+            "If values mismatch (p.val != q.val), return false.",
+            "Recursively verify left children: left = isSameTree(p.left, q.left).",
+            "Recursively verify right children: right = isSameTree(p.right, q.right).",
+            "Return left && right."
+          ]
+        }
+      },
       {
         id: 'invert-binary-tree',
         title: 'Invert Binary Tree',
@@ -93,125 +236,6 @@ export const trees = {
         }
       },
       {
-        id: 'maximum-depth-of-binary-tree',
-        title: 'Maximum Depth of Binary Tree',
-        difficulty: 'Easy',
-        leetcodeUrl: 'https://leetcode.com/problems/maximum-depth-of-binary-tree/description/',
-        definition: 'Given the root of a binary tree, return its maximum depth (the number of nodes along the longest path from root to leaf).',
-        examples: [
-          { input: 'root = [3,9,20,null,null,15,7]', output: '3' },
-          { input: 'root = [1,null,2]', output: '2' }
-        ],
-        optimal: {
-          idea: 'Recursive DFS (Post-order Traversal):\n\n• Base case: If root is null, return 0.\n• Recursively calculate left subtree depth (lh) and right subtree depth (rh).\n• Return 1 + Math.max(lh, rh).',
-          code: `class Solution {
-    public int maxDepth(TreeNode root) {
-        if(root == null) return 0;
-
-        int lh = maxDepth(root.left);
-        int rh = maxDepth(root.right);
-
-        return 1+ Math.max(lh, rh);
-    }
-}`,
-          time: 'O(n)',
-          timeDesc: '• Visits every node in the binary tree exactly once.\n• Total Time: O(n)',
-          space: 'O(h)',
-          spaceDesc: 'O(h) call stack memory where h is tree height (O(log n) balanced, O(n) skewed).',
-          walkthrough: [
-            "Base case: If root == null, return 0.",
-            "Compute left subtree depth: lh = maxDepth(root.left).",
-            "Compute right subtree depth: rh = maxDepth(root.right).",
-            "Return 1 + Math.max(lh, rh)."
-          ]
-        }
-      },
-      {
-        id: 'same-tree',
-        title: 'Same Tree',
-        difficulty: 'Easy',
-        leetcodeUrl: 'https://leetcode.com/problems/same-tree/description/',
-        definition: 'Given the roots of two binary trees, return true if they are structurally identical and have the same node values.',
-        examples: [
-          { input: 'p = [1,2,3], q = [1,2,3]', output: 'true' },
-          { input: 'p = [1,2], q = [1,null,2]', output: 'false' },
-          { input: 'p = [1,2,1], q = [1,1,2]', output: 'false' }
-        ],
-        optimal: {
-          idea: 'Recursive DFS traversal:\n\n• If both p and q are null, both trees are identical at this branch (return true).\n• If only one is null or values differ (p.val != q.val), trees are not identical (return false).\n• Recursively verify left and right subtrees match.',
-          code: `class Solution {
-    public boolean isSameTree(TreeNode p, TreeNode q) {
-        if(p == null && q == null) return true;
-        if(p == null || q == null) return false;
-
-        if(p.val != q.val) return false;
-
-        boolean left = isSameTree(p.left, q.left);
-        boolean right = isSameTree(p.right, q.right);
-
-        return left && right; 
-    }
-}`,
-          time: 'O(n)',
-          timeDesc: '• Visits every node up to min(n, m) where n and m are tree sizes.\n• Total Time: O(n)',
-          space: 'O(h)',
-          spaceDesc: 'O(h) call stack memory where h is the minimum tree height.',
-          walkthrough: [
-            "Base case: If both p == null && q == null, return true.",
-            "If only one is null (p == null || q == null), return false.",
-            "If values mismatch (p.val != q.val), return false.",
-            "Recursively verify left children: left = isSameTree(p.left, q.left).",
-            "Recursively verify right children: right = isSameTree(p.right, q.right).",
-            "Return left && right."
-          ]
-        }
-      },
-      {
-        id: 'diameter-of-binary-tree',
-        title: 'Diameter of Binary Tree',
-        difficulty: 'Easy',
-        leetcodeUrl: 'https://leetcode.com/problems/diameter-of-binary-tree/description/',
-        definition: 'Return the length of the diameter (longest path between any two nodes) of a binary tree.',
-        examples: [
-          { input: 'root = [1,2,3,4,5]', output: '3' },
-          { input: 'root = [1,2]', output: '1' }
-        ],
-        optimal: {
-          idea: 'Single-Pass Post-order DFS (Bottom-Up):\n\n• Calculate height of each subtree while simultaneously updating the diameter array.\n• At each node, diameter through this node = leftHeight + rightHeight.\n• Return 1 + max(leftHeight, rightHeight) to parent for height calculation in O(n) total time.',
-          code: `class Solution {
-    public int diameterOfBinaryTree(TreeNode root) {
-        int diameter[] = new int[1];
-
-        calHeight(root, diameter);
-        return diameter[0];        
-    }
-
-    private int calHeight(TreeNode root, int diameter[]){
-        if(root == null) return 0;
-
-        int leftHeight = calHeight(root.left, diameter);
-        int rightHeight = calHeight(root.right, diameter);
-
-        diameter[0] = Math.max(diameter[0], leftHeight + rightHeight);
-        return 1+ Math.max(leftHeight, rightHeight);
-    }
-}`,
-          time: 'O(n)',
-          timeDesc: '• Each node is visited once during bottom-up height computation.\n• Total Time: O(n)',
-          space: 'O(h)',
-          spaceDesc: 'O(h) call stack memory where h is tree height (O(log n) balanced, O(n) skewed).',
-          walkthrough: [
-            "Initialize a 1-element array int diameter[] = new int[1] to pass by reference.",
-            "Call helper calHeight(root, diameter).",
-            "Base case: If root is null, return 0.",
-            "Recursively find leftHeight and rightHeight.",
-            "Update max diameter: diameter[0] = Math.max(diameter[0], leftHeight + rightHeight).",
-            "Return 1 + Math.max(leftHeight, rightHeight) to parent.",
-            "Return diameter[0] as final answer."
-          ]
-        }
-      },
-      {
         id: 'balanced-binary-tree',
         title: 'Balanced Binary Tree',
         difficulty: 'Easy',
@@ -297,186 +321,6 @@ export const trees = {
             "If lh == -1 or rh == -1, return -1 (early termination).",
             "If Math.abs(lh - rh) > 1, return -1.",
             "Return 1 + Math.max(lh, rh) to parent."
-          ]
-        }
-      },
-      {
-        id: 'subtree-of-another-tree',
-        title: 'Subtree of Another Tree',
-        difficulty: 'Easy',
-        leetcodeUrl: 'https://leetcode.com/problems/subtree-of-another-tree/description/',
-        definition: 'Given roots of trees root and subRoot, return true if subRoot has the exact same structure and node values as a subtree of root.',
-        examples: [
-          { input: 'root = [3,4,5,1,2], subRoot = [4,1,2]', output: 'true' },
-          { input: 'root = [3,4,5,1,2,null,null,null,null,0], subRoot = [4,1,2]', output: 'false' }
-        ],
-        brute: {
-          idea: 'Recursive DFS with isSameTree Helper:\n\n• If subRoot is null, empty tree is always a valid subtree (return true).\n• If root is null, non-empty subRoot cannot match (return false).\n• If isSameTree(root, subRoot) is true, return true.\n• Otherwise recursively check left subtree or right subtree.',
-          code: `class Solution {
-    public boolean isSubtree(TreeNode root, TreeNode subRoot) {
-        if(subRoot == null) return true;
-        if(root == null) return false;   
-
-        if(isSameTree(root, subRoot)){
-            return true;
-        }  
-
-        boolean leftTree = isSubtree(root.left, subRoot);
-        boolean rightTree = isSubtree(root.right, subRoot);
-
-        return leftTree || rightTree;
-    }
-
-    private boolean isSameTree(TreeNode p, TreeNode q){
-        if(p == null && q == null) return true;
-        if(p == null || q == null) return false;
-
-        if(p.val != q.val) return false;
-
-        boolean left = isSameTree(p.left, q.left);
-        boolean right = isSameTree(p.right, q.right);
-
-        return left && right;
-    }
-}`,
-          time: 'O(n · m)',
-          timeDesc: '• In worst case, compares subtree of size m at each of the n nodes.\n• Total Time: O(n · m)',
-          space: 'O(h)',
-          spaceDesc: 'O(h) call stack memory where h is root tree height.',
-          walkthrough: [
-            "Base case: If subRoot == null, return true; if root == null, return false.",
-            "Check if tree starting at current node matches subRoot: if (isSameTree(root, subRoot)) return true.",
-            "Recursively check left subtree: leftTree = isSubtree(root.left, subRoot).",
-            "Recursively check right subtree: rightTree = isSubtree(root.right, subRoot).",
-            "Return leftTree || rightTree."
-          ]
-        },
-        optimal: {
-          idea: 'Pre-order Traversal Serialization (String Matching):\n\n• Serialize both root and subRoot trees into strings using pre-order traversal with commas and null indicators.\n• Check if subRoot serialized string is a substring of fullTree using contains.',
-          code: `class Solution {
-    public boolean isSubtree(TreeNode root, TreeNode subRoot) {
-        String fullTree = preOrderTraversal(root);
-        String subTree = preOrderTraversal(subRoot);
-
-        return fullTree.contains(subTree);
-    }
-
-    private String preOrderTraversal(TreeNode node) {
-        if (node == null) {
-            return "null";
-        }
-
-        StringBuilder sb = new StringBuilder(",");
-        sb.append(node.val);
-        sb.append(preOrderTraversal(node.left));
-        sb.append(preOrderTraversal(node.right));
-
-        return sb.toString();
-    }
-}`,
-          time: 'O(n + m)',
-          timeDesc: '• Pre-order traversal serializes both trees in linear time.\n• Total Time: O(n + m)',
-          space: 'O(n + m)',
-          spaceDesc: 'O(n + m) space to store serialized strings.',
-          walkthrough: [
-            "Serialize entire tree: fullTree = preOrderTraversal(root).",
-            "Serialize target subtree: subTree = preOrderTraversal(subRoot).",
-            "Return fullTree.contains(subTree).",
-            "In preOrderTraversal: Append ',' + node.val + left traversal + right traversal with base case 'null'."
-          ]
-        }
-      },
-      {
-        id: 'lowest-common-ancestor-of-a-binary-search-tree',
-        title: 'Lowest Common Ancestor of a Binary Search Tree',
-        difficulty: 'Medium',
-        leetcodeUrl: 'https://leetcode.com/problems/lowest-common-ancestor-of-a-binary-search-tree/description/',
-        definition: 'Given a BST and two nodes p and q, find their Lowest Common Ancestor (the lowest node that has both p and q as descendants).',
-        examples: [
-          { input: 'root = [6,2,8,0,4,7,9,null,null,3,5], p = 2, q = 8', output: '6' },
-          { input: 'root = [6,2,8,0,4,7,9,null,null,3,5], p = 2, q = 4', output: '2' },
-          { input: 'root = [2,1], p = 2, q = 1', output: '2' }
-        ],
-        brute: {
-          idea: 'Path Comparison (Root-to-Node Paths):\n\n• Find path from root to node p and path from root to node q using backtracking.\n• Compare both paths from index 0 to find the last common node before they diverge.\n• Return that last common node as the LCA.',
-          code: `class Solution {
-    public TreeNode lowestCommonAncestor(TreeNode root, TreeNode p, TreeNode q) {
-        List<TreeNode> pathP = new ArrayList<>();
-        List<TreeNode> pathQ = new ArrayList<>();
-
-        findPath(root, p, pathP);
-        findPath(root, q, pathQ);
-
-        TreeNode lca = null;
-        int i=0;
-
-        while(i<pathP.size() && i<pathQ.size() && pathP.get(i) == pathQ.get(i)){
-            lca = pathP.get(i);
-            i++;
-        }
-
-        return lca;
-    }
-
-    private boolean findPath(TreeNode root, TreeNode target, List<TreeNode> path) {
-        if(root == null) return false;
-
-        path.add(root);
-
-        if(root == target) return true;
-
-        if(findPath(root.left, target, path) || findPath(root.right, target, path)){
-            return true;
-        }
-
-        path.remove(path.size() -1);
-        return false;
-    }
-}`,
-          time: 'O(n)',
-          timeDesc: '• Backtracking finds root-to-node path for both nodes in O(n) time.\n• Total Time: O(n)',
-          space: 'O(n)',
-          spaceDesc: 'O(n) auxiliary memory for path lists and recursion call stack.',
-          walkthrough: [
-            "Initialize List<TreeNode> pathP and pathQ.",
-            "Call helper findPath(root, p, pathP) and findPath(root, q, pathQ).",
-            "While both paths match at index i, update lca = pathP.get(i) and increment i.",
-            "Return lca when paths diverge.",
-            "In findPath: Backtrack path by adding current node, testing children, and removing if target not found."
-          ]
-        },
-        optimal: {
-          idea: 'BST Invariant Navigation (Iterative O(1) Space):\n\n• If both p and q values are greater than current node, LCA must be in right subtree.\n• If both p and q values are smaller than current node, LCA must be in left subtree.\n• Otherwise current node is the split point where p and q branch off (return curr).',
-          code: `class Solution {
-    public TreeNode lowestCommonAncestor(TreeNode root, TreeNode p, TreeNode q) {
-        TreeNode curr = root;
-
-        while (curr != null) {
-            if (curr.val < p.val && curr.val < q.val) {
-                curr = curr.right;
-            }
-
-            else if (curr.val > p.val && curr.val > q.val) {
-                curr = curr.left;
-            }
-
-            else {
-                return curr;
-            }
-        }
-
-        return null;
-    }
-}`,
-          time: 'O(h)',
-          timeDesc: '• Travels down a single path from root to LCA in O(h) steps (O(log n) balanced, O(n) skewed).\n• Total Time: O(h)',
-          space: 'O(1)',
-          spaceDesc: 'O(1) auxiliary space as it traverses iteratively without extra memory or recursion stack.',
-          walkthrough: [
-            "Start pointer at curr = root.",
-            "If curr.val < p.val && curr.val < q.val, move right: curr = curr.right.",
-            "Else if curr.val > p.val && curr.val > q.val, move left: curr = curr.left.",
-            "Else (split point reached where p and q branch, or one matches curr), return curr."
           ]
         }
       },
@@ -724,6 +568,188 @@ export const trees = {
         }
       },
       {
+        id: 'diameter-of-binary-tree',
+        title: 'Diameter of Binary Tree',
+        difficulty: 'Easy',
+        leetcodeUrl: 'https://leetcode.com/problems/diameter-of-binary-tree/description/',
+        definition: 'Return the length of the diameter (longest path between any two nodes) of a binary tree.',
+        examples: [
+          { input: 'root = [1,2,3,4,5]', output: '3' },
+          { input: 'root = [1,2]', output: '1' }
+        ],
+        optimal: {
+          idea: 'Single-Pass Post-order DFS (Bottom-Up):\n\n• Calculate height of each subtree while simultaneously updating the diameter array.\n• At each node, diameter through this node = leftHeight + rightHeight.\n• Return 1 + max(leftHeight, rightHeight) to parent for height calculation in O(n) total time.',
+          code: `class Solution {
+    public int diameterOfBinaryTree(TreeNode root) {
+        int diameter[] = new int[1];
+
+        calHeight(root, diameter);
+        return diameter[0];        
+    }
+
+    private int calHeight(TreeNode root, int diameter[]){
+        if(root == null) return 0;
+
+        int leftHeight = calHeight(root.left, diameter);
+        int rightHeight = calHeight(root.right, diameter);
+
+        diameter[0] = Math.max(diameter[0], leftHeight + rightHeight);
+        return 1+ Math.max(leftHeight, rightHeight);
+    }
+}`,
+          time: 'O(n)',
+          timeDesc: '• Each node is visited once during bottom-up height computation.\n• Total Time: O(n)',
+          space: 'O(h)',
+          spaceDesc: 'O(h) call stack memory where h is tree height (O(log n) balanced, O(n) skewed).',
+          walkthrough: [
+            "Initialize a 1-element array int diameter[] = new int[1] to pass by reference.",
+            "Call helper calHeight(root, diameter).",
+            "Base case: If root is null, return 0.",
+            "Recursively find leftHeight and rightHeight.",
+            "Update max diameter: diameter[0] = Math.max(diameter[0], leftHeight + rightHeight).",
+            "Return 1 + Math.max(leftHeight, rightHeight) to parent.",
+            "Return diameter[0] as final answer."
+          ]
+        }
+      },
+      {
+        id: 'subtree-of-another-tree',
+        title: 'Subtree of Another Tree',
+        difficulty: 'Easy',
+        leetcodeUrl: 'https://leetcode.com/problems/subtree-of-another-tree/description/',
+        definition: 'Given roots of trees root and subRoot, return true if subRoot has the exact same structure and node values as a subtree of root.',
+        examples: [
+          { input: 'root = [3,4,5,1,2], subRoot = [4,1,2]', output: 'true' },
+          { input: 'root = [3,4,5,1,2,null,null,null,null,0], subRoot = [4,1,2]', output: 'false' }
+        ],
+        brute: {
+          idea: 'Recursive DFS with isSameTree Helper:\n\n• If subRoot is null, empty tree is always a valid subtree (return true).\n• If root is null, non-empty subRoot cannot match (return false).\n• If isSameTree(root, subRoot) is true, return true.\n• Otherwise recursively check left subtree or right subtree.',
+          code: `class Solution {
+    public boolean isSubtree(TreeNode root, TreeNode subRoot) {
+        if(subRoot == null) return true;
+        if(root == null) return false;   
+
+        if(isSameTree(root, subRoot)){
+            return true;
+        }  
+
+        boolean leftTree = isSubtree(root.left, subRoot);
+        boolean rightTree = isSubtree(root.right, subRoot);
+
+        return leftTree || rightTree;
+    }
+
+    private boolean isSameTree(TreeNode p, TreeNode q){
+        if(p == null && q == null) return true;
+        if(p == null || q == null) return false;
+
+        if(p.val != q.val) return false;
+
+        boolean left = isSameTree(p.left, q.left);
+        boolean right = isSameTree(p.right, q.right);
+
+        return left && right;
+    }
+}`,
+          time: 'O(n · m)',
+          timeDesc: '• In worst case, compares subtree of size m at each of the n nodes.\n• Total Time: O(n · m)',
+          space: 'O(h)',
+          spaceDesc: 'O(h) call stack memory where h is root tree height.',
+          walkthrough: [
+            "Base case: If subRoot == null, return true; if root == null, return false.",
+            "Check if tree starting at current node matches subRoot: if (isSameTree(root, subRoot)) return true.",
+            "Recursively check left subtree: leftTree = isSubtree(root.left, subRoot).",
+            "Recursively check right subtree: rightTree = isSubtree(root.right, subRoot).",
+            "Return leftTree || rightTree."
+          ]
+        },
+        optimal: {
+          idea: 'Pre-order Traversal Serialization (String Matching):\n\n• Serialize both root and subRoot trees into strings using pre-order traversal with commas and null indicators.\n• Check if subRoot serialized string is a substring of fullTree using contains.',
+          code: `class Solution {
+    public boolean isSubtree(TreeNode root, TreeNode subRoot) {
+        String fullTree = preOrderTraversal(root);
+        String subTree = preOrderTraversal(subRoot);
+
+        return fullTree.contains(subTree);
+    }
+
+    private String preOrderTraversal(TreeNode node) {
+        if (node == null) {
+            return "null";
+        }
+
+        StringBuilder sb = new StringBuilder(",");
+        sb.append(node.val);
+        sb.append(preOrderTraversal(node.left));
+        sb.append(preOrderTraversal(node.right));
+
+        return sb.toString();
+    }
+}`,
+          time: 'O(n + m)',
+          timeDesc: '• Pre-order traversal serializes both trees in linear time.\n• Total Time: O(n + m)',
+          space: 'O(n + m)',
+          spaceDesc: 'O(n + m) space to store serialized strings.',
+          walkthrough: [
+            "Serialize entire tree: fullTree = preOrderTraversal(root).",
+            "Serialize target subtree: subTree = preOrderTraversal(subRoot).",
+            "Return fullTree.contains(subTree).",
+            "In preOrderTraversal: Append ',' + node.val + left traversal + right traversal with base case 'null'."
+          ]
+        }
+      },
+      {
+        id: 'binary-tree-maximum-path-sum',
+        title: 'Binary Tree Maximum Path Sum',
+        difficulty: 'Hard',
+        leetcodeUrl: 'https://leetcode.com/problems/binary-tree-maximum-path-sum/description/',
+        definition: 'Find the maximum path sum in a non-empty binary tree along any sequence of adjacent nodes.',
+        examples: [
+          { input: 'root = [1,2,3]', output: '6' },
+          { input: 'root = [-10,9,20,null,null,15,7]', output: '42' }
+        ],
+        optimal: {
+          idea: 'Post-order DFS with Negative Path Pruning:\n\n• For each node, compute the max path gain from left and right subtrees using Math.max(0, ...), ignoring negative branches.\n• The max path curving through current node as root is currentPathSum = leftSum + rightSum + node.val (updates ans[0]).\n• Return node.val + Math.max(leftSum, rightSum) to parent because the parent path can only continue through one branch.',
+          code: `class Solution {
+    public int maxPathSum(TreeNode root) {
+        int ans[] = new int[1];
+        ans[0] = Integer.MIN_VALUE;
+
+        findMaxPath(root, ans);
+        return ans[0];
+    }
+
+    private int findMaxPath(TreeNode node, int ans[]) {
+        if (node == null) {
+            return 0;
+        }
+
+        int leftSum = Math.max(0, findMaxPath(node.left, ans));
+        int rightSum = Math.max(0, findMaxPath(node.right, ans));
+
+        int currentPathSum = leftSum + rightSum + node.val;
+        ans[0] = Math.max(ans[0], currentPathSum);
+
+        return node.val + Math.max(leftSum, rightSum);
+    }
+}`,
+          time: 'O(n)',
+          timeDesc: '• Visits every node in the binary tree exactly once.\n• Total Time: O(n)',
+          space: 'O(h)',
+          spaceDesc: 'O(h) call stack memory where h is tree height (O(log n) balanced, O(n) skewed).',
+          walkthrough: [
+            "Initialize int ans[] = new int[1] with ans[0] = Integer.MIN_VALUE to track global maximum.",
+            "Call findMaxPath(root, ans).",
+            "Base case: If node == null, return 0.",
+            "Recursively calculate leftSum and rightSum, ignoring negative sums using Math.max(0, ...).",
+            "Compute current path sum curving through current node: currentPathSum = leftSum + rightSum + node.val.",
+            "Update global max: ans[0] = Math.max(ans[0], currentPathSum).",
+            "Return node.val + Math.max(leftSum, rightSum) to parent.",
+            "Return ans[0]."
+          ]
+        }
+      },
+      {
         id: 'validate-binary-search-tree',
         title: 'Validate Binary Search Tree',
         difficulty: 'Medium',
@@ -847,6 +873,100 @@ export const trees = {
         }
       },
       {
+        id: 'lowest-common-ancestor-of-a-binary-search-tree',
+        title: 'Lowest Common Ancestor of a Binary Search Tree',
+        difficulty: 'Medium',
+        leetcodeUrl: 'https://leetcode.com/problems/lowest-common-ancestor-of-a-binary-search-tree/description/',
+        definition: 'Given a BST and two nodes p and q, find their Lowest Common Ancestor (the lowest node that has both p and q as descendants).',
+        examples: [
+          { input: 'root = [6,2,8,0,4,7,9,null,null,3,5], p = 2, q = 8', output: '6' },
+          { input: 'root = [6,2,8,0,4,7,9,null,null,3,5], p = 2, q = 4', output: '2' },
+          { input: 'root = [2,1], p = 2, q = 1', output: '2' }
+        ],
+        brute: {
+          idea: 'Path Comparison (Root-to-Node Paths):\n\n• Find path from root to node p and path from root to node q using backtracking.\n• Compare both paths from index 0 to find the last common node before they diverge.\n• Return that last common node as the LCA.',
+          code: `class Solution {
+    public TreeNode lowestCommonAncestor(TreeNode root, TreeNode p, TreeNode q) {
+        List<TreeNode> pathP = new ArrayList<>();
+        List<TreeNode> pathQ = new ArrayList<>();
+
+        findPath(root, p, pathP);
+        findPath(root, q, pathQ);
+
+        TreeNode lca = null;
+        int i=0;
+
+        while(i<pathP.size() && i<pathQ.size() && pathP.get(i) == pathQ.get(i)){
+            lca = pathP.get(i);
+            i++;
+        }
+
+        return lca;
+    }
+
+    private boolean findPath(TreeNode root, TreeNode target, List<TreeNode> path) {
+        if(root == null) return false;
+
+        path.add(root);
+
+        if(root == target) return true;
+
+        if(findPath(root.left, target, path) || findPath(root.right, target, path)){
+            return true;
+        }
+
+        path.remove(path.size() -1);
+        return false;
+    }
+}`,
+          time: 'O(n)',
+          timeDesc: '• Backtracking finds root-to-node path for both nodes in O(n) time.\n• Total Time: O(n)',
+          space: 'O(n)',
+          spaceDesc: 'O(n) auxiliary memory for path lists and recursion call stack.',
+          walkthrough: [
+            "Initialize List<TreeNode> pathP and pathQ.",
+            "Call helper findPath(root, p, pathP) and findPath(root, q, pathQ).",
+            "While both paths match at index i, update lca = pathP.get(i) and increment i.",
+            "Return lca when paths diverge.",
+            "In findPath: Backtrack path by adding current node, testing children, and removing if target not found."
+          ]
+        },
+        optimal: {
+          idea: 'BST Invariant Navigation (Iterative O(1) Space):\n\n• If both p and q values are greater than current node, LCA must be in right subtree.\n• If both p and q values are smaller than current node, LCA must be in left subtree.\n• Otherwise current node is the split point where p and q branch off (return curr).',
+          code: `class Solution {
+    public TreeNode lowestCommonAncestor(TreeNode root, TreeNode p, TreeNode q) {
+        TreeNode curr = root;
+
+        while (curr != null) {
+            if (curr.val < p.val && curr.val < q.val) {
+                curr = curr.right;
+            }
+
+            else if (curr.val > p.val && curr.val > q.val) {
+                curr = curr.left;
+            }
+
+            else {
+                return curr;
+            }
+        }
+
+        return null;
+    }
+}`,
+          time: 'O(h)',
+          timeDesc: '• Travels down a single path from root to LCA in O(h) steps (O(log n) balanced, O(n) skewed).\n• Total Time: O(h)',
+          space: 'O(1)',
+          spaceDesc: 'O(1) auxiliary space as it traverses iteratively without extra memory or recursion stack.',
+          walkthrough: [
+            "Start pointer at curr = root.",
+            "If curr.val < p.val && curr.val < q.val, move right: curr = curr.right.",
+            "Else if curr.val > p.val && curr.val > q.val, move left: curr = curr.left.",
+            "Else (split point reached where p and q branch, or one matches curr), return curr."
+          ]
+        }
+      },
+      {
         id: 'construct-binary-tree-from-preorder-and-inorder-traversal',
         title: 'Construct Binary Tree From Preorder and Inorder Traversal',
         difficulty: 'Medium',
@@ -897,57 +1017,6 @@ export const trees = {
             "Recursively construct root.left using left subtree segments.",
             "Recursively construct root.right using right subtree segments.",
             "Return root."
-          ]
-        }
-      },
-      {
-        id: 'binary-tree-maximum-path-sum',
-        title: 'Binary Tree Maximum Path Sum',
-        difficulty: 'Hard',
-        leetcodeUrl: 'https://leetcode.com/problems/binary-tree-maximum-path-sum/description/',
-        definition: 'Find the maximum path sum in a non-empty binary tree along any sequence of adjacent nodes.',
-        examples: [
-          { input: 'root = [1,2,3]', output: '6' },
-          { input: 'root = [-10,9,20,null,null,15,7]', output: '42' }
-        ],
-        optimal: {
-          idea: 'Post-order DFS with Negative Path Pruning:\n\n• For each node, compute the max path gain from left and right subtrees using Math.max(0, ...), ignoring negative branches.\n• The max path curving through current node as root is currentPathSum = leftSum + rightSum + node.val (updates ans[0]).\n• Return node.val + Math.max(leftSum, rightSum) to parent because the parent path can only continue through one branch.',
-          code: `class Solution {
-    public int maxPathSum(TreeNode root) {
-        int ans[] = new int[1];
-        ans[0] = Integer.MIN_VALUE;
-
-        findMaxPath(root, ans);
-        return ans[0];
-    }
-
-    private int findMaxPath(TreeNode node, int ans[]) {
-        if (node == null) {
-            return 0;
-        }
-
-        int leftSum = Math.max(0, findMaxPath(node.left, ans));
-        int rightSum = Math.max(0, findMaxPath(node.right, ans));
-
-        int currentPathSum = leftSum + rightSum + node.val;
-        ans[0] = Math.max(ans[0], currentPathSum);
-
-        return node.val + Math.max(leftSum, rightSum);
-    }
-}`,
-          time: 'O(n)',
-          timeDesc: '• Visits every node in the binary tree exactly once.\n• Total Time: O(n)',
-          space: 'O(h)',
-          spaceDesc: 'O(h) call stack memory where h is tree height (O(log n) balanced, O(n) skewed).',
-          walkthrough: [
-            "Initialize int ans[] = new int[1] with ans[0] = Integer.MIN_VALUE to track global maximum.",
-            "Call findMaxPath(root, ans).",
-            "Base case: If node == null, return 0.",
-            "Recursively calculate leftSum and rightSum, ignoring negative sums using Math.max(0, ...).",
-            "Compute current path sum curving through current node: currentPathSum = leftSum + rightSum + node.val.",
-            "Update global max: ans[0] = Math.max(ans[0], currentPathSum).",
-            "Return node.val + Math.max(leftSum, rightSum) to parent.",
-            "Return ans[0]."
           ]
         }
       },

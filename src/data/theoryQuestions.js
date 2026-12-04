@@ -246,5 +246,24 @@ Ordered Map vs. Unordered Map:
 • Dynamic Arrays (ArrayList / std::vector): Automatically resize their backing array when capacity is exhausted.
 • Geometric Doubling: When full, a dynamic array allocates a new array of 2× capacity, copies all existing elements over, and updates its internal reference.
 • Amortized O(1) Append: Although a resize pass takes O(n) copying time, resizing occurs exponentially less frequently. Distributing this cost over all insertions yields an average (amortized) cost of O(1) per append.`
+  },
+  {
+    id: 'types-of-trees',
+    number: '24',
+    question: 'What are the different types of Trees?',
+    category: 'Trees',
+    answer: `Trees are classified based on branching factor, structure, and ordering rules:
+• General / N-ary Tree: Each node can have any number of children (e.g., file systems, DOM).
+• Binary Tree: Each node has at most 2 children (left and right):
+  - Full Binary Tree: Every node has either 0 or 2 children.
+  - Complete Binary Tree: All levels are filled except possibly the last, which is filled strictly left-to-right (used in Heaps).
+  - Perfect Binary Tree: All internal nodes have 2 children and all leaf nodes are at the exact same depth.
+  - Balanced Binary Tree: Height difference between left and right subtrees of any node is at most 1 (O(log n) height).
+  - Degenerate / Skewed Tree: Every node has only 1 child, degenerating into a linked list with O(n) height.
+• Binary Search Tree (BST): Left subtree values < node < right subtree values, giving average O(log n) search, insert, and delete.
+• Self-Balancing Trees (AVL & Red-Black Tree): Automatically rebalance via rotations/recoloring to guarantee O(log n) operations (used in TreeMap / std::map).
+• Trie (Prefix Tree): Multi-way tree storing characters along edges for fast O(L) prefix lookups and autocomplete.
+• Binary Heap: Complete binary tree where each parent is smaller (Min-Heap) or larger (Max-Heap) than its children.
+• B-Tree / B+ Tree: Multi-way self-balancing search trees with high branching factor, optimized to minimize disk I/O in databases and file systems.`
   }
 ];
