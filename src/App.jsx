@@ -12,6 +12,7 @@ import VaultSubjectView from './components/VaultSubjectView';
 import CommandPalette from './components/CommandPalette';
 import PasswordGate from './components/PasswordGate';
 import TcsSection from './components/TcsSection';
+import PatternFlowchart from './components/PatternFlowchart';
 import ErrorBoundary from './components/ErrorBoundary';
 
 function resolveInitialState() {
@@ -31,6 +32,16 @@ function resolveInitialState() {
   if (hash === 'dsa-patterns' || hash === 'patterns') {
     return {
       viewMode: 'dsa-hub',
+      patternId: patterns[0]?.id || '',
+      problem: null,
+      vaultSubjectId: null,
+    };
+  }
+
+  // 2a. Pattern Flowchart
+  if (hash === 'flowchart' || hash === 'pattern-flowchart') {
+    return {
+      viewMode: 'flowchart',
       patternId: patterns[0]?.id || '',
       problem: null,
       vaultSubjectId: null,
@@ -287,6 +298,11 @@ export default function App() {
       setActiveProblem(null);
       setActiveVaultSubjectId(null);
       window.location.hash = '#dsa-patterns';
+    } else if (target === 'flowchart') {
+      setViewMode('flowchart');
+      setActiveProblem(null);
+      setActiveVaultSubjectId(null);
+      window.location.hash = '#flowchart';
     } else if (target === 'tcs') {
       setViewMode('tcs');
       setActiveProblem(null);
@@ -353,6 +369,12 @@ export default function App() {
       }
       if (hash === 'dsa-patterns' || hash === 'patterns') {
         setViewMode('dsa-hub');
+        setActiveProblem(null);
+        setActiveVaultSubjectId(null);
+        return;
+      }
+      if (hash === 'flowchart' || hash === 'pattern-flowchart') {
+        setViewMode('flowchart');
         setActiveProblem(null);
         setActiveVaultSubjectId(null);
         return;
@@ -430,6 +452,9 @@ export default function App() {
     if (viewMode === 'dsa-hub') {
       return { breadcrumbSection: 'Workspace', breadcrumbPage: 'DSA Patterns' };
     }
+    if (viewMode === 'flowchart') {
+      return { breadcrumbSection: 'Learning', breadcrumbPage: 'Pattern Flowchart' };
+    }
     if (viewMode === 'tcs') {
       return { breadcrumbSection: 'Company Prep', breadcrumbPage: 'TCS 190' };
     }
@@ -464,6 +489,7 @@ export default function App() {
   const sidebarCurrentView = useMemo(() => {
     if (viewMode === 'theory') return 'theory';
     if (viewMode === 'dsa-hub') return 'dsa-patterns';
+    if (viewMode === 'flowchart') return 'flowchart';
     if (viewMode === 'tcs') return 'tcs';
     if (viewMode === 'vault-subject' && activeVaultSubjectId) {
       return 'vault-' + activeVaultSubjectId;
@@ -516,6 +542,16 @@ export default function App() {
                 <TheoryQuestions />
               ) : viewMode === 'tcs' ? (
                 <TcsSection />
+              ) : viewMode === 'flowchart' ? (
+                <PatternFlowchart
+                  onSelectPattern={(patId) => {
+                    setViewMode('dsa');
+                    setActivePatternId(patId);
+                    setActiveProblem(null);
+                    window.location.hash = '#' + patId;
+                    window.scrollTo({ top: 0, behavior: 'instant' });
+                  }}
+                />
               ) : viewMode === 'dsa-hub' ? (
                 <DsaPatternsHub
                   patterns={patterns}

@@ -141,6 +141,29 @@ export default function AppSidebar({
               <span>DSA Patterns</span>
             </div>
             <div
+              onClick={() => handleItemClick('flowchart')}
+              className={navItemClass(currentView === 'flowchart')}
+            >
+              <svg
+                className={`size-4 shrink-0 transition-colors ${
+                  currentView === 'flowchart' ? 'text-amber-accent' : 'text-muted-foreground'
+                }`}
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="1.75"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+              >
+                <rect x="3" y="3" width="6" height="6" rx="1" />
+                <rect x="15" y="3" width="6" height="6" rx="1" />
+                <rect x="9" y="15" width="6" height="6" rx="1" />
+                <path d="M6 9v3a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2V9" />
+                <path d="M12 14v1" />
+              </svg>
+              <span>Pattern Flowchart</span>
+            </div>
+            <div
               onClick={() => handleItemClick('tcs')}
               className={navItemClass(currentView === 'tcs')}
             >

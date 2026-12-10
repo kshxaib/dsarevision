@@ -3,60 +3,75 @@ import { p } from '../helper.js';
 export const heapPriorityQueue = {
     id: 'heap-priority-queue',
     name: 'Heap & Priority Queue',
-    problems: [
-      {
-        id: 'kth-largest-element-in-an-array',
-        title: 'Kth Largest Element in an Array',
-        difficulty: 'Medium',
-        leetcodeUrl: 'https://leetcode.com/problems/kth-largest-element-in-an-array/description/',
-        definition: 'Given an integer array nums and integer k, return the kth largest element in the array.',
-        examples: [
-          {
-            input: 'nums = [3,2,1,5,6,4], k = 2',
-            output: '5',
-            explanation: 'The sorted array is [1,2,3,4,5,6], and the 2nd largest element is 5.'
-          },
-          {
-            input: 'nums = [3,2,3,1,2,4,5,5,6], k = 4',
-            output: '4',
-            explanation: 'The sorted array is [1,2,2,3,3,4,5,5,6], and the 4th largest element is 4.'
-          }
-        ],
-        optimal: {
-          idea: 'Maintain a Min-Heap of size k. Add the first k elements into the heap. For each remaining element, if it is greater than the smallest element currently in the heap (pq.peek()), pop the root and push the new element. At the end, the heap contains the k largest elements seen, and pq.peek() is precisely the kth largest element.',
-          code: `class Solution {
-    public int findKthLargest(int[] nums, int k) {
-        PriorityQueue<Integer> pq = new PriorityQueue<>();
-
-        for (int i = 0; i < k; i++) {
-            pq.add(nums[i]);
-        }
-
-        for (int i = k; i < nums.length; i++) {
-            int curr = nums[i];
-
-            if (curr > pq.peek()) {
-                pq.remove();
-                pq.add(curr);
+    cheatSheet: {
+      summary: 'A Heap is a complete binary tree implementing a Priority Queue, providing O(1) min/max access and O(log N) insertions and deletions for Top-K and priority-driven problems.',
+      sections: [
+        {
+          title: 'Core Concepts & Heap Types',
+          items: [
+            {
+              label: 'Priority Queue',
+              text: 'Abstract data structure commonly backed by a heap (also possible with arrays, lists, or BSTs).'
+            },
+            {
+              label: 'Complete Binary Tree',
+              text: 'Every level is fully filled except possibly the last, which is filled strictly left to right.'
+            },
+            {
+              label: 'Min Heap vs Max Heap',
+              text: 'Min Heap keeps parent smaller than children; Max Heap keeps parent greater than children.'
+            },
+            {
+              label: 'Not Fully Sorted',
+              text: 'Unlike a BST, a heap only enforces parent-child order and does not sort siblings.'
             }
-        }
-
-        return pq.peek();
-    }
-}`,
-          time: 'O(N log k)',
-          timeDesc: '• Pushing first k elements: O(k log k)\n• Processing remaining (N - k) elements: at most O((N - k) log k)\n• Total Time: O(N log k), significantly faster than O(N log N) sorting when k << N.',
-          space: 'O(k)',
-          spaceDesc: '• The priority queue holds at most k elements simultaneously.',
-          walkthrough: [
-            'Initialize a standard Min-Heap (PriorityQueue<Integer> pq) where the smallest element is at the root.',
-            'Push the first k elements of nums into pq.',
-            'Iterate from index k to nums.length - 1. For each number curr, compare it with pq.peek().',
-            'If curr > pq.peek(), remove the smallest element with pq.remove() and add curr via pq.add(curr).',
-            'Return pq.peek(). The heap now holds the k largest elements, with the kth largest sitting at the top.'
+          ]
+        },
+        {
+          title: 'Core Operations & Selection Tips',
+          items: [
+            {
+              label: 'Insert (Push)',
+              text: 'Add at the end of the last level to keep completeness, then bubble up in O(log N) time.'
+            },
+            {
+              label: 'Remove (Pop)',
+              text: 'Remove the root, move the last element to root, and heapify down in O(log N) time.'
+            },
+            {
+              label: 'Heap Selection Rule',
+              text: 'Use a Min Heap of size K for Kth largest / Top-K frequent; use a Max Heap of size K for Kth smallest.'
+            },
+            {
+              label: 'Efficiency Advantage',
+              text: 'Size-K heap solves Top-K problems in O(N log K), outperforming full O(N log N) sorting.'
+            }
+          ]
+        },
+        {
+          title: 'Classic Interview Problems',
+          items: [
+            {
+              label: 'Kth Largest Element',
+              text: 'Maintain a Min Heap of size K and pop whenever size exceeds K; root holds the answer.'
+            },
+            {
+              label: 'Kth Smallest Element',
+              text: 'Maintain a Max Heap of size K and pop larger elements; root holds the answer.'
+            },
+            {
+              label: 'Top K Frequent Elements',
+              text: 'Count frequencies in a HashMap, then track the top K keys using a Min Heap of size K.'
+            },
+            {
+              label: 'Top K Frequent Words',
+              text: 'Extend frequency tracking with custom comparator logic for lexicographical tie-breaking.'
+            }
           ]
         }
-      },
+      ]
+    },
+    problems: [
       {
         id: 'last-stone-weight',
         title: 'Last Stone Weight',
@@ -112,54 +127,55 @@ export const heapPriorityQueue = {
         }
       },
       {
-        id: 'k-closest-points-to-origin',
-        title: 'K Closest Points to Origin',
+        id: 'kth-largest-element-in-an-array',
+        title: 'Kth Largest Element in an Array',
         difficulty: 'Medium',
-        leetcodeUrl: 'https://leetcode.com/problems/k-closest-points-to-origin/description/',
-        youtubeUrl: 'https://www.youtube.com/watch?v=rI2EBUEMfTk',
-        definition: 'Given points on an X-Y plane, return the k closest points to the origin (0, 0) based on Euclidean distance.',
+        leetcodeUrl: 'https://leetcode.com/problems/kth-largest-element-in-an-array/description/',
+        definition: 'Given an integer array nums and integer k, return the kth largest element in the array.',
         examples: [
           {
-            input: 'points = [[1,3],[-2,2]], k = 1',
-            output: '[[-2,2]]',
-            explanation: 'The distance between (1, 3) and origin is sqrt(10).\nThe distance between (-2, 2) and origin is sqrt(8).\nSince sqrt(8) < sqrt(10), (-2, 2) is closer to the origin.'
+            input: 'nums = [3,2,1,5,6,4], k = 2',
+            output: '5',
+            explanation: 'The sorted array is [1,2,3,4,5,6], and the 2nd largest element is 5.'
           },
           {
-            input: 'points = [[3,3],[5,-1],[-2,4]], k = 2',
-            output: '[[3,3],[-2,4]]',
-            explanation: 'The answer [[-2,4],[3,3]] would also be accepted.'
+            input: 'nums = [3,2,3,1,2,4,5,5,6], k = 4',
+            output: '4',
+            explanation: 'The sorted array is [1,2,2,3,3,4,5,5,6], and the 4th largest element is 4.'
           }
         ],
         optimal: {
-          idea: 'Use squared Euclidean distance (x² + y²) to avoid expensive sqrt computations. Store coordinates in a Min-Heap configured with a custom lambda comparator comparing distance from the origin. Insert all points, then extract the top k points with pq.poll().',
+          idea: 'Maintain a Min-Heap of size k. Add the first k elements into the heap. For each remaining element, if it is greater than the smallest element currently in the heap (pq.peek()), pop the root and push the new element. At the end, the heap contains the k largest elements seen, and pq.peek() is precisely the kth largest element.',
           code: `class Solution {
-    public int[][] kClosest(int[][] points, int k) {
-        PriorityQueue<int[]> pq = new PriorityQueue<>(
-            (a, b) -> Integer.compare(a[0] * a[0] + a[1] * a[1], b[0] * b[0] + b[1] * b[1])
-        );
+    public int findKthLargest(int[] nums, int k) {
+        PriorityQueue<Integer> pq = new PriorityQueue<>();
 
-        for (int point[] : points) {
-            pq.add(point);
-        }
-
-        int result[][] = new int[k][2];
         for (int i = 0; i < k; i++) {
-            result[i] = pq.poll();
+            pq.add(nums[i]);
         }
 
-        return result;
+        for (int i = k; i < nums.length; i++) {
+            int curr = nums[i];
+
+            if (curr > pq.peek()) {
+                pq.remove();
+                pq.add(curr);
+            }
+        }
+
+        return pq.peek();
     }
 }`,
-          time: 'O(N log N)',
-          timeDesc: '• Adding all N points to the Min-Heap: O(N log N)\n• Extracting the top k points: O(k log N)\n• Overall Time Complexity: O(N log N).',
-          space: 'O(N)',
-          spaceDesc: '• The PriorityQueue holds all N points in memory.',
+          time: 'O(N log k)',
+          timeDesc: '• Pushing first k elements: O(k log k)\n• Processing remaining (N - k) elements: at most O((N - k) log k)\n• Total Time: O(N log k), significantly faster than O(N log N) sorting when k << N.',
+          space: 'O(k)',
+          spaceDesc: '• The priority queue holds at most k elements simultaneously.',
           walkthrough: [
-            'Initialize a Min-Heap PriorityQueue<int[]> with a custom comparator comparing Euclidean distance: Integer.compare(a[0]*a[0] + a[1]*a[1], b[0]*b[0] + b[1]*b[1]).',
-            'Iterate through points and add each coordinate pair [x, y] to the heap.',
-            'Create a 2D result array of dimensions k x 2.',
-            'Loop k times and assign result[i] = pq.poll(), retrieving points in ascending order of distance from origin.',
-            'Return the populated result array.'
+            'Initialize a standard Min-Heap (PriorityQueue<Integer> pq) where the smallest element is at the root.',
+            'Push the first k elements of nums into pq.',
+            'Iterate from index k to nums.length - 1. For each number curr, compare it with pq.peek().',
+            'If curr > pq.peek(), remove the smallest element with pq.remove() and add curr via pq.add(curr).',
+            'Return pq.peek(). The heap now holds the k largest elements, with the kth largest sitting at the top.'
           ]
         }
       },
@@ -213,6 +229,69 @@ export const heapPriorityQueue = {
             'add(val): If the heap holds fewer than k elements, or val is greater than pq.peek(), add val to pq.',
             'If pq.size() exceeds k after insertion, remove the root element with pq.remove() so the heap stays at size k.',
             'Return pq.peek(), which is the kth largest element overall.'
+          ]
+        }
+      },
+      {
+        id: 'k-closest-points-to-origin',
+        title: 'K Closest Points to Origin',
+        difficulty: 'Medium',
+        leetcodeUrl: 'https://leetcode.com/problems/k-closest-points-to-origin/description/',
+        youtubeUrl: 'https://www.youtube.com/watch?v=rI2EBUEMfTk',
+        definition: 'Given points on an X-Y plane, return the k closest points to the origin (0, 0) based on Euclidean distance.',
+        examples: [
+          {
+            input: 'points = [[1,3],[-2,2]], k = 1',
+            output: '[[-2,2]]',
+            explanation: 'The distance between (1, 3) and origin is sqrt(10).\nThe distance between (-2, 2) and origin is sqrt(8).\nSince sqrt(8) < sqrt(10), (-2, 2) is closer to the origin.'
+          },
+          {
+            input: 'points = [[3,3],[5,-1],[-2,4]], k = 2',
+            output: '[[3,3],[-2,4]]',
+            explanation: 'The answer [[-2,4],[3,3]] would also be accepted.'
+          }
+        ],
+        optimal: {
+          idea: 'Maintain a Max-Heap of fixed size k using squared Euclidean distance (x² + y²) so the farthest among the k closest points stays on top. Insert the first k points, then for each remaining point compare its distance with pq.peek(); if closer, poll the top and add the new point.',
+          code: `class Solution {
+    public int[][] kClosest(int[][] points, int k) {
+        PriorityQueue<int[]> pq = new PriorityQueue<>(
+            (a, b) -> (b[0] * b[0] + b[1] * b[1]) - (a[0] * a[0] + a[1] * a[1])
+        );
+
+        for (int i = 0; i < k; i++) {
+            pq.add(points[i]);
+        }
+
+        for (int i = k; i < points.length; i++) {
+            int currDist = points[i][0] * points[i][0] + points[i][1] * points[i][1];
+            int top[] = pq.peek();
+            int topDist = top[0] * top[0] + top[1] * top[1];
+
+            if (currDist < topDist) {
+                pq.poll();
+                pq.add(points[i]);
+            }
+        }
+
+        int result[][] = new int[k][2];
+        for (int i = 0; i < k; i++) {
+            result[i] = pq.poll();
+        }
+
+        return result;
+    }
+}`,
+          time: 'O(N log k)',
+          timeDesc: '• Adding first k points to Max-Heap: O(k log k)\n• Processing remaining (N - k) points with heap size capped at k: O((N - k) log k)\n• Extracting k results: O(k log k)\n• Overall Time Complexity: O(N log k).',
+          space: 'O(k)',
+          spaceDesc: '• The PriorityQueue stores at most k points at any time.',
+          walkthrough: [
+            'Initialize a Max-Heap PriorityQueue<int[]> using comparator (b[0]*b[0] + b[1]*b[1]) - (a[0]*a[0] + a[1]*a[1]) so the farthest point stays at the top.',
+            'Insert the first k points into the Max-Heap.',
+            'For each remaining point from index k to points.length - 1, compute currDist and compare with topDist = pq.peek() distance.',
+            'If currDist < topDist, remove the farthest point with pq.poll() and insert points[i].',
+            'Extract all k remaining points from pq into the result array and return it.'
           ]
         }
       },
@@ -485,6 +564,6 @@ class Twitter {
             'follow / unfollow: Ensure both users exist, then add or remove the followeeId from user.followees.'
           ]
         }
-      }
+      },
     ]
   };

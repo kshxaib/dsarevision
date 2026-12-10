@@ -126,14 +126,14 @@ function parseIdeaToLines(idea) {
   }
 
   // If it's a single long sentence / paragraph, intelligently break into structured bullet points
-  const sentences = idea.match(/[^.!?]+[.!?]+(?:\s|$)|[^.!?]+$/g);
-  if (sentences && sentences.length > 1) {
-    return sentences
-      .map(s => s.trim())
-      .filter(Boolean)
-      .map((s, idx) => {
-        return idx === 0 ? `• **Core Idea:** ${s}` : `• ${s}`;
-      });
+  const sentences = idea
+    .split(/(?<!\b(?:e\.g|i\.e|vs|etc))(?<=[.!?])\s+/)
+    .map(s => s.trim())
+    .filter(Boolean);
+  if (sentences.length > 1) {
+    return sentences.map((s, idx) => {
+      return idx === 0 ? `• **Core Idea:** ${s}` : `• ${s}`;
+    });
   }
 
   return [idea];
