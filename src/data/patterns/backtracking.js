@@ -3,6 +3,67 @@ import { p } from '../helper.js';
 export const backtracking = {
   id: 'backtracking',
   name: 'Backtracking',
+  cheatSheet: {
+    summary:
+      'Backtracking explores all valid decision paths using Choose -> Explore -> Unchoose. Make a choice, recurse deeper, and undo the choice on return so sibling branches start clean.',
+    sections: [
+      {
+        title: 'Core Template & Rules',
+        items: [
+          {
+            label: 'Choose -> Explore -> Unchoose',
+            text: 'Add the current choice to state, recurse to the next level, then remove/restore it immediately after returning.'
+          },
+          {
+            label: 'Snapshot at Base Case',
+            text: 'Always push a copy like new ArrayList<>(curr) into ans; pushing curr directly stores a mutable reference.'
+          },
+          {
+            label: 'Prune Early',
+            text: 'Check constraints before recursing (e.g. candidates[i] <= target, close < open, isSafe) to cut dead branches.'
+          }
+        ]
+      },
+      {
+        title: 'Sub-Patterns (10 Problems)',
+        items: [
+          {
+            label: 'Pick / Not Pick & Reuse',
+            text: 'Subsets moves to index + 1 on both branches. Combination Sum stays on index when reusing the same number.'
+          },
+          {
+            label: 'Duplicate Skipping',
+            text: 'Sort first, then skip with if (i > index && arr[i] == arr[i - 1]) continue (Combination Sum II, Subsets II).'
+          },
+          {
+            label: 'Visited & Multi-Choice',
+            text: 'Use boolean used[] when order matters (Permutations), or loop mapped choices per level (Letter Combinations).'
+          },
+          {
+            label: 'Constraints, Partition & Grid',
+            text: 'Generate Parentheses tracks open/close; Palindrome Partitioning cuts valid prefixes; Word Search & N-Queens restore cells.'
+          }
+        ]
+      },
+      {
+        title: 'Complexity & Pitfalls',
+        items: [
+          {
+            label: 'Subsets / Combinations / Partition',
+            text: 'Typically O(N * 2^N) time (up to 2 choices per element) and O(N) recursion stack space.'
+          },
+          {
+            label: 'Permutations / N-Queens',
+            text: 'Typically O(N! * N) time because choices shrink by 1 at each level without fixed order.'
+          },
+          {
+            label: 'Common Mistakes',
+            text: 'Forgetting Arrays.sort() before duplicate pruning, forgetting used[i] = false, or not restoring grid board[i][j] = temp.'
+          }
+        ]
+      }
+    ]
+  },
   problems: [
     {
       id: 'subsets',
@@ -182,6 +243,56 @@ export const backtracking = {
       }
     },
     {
+      id: 'subsets-ii',
+      title: 'Subsets II',
+      difficulty: 'Medium',
+      leetcodeUrl: 'https://leetcode.com/problems/subsets-ii/description/',
+      image: null,
+      definition: 'Given an integer array nums that may contain duplicates, return all possible unique subsets.',
+      examples: [
+        {
+          input: 'nums = [1,2,2]',
+          output: '[[],[1],[1,2],[1,2,2],[2],[2,2]]',
+          explanation: 'All unique subsets formed from array with duplicate elements.'
+        },
+        {
+          input: 'nums = [0]',
+          output: '[[],[0]]',
+          explanation: 'The power set contains the empty set and [0].'
+        }
+      ],
+      optimal: {
+        idea: '• **Pattern:** Backtracking with Duplicate Pruning\n• **Pre-sorting:** Sort `nums` first so identical values are adjacent.\n• **Subset Snapshot:** Add `new ArrayList<>(curr)` to `ans` at the start of each recursive call.\n• **Loop and Pruning:** Iterate `i` from `index` to `nums.length - 1`:\n  1. If `i > index && nums[i] == nums[i - 1]`, skip `nums[i]` to avoid duplicate subsets at the same depth.\n  2. Otherwise, add `nums[i]` to `curr`, recurse with `i + 1`, and backtrack by removing the last element.',
+        code: `class Solution {
+    public List<List<Integer>> subsetsWithDup(int[] nums) {
+        List<List<Integer>> ans = new ArrayList<>();
+        Arrays.sort(nums); // : O(N log N) sorting
+
+        findSubsets(nums, ans, new ArrayList<>(), 0);
+        return ans;
+    }
+
+    public void findSubsets(int[] nums, List<List<Integer>> ans, List<Integer> curr, int index) {
+        ans.add(new ArrayList<>(curr)); // : O(N) copy into answer
+
+        for (int i = index; i < nums.length; i++) { // : O(N) loop
+            if (i > index && nums[i] == nums[i - 1]) {
+                continue;
+            }
+
+            curr.add(nums[i]);
+            findSubsets(nums, ans, curr, i + 1); // : 2^N recursion paths
+            curr.remove(curr.size() - 1);
+        }
+    }
+}`,
+        time: 'O(N log N + N * 2^N)',
+        timeDesc: '• Sorting nums takes O(N log N) to group duplicate values.\n• Recursion tree explores at most 2^N unique subsets with pruning.\n• Copying each subset of size up to N into answer list takes O(N).',
+        space: 'O(N)',
+        spaceDesc: '• Recursion tree reaches maximum depth of N.\n• curr list holds at most N elements.'
+      }
+    },
+    {
       id: 'permutations',
       title: 'Permutations',
       difficulty: 'Medium',
@@ -242,56 +353,6 @@ export const backtracking = {
         timeDesc: '• Total N! unique permutations formed from N distinct numbers.\n• At each recursive depth the for loop runs up to N times.\n• Copying each permutation of size N into result takes O(N).',
         space: 'O(N)',
         spaceDesc: '• Recursion call stack reaches maximum depth of N.\n• boolean used[] array of size N tracks visited state.'
-      }
-    },
-    {
-      id: 'subsets-ii',
-      title: 'Subsets II',
-      difficulty: 'Medium',
-      leetcodeUrl: 'https://leetcode.com/problems/subsets-ii/description/',
-      image: null,
-      definition: 'Given an integer array nums that may contain duplicates, return all possible unique subsets.',
-      examples: [
-        {
-          input: 'nums = [1,2,2]',
-          output: '[[],[1],[1,2],[1,2,2],[2],[2,2]]',
-          explanation: 'All unique subsets formed from array with duplicate elements.'
-        },
-        {
-          input: 'nums = [0]',
-          output: '[[],[0]]',
-          explanation: 'The power set contains the empty set and [0].'
-        }
-      ],
-      optimal: {
-        idea: '• **Pattern:** Backtracking with Duplicate Pruning\n• **Pre-sorting:** Sort `nums` first so identical values are adjacent.\n• **Subset Snapshot:** Add `new ArrayList<>(curr)` to `ans` at the start of each recursive call.\n• **Loop and Pruning:** Iterate `i` from `index` to `nums.length - 1`:\n  1. If `i > index && nums[i] == nums[i - 1]`, skip `nums[i]` to avoid duplicate subsets at the same depth.\n  2. Otherwise, add `nums[i]` to `curr`, recurse with `i + 1`, and backtrack by removing the last element.',
-        code: `class Solution {
-    public List<List<Integer>> subsetsWithDup(int[] nums) {
-        List<List<Integer>> ans = new ArrayList<>();
-        Arrays.sort(nums); // : O(N log N) sorting
-
-        findSubsets(nums, ans, new ArrayList<>(), 0);
-        return ans;
-    }
-
-    public void findSubsets(int[] nums, List<List<Integer>> ans, List<Integer> curr, int index) {
-        ans.add(new ArrayList<>(curr)); // : O(N) copy into answer
-
-        for (int i = index; i < nums.length; i++) { // : O(N) loop
-            if (i > index && nums[i] == nums[i - 1]) {
-                continue;
-            }
-
-            curr.add(nums[i]);
-            findSubsets(nums, ans, curr, i + 1); // : 2^N recursion paths
-            curr.remove(curr.size() - 1);
-        }
-    }
-}`,
-        time: 'O(N log N + N * 2^N)',
-        timeDesc: '• Sorting nums takes O(N log N) to group duplicate values.\n• Recursion tree explores at most 2^N unique subsets with pruning.\n• Copying each subset of size up to N into answer list takes O(N).',
-        space: 'O(N)',
-        spaceDesc: '• Recursion tree reaches maximum depth of N.\n• curr list holds at most N elements.'
       }
     },
     {
