@@ -3,6 +3,76 @@ import { p } from '../helper.js';
 export const graphs = {
     id: 'graphs',
     name: 'Graphs',
+    cheatSheet: {
+      videoUrl: 'https://www.youtube.com/watch?v=xEOIBmkhdvU',
+      summary:
+        'Graph interview problems break down into core representations, traversals, topological sorting, and shortest-path algorithms—focus on recognizing patterns rather than memorizing code.',
+      sections: [
+        {
+          title: 'Representations & Traversals',
+          items: [
+            {
+              label: 'Adjacency Matrix (Grid)',
+              text: 'Represents connected cells in a 2D matrix with fixed movement directions rather than explicit child lists. Use when the problem is a 2D grid/matrix.'
+            },
+            {
+              label: 'Adjacency List',
+              text: 'Stores each node\'s neighbors (often via a HashMap/List) for fast lookup without scanning all edges repeatedly. Use when edges are given as pairs.'
+            },
+            {
+              label: 'Breadth-First Search (BFS)',
+              text: 'Expands immediate neighbors level by level using a Queue. Use for shortest paths in unweighted graphs, minimum steps, or nearest nodes.'
+            },
+            {
+              label: 'Depth-First Search (DFS)',
+              text: 'Explores one branch as deeply as possible before backtracking. Use to find all paths, check connectivity, or detect cycles.'
+            }
+          ]
+        },
+        {
+          title: 'Key Algorithms',
+          items: [
+            {
+              label: 'Topological Sort',
+              text: 'Orders DAG nodes using in-degree counts and adjacency lists, processing zero-in-degree nodes via a Queue. Use for prerequisites, dependencies, or scheduling.'
+            },
+            {
+              label: 'Dijkstra\'s Algorithm',
+              text: 'Finds shortest paths from a single source using a Priority Queue to greedily pick the smallest cost. Use when all edge weights are non-negative.'
+            },
+            {
+              label: 'Bellman-Ford Algorithm',
+              text: 'Computes single-source shortest paths via edge relaxations and detects negative-weight cycles. Use when negative edge weights exist.'
+            },
+            {
+              label: 'Floyd-Warshall Algorithm',
+              text: 'Computes all-pairs / multi-source shortest distances rather than from a single start node. Use for minimum distances between every pair of nodes.'
+            }
+          ]
+        },
+        {
+          title: 'Complexity & Pitfalls',
+          items: [
+            {
+              label: 'Avoiding Repeated Edge Scans',
+              text: 'Scanning an entire edge list per node degrades lookup toward O(N²). Always build an adjacency list/HashMap first for fast neighbor access.'
+            },
+            {
+              label: 'Graph vs. Tree Assumptions',
+              text: 'Graphs have no fixed root/parent, may contain cycles, and can have multiple paths between nodes. Always track visited state and define a start node.'
+            },
+            {
+              label: 'Negative Weights & Cycles',
+              text: 'Dijkstra fails with negative edge weights because greedy minimum selection breaks down. Switch to Bellman-Ford when negative weights are possible.'
+            },
+            {
+              label: 'Single-Source vs. Multi-Source',
+              text: 'Pick Dijkstra/Bellman-Ford for single-source shortest paths and Floyd-Warshall for multi-source / all-pairs shortest paths.'
+            }
+          ]
+        }
+      ]
+    },
     problems: [
       {
         id: 'number-of-islands',
@@ -121,11 +191,8 @@ export const graphs = {
             return 0;
         }
 
-        int count = 0;
-        if (grid[row][col] == 1) {
-            count++;
-            visited[row][col] = true;
-        }
+        visited[row][col] = true;
+        int count = 1;
 
         // 4-directional area summation
         count += dfs(grid, visited, row - 1, col); // : up
@@ -140,6 +207,100 @@ export const graphs = {
           timeDesc: 'O(N * M) visits each cell at most once.',
           space: 'O(N * M)',
           spaceDesc: 'O(N * M) for visited array and recursion stack.'
+        }
+      },
+      {
+        id: 'surrounded-regions',
+        title: 'Surrounded Regions',
+        difficulty: 'Medium',
+        leetcodeUrl: 'https://leetcode.com/problems/surrounded-regions/description/',
+        image: null,
+        definition: 'Given an m x n board of \'X\' and \'O\', capture all \'O\' regions completely surrounded by \'X\' by flipping them to \'X\'.',
+        examples: [
+          {
+            input: 'board = [\n  ["X","X","X","X"],\n  ["X","O","O","X"],\n  ["X","X","O","X"],\n  ["X","O","X","X"]\n]',
+            output: '[\n  ["X","X","X","X"],\n  ["X","X","X","X"],\n  ["X","X","X","X"],\n  ["X","O","X","X"]\n]',
+            explanation: 'Notice that an \'O\' should not be flipped if it is on the border, or if it is connected to an \'O\' on the border. The bottom \'O\' connects to the border so it stays \'O\'.'
+          },
+          {
+            input: 'board = [["X"]]',
+            output: '[["X"]]',
+            explanation: 'A single cell with \'X\' remains unchanged.'
+          }
+        ],
+        optimal: {
+          idea: 'Run DFS from all border \'O\' cells to mark safe boundary regions with \'#\'. Then convert remaining \'O\'s to \'X\' and restore \'#\' back to \'O\'.',
+          code: `class Solution {
+    public void solve(char[][] board) {
+
+        if (board == null || board.length == 0 || board[0].length == 0) {
+            return;
+        }
+
+        int n = board.length;
+        int m = board[0].length;
+
+        // First and last row
+        for (int j = 0; j < m; j++) {
+
+            if (board[0][j] == 'O') {
+                dfs(board, 0, j);
+            }
+
+            if (board[n - 1][j] == 'O') {
+                dfs(board, n - 1, j);
+            }
+        }
+
+        // First and last column
+        for (int i = 0; i < n; i++) {
+
+            if (board[i][0] == 'O') {
+                dfs(board, i, 0);
+            }
+
+            if (board[i][m - 1] == 'O') {
+                dfs(board, i, m - 1);
+            }
+        }
+
+        // Convert remaining O to X and # back to O
+        for (int i = 0; i < n; i++) {
+            for (int j = 0; j < m; j++) {
+
+                if (board[i][j] == 'O') {
+                    board[i][j] = 'X';
+                }
+                else if (board[i][j] == '#') {
+                    board[i][j] = 'O';
+                }
+            }
+        }
+    }
+
+    private void dfs(char[][] board, int row, int col) {
+
+        // Base condition
+        if (row < 0 || row >= board.length ||
+            col < 0 || col >= board[0].length ||
+            board[row][col] != 'O') {
+            return;
+        }
+
+        // Mark safe cell
+        board[row][col] = '#';
+
+        // Explore 4 directions
+        dfs(board, row - 1, col); // Up
+        dfs(board, row + 1, col); // Down
+        dfs(board, row, col - 1); // Left
+        dfs(board, row, col + 1); // Right
+    }
+}`,
+          time: 'O(N * M)',
+          timeDesc: 'O(N * M) grid traversal and border DFS.',
+          space: 'O(N * M)',
+          spaceDesc: 'O(N * M) recursion stack space for border DFS in worst case.'
         }
       },
       {
@@ -206,518 +367,6 @@ export const graphs = {
           timeDesc: 'O(V + E) visits every vertex and directed edge once.',
           space: 'O(V)',
           spaceDesc: 'O(V) for the hash map and queue.'
-        }
-      },
-      {
-        id: 'rotting-oranges',
-        title: 'Rotting Oranges',
-        difficulty: 'Medium',
-        leetcodeUrl: 'https://leetcode.com/problems/rotting-oranges/description/',
-        image: null,
-        definition: 'Given a grid with empty cells, fresh oranges, and rotten oranges, return the minimum minutes until no fresh oranges remain, or -1 if impossible.',
-        examples: [
-          {
-            input: 'grid = [[2,1,1],[1,1,0],[0,1,1]]',
-            output: '4',
-            explanation: 'Oranges rot layer by layer each minute until all are rotten after 4 minutes.'
-          },
-          {
-            input: 'grid = [[2,1,1],[0,1,1],[1,0,1]]',
-            output: '-1',
-            explanation: 'The orange in the bottom left corner (row 2, col 0) is never reached because rotting cannot spread through empty cells.'
-          },
-          {
-            input: 'grid = [[0,2]]',
-            output: '0',
-            explanation: 'Since there are already 0 fresh oranges at minute 0, the answer is just 0.'
-          }
-        ],
-        optimal: {
-          idea: 'Count fresh oranges and push all rotten oranges to a BFS queue. Spread rotting layer by layer each minute until all reachable fresh oranges turn rotten.',
-          code: `class Solution {
-    public int orangesRotting(int[][] grid) {
-        int n = grid.length;
-        int m = grid[0].length;
-
-        Queue<int[]> queue = new LinkedList<>(); // : O(N * M) queue space
-
-        int fresh = 0;
-
-        for (int i = 0; i < n; i++) { // : O(N) loop rows
-            for (int j = 0; j < m; j++) { // : O(M) loop cols
-
-                if (grid[i][j] == 2) {
-                    queue.offer(new int[]{i, j});
-                } else if (grid[i][j] == 1) {
-                    fresh++;
-                }
-            }
-        }
-
-        int minutes = 0;
-
-        int dRow[] = {-1, 0, 1, 0};
-        int dCol[] = {0, 1, 0, -1};
-
-        while (!queue.isEmpty() && fresh > 0) { // : multi-source BFS levels
-            int size = queue.size();
-
-            for (int i = 0; i < size; i++) { // : process current minute batch
-                int cell[] = queue.poll();
-                int row = cell[0];
-                int col = cell[1];
-
-                for (int k = 0; k < 4; k++) { // : 4-directional spread
-                    int newRow = row + dRow[k];
-                    int newCol = col + dCol[k];
-
-                    if (newRow >= 0 && newRow < n && newCol >= 0 && newCol < m &&
-                       grid[newRow][newCol] == 1) {
-
-                        grid[newRow][newCol] = 2;
-                        fresh--;
-
-                        queue.offer(new int[]{newRow, newCol});
-                    }
-                }
-            }
-
-            minutes++;
-        }
-
-        return fresh == 0 ? minutes : -1;
-    }
-}`,
-          time: 'O(N * M)',
-          timeDesc: 'O(N * M) each cell processed at most once.',
-          space: 'O(N * M)',
-          spaceDesc: 'O(N * M) queue space for BFS.'
-        }
-      },
-      {
-        id: 'islands-and-treasure',
-        title: 'Islands and Treasure',
-        difficulty: 'Medium',
-        leetcodeUrl: 'https://neetcode.io/problems/islands-and-treasure',
-        image: null,
-        definition: 'Given an m x n grid of rooms, obstacles, and gates, fill each empty room with the shortest distance to its nearest gate.',
-        examples: [
-          {
-            input: 'grid = [\n  [2147483647,-1,0,2147483647],\n  [2147483647,2147483647,2147483647,-1],\n  [2147483647,-1,2147483647,-1],\n  [0,-1,2147483647,2147483647]\n]',
-            output: '[\n  [3,-1,0,1],\n  [2,2,1,-1],\n  [1,-1,2,-1],\n  [0,-1,3,4]\n]',
-            explanation: 'Empty land cells are filled with the shortest distance to their nearest treasure chest (value 0).'
-          },
-          {
-            input: 'grid = [\n  [0,-1],\n  [2147483647,2147483647]\n]',
-            output: '[\n  [0,-1],\n  [1,2]\n]',
-            explanation: 'Starting from the chest at (0,0), distance increases by 1 for adjacent empty rooms.'
-          }
-        ],
-        optimal: {
-          idea: 'Enqueue all treasure chests (0) into a multi-source BFS queue, then expand level by level to compute the shortest distance to every empty land cell.',
-          code: `class Solution {
-    public void islandsAndTreasure(int[][] grid) {
-        int n = grid.length;
-        int m = grid[0].length;
-
-        Queue<int[]> queue = new LinkedList<>(); // : O(N * M) queue space
-
-        for (int i = 0; i < n; i++) { // : O(N) loop rows
-            for (int j = 0; j < m; j++) { // : O(M) loop cols
-                if (grid[i][j] == 0) {
-                    queue.offer(new int[] {i, j}); // : enqueue all treasure chests
-                }
-            }
-        }
-
-        while (!queue.isEmpty()) { // : multi-source BFS traversal
-            int cell[] = queue.poll();
-            int row = cell[0];
-            int col = cell[1];
-
-            int dRow[] = {1, -1, 0, 0};
-            int dCol[] = {0, 0, -1, 1};
-
-            for (int i = 0; i < 4; i++) { // : explore 4 adjacent directions
-                int newRow = row + dRow[i];
-                int newCol = col + dCol[i];
-
-                if (newRow >= 0 && newRow < n && newCol >= 0 && newCol < m && grid[newRow][newCol] == Integer.MAX_VALUE) {
-                    grid[newRow][newCol] = grid[row][col] + 1; // : update shortest distance
-
-                    queue.offer(new int[] {newRow, newCol});
-                }
-            }
-        }    
-    }
-}`,
-          time: 'O(N * M)',
-          timeDesc: 'O(N * M) visits each cell at most once.',
-          space: 'O(N * M)',
-          spaceDesc: 'O(N * M) queue space in worst case.'
-        }
-      },
-      {
-        id: 'pacific-atlantic-water-flow',
-        title: 'Pacific Atlantic Water Flow',
-        difficulty: 'Medium',
-        leetcodeUrl: 'https://leetcode.com/problems/pacific-atlantic-water-flow/description/',
-        image: null,
-        definition: 'Find all grid coordinates from which rain water can flow 4-directionally downhill to reach both the Pacific and Atlantic oceans.',
-        examples: [
-          {
-            input: 'heights = [\n  [1,2,2,3,5],\n  [3,2,3,4,4],\n  [2,4,5,3,1],\n  [6,7,1,4,5],\n  [5,1,1,2,4]\n]',
-            output: '[[0,4],[1,3],[1,4],[2,2],[3,0],[3,1],[4,0]]',
-            explanation: 'Water from these coordinates can flow uphill to both Pacific (top or left) and Atlantic (bottom or right).'
-          },
-          {
-            input: 'heights = [[1]]',
-            output: '[[0,0]]',
-            explanation: 'The single cell touches both oceans directly.'
-          }
-        ],
-        optimal: {
-          idea: 'Run reverse multi-source BFS from ocean borders inland to cells of equal or greater height, then collect cells visited from both oceans.',
-          code: `class Solution {
-    public List<List<Integer>> pacificAtlantic(int[][] heights) {
-        int n = heights.length;
-        int m = heights[0].length;
-
-        boolean[][] pacific = new boolean[n][m]; // : O(N * M) visited pacific
-        boolean[][] atlantic = new boolean[n][m]; // : O(N * M) visited atlantic
-
-        Queue<int[]> pQueue = new LinkedList<>(); // : O(N * M) queue space
-        Queue<int[]> aQueue = new LinkedList<>(); // : O(N * M) queue space
-
-        // Pacific: top and left borders
-        // Atlantic: bottom and right borders
-        for (int i = 0; i < n; i++) { // : O(N) left and right borders
-            addCell(pQueue, pacific, i, 0);
-            addCell(aQueue, atlantic, i, m - 1);
-        }
-
-        for (int j = 0; j < m; j++) { // : O(M) top and bottom borders
-            addCell(pQueue, pacific, 0, j);
-            addCell(aQueue, atlantic, n - 1, j);
-        }
-
-        bfs(heights, pQueue, pacific); // : multi-source BFS from Pacific
-        bfs(heights, aQueue, atlantic); // : multi-source BFS from Atlantic
-
-        List<List<Integer>> result = new ArrayList<>();
-
-        for (int i = 0; i < n; i++) { // : O(N) check overlap rows
-            for (int j = 0; j < m; j++) { // : O(M) check overlap cols
-                if (pacific[i][j] && atlantic[i][j]) {
-                    result.add(Arrays.asList(i, j));
-                }
-            }
-        }
-
-        return result;
-    }
-
-    private void addCell(Queue<int[]> queue, boolean[][] visited, int row, int col) {
-        if (!visited[row][col]) {
-            visited[row][col] = true;
-            queue.offer(new int[]{row, col});
-        }
-    }
-
-    private void bfs(int[][] heights, Queue<int[]> queue, boolean[][] visited) {
-        int n = heights.length;
-        int m = heights[0].length;
-
-        int[] dRow = {-1, 1, 0, 0};
-        int[] dCol = {0, 0, -1, 1};
-
-        while (!queue.isEmpty()) { // : reverse BFS traversal
-            int[] cell = queue.poll();
-            int row = cell[0];
-            int col = cell[1];
-
-            for (int k = 0; k < 4; k++) { // : 4-directional reverse flow
-                int newRow = row + dRow[k];
-                int newCol = col + dCol[k];
-
-                if (newRow >= 0 && newRow < n && newCol >= 0 && newCol < m && !visited[newRow][newCol] &&
-                    heights[newRow][newCol] >= heights[row][col]) {
-
-                    visited[newRow][newCol] = true;
-                    queue.offer(new int[]{newRow, newCol});
-                }
-            }
-        }
-    }
-}`,
-          time: 'O(N * M)',
-          timeDesc: 'O(N * M) each cell visited at most twice.',
-          space: 'O(N * M)',
-          spaceDesc: 'O(N * M) for ocean reachability matrices and queues.'
-        }
-      },
-      {
-        id: 'surrounded-regions',
-        title: 'Surrounded Regions',
-        difficulty: 'Medium',
-        leetcodeUrl: 'https://leetcode.com/problems/surrounded-regions/description/',
-        image: null,
-        definition: 'Given an m x n board of \'X\' and \'O\', capture all \'O\' regions completely surrounded by \'X\' by flipping them to \'X\'.',
-        examples: [
-          {
-            input: 'board = [\n  ["X","X","X","X"],\n  ["X","O","O","X"],\n  ["X","X","O","X"],\n  ["X","O","X","X"]\n]',
-            output: '[\n  ["X","X","X","X"],\n  ["X","X","X","X"],\n  ["X","X","X","X"],\n  ["X","O","X","X"]\n]',
-            explanation: 'Notice that an \'O\' should not be flipped if it is on the border, or if it is connected to an \'O\' on the border. The bottom \'O\' connects to the border so it stays \'O\'.'
-          },
-          {
-            input: 'board = [["X"]]',
-            output: '[["X"]]',
-            explanation: 'A single cell with \'X\' remains unchanged.'
-          }
-        ],
-        optimal: {
-          idea: 'Run BFS from all border \'O\' cells to mark safe boundary regions with \'#\'. Then convert remaining \'O\'s to \'X\' and restore \'#\' back to \'O\'.',
-          code: `class Solution {
-    public void solve(char[][] board) {
-        if (board == null || board.length == 0 || board[0].length == 0) {
-            return;
-        }
-
-        int n = board.length;
-        int m = board[0].length;
-
-        Queue<int[]> queue = new LinkedList<>(); // : O(N * M) queue space
-
-        // First and last row
-        for (int j = 0; j < m; j++) { // : O(M) top and bottom border
-            if (board[0][j] == 'O') {
-                addCell(0, j, board, queue);
-            }
-
-            if (board[n - 1][j] == 'O') {
-                addCell(n - 1, j, board, queue);
-            }
-        }
-
-        // First and last column
-        for (int i = 0; i < n; i++) { // : O(N) left and right border
-            if (board[i][0] == 'O') {
-                addCell(i, 0, board, queue);
-            }
-
-            if (board[i][m - 1] == 'O') {
-                addCell(i, m - 1, board, queue);
-            }
-        }
-
-        // BFS from all boundary 'O's
-        bfs(board, queue); // : multi-source BFS mark safe boundary components
-
-        // Convert remaining 'O's to 'X' and '#' back to 'O'
-        for (int i = 0; i < n; i++) { // : O(N) flip grid rows
-            for (int j = 0; j < m; j++) { // : O(M) flip grid cols
-                if (board[i][j] == 'O') {
-                    board[i][j] = 'X';
-                } else if (board[i][j] == '#') {
-                    board[i][j] = 'O';
-                }
-            }
-        }
-    }
-
-    private void addCell(int row, int col, char[][] board, Queue<int[]> queue) {
-        board[row][col] = '#';
-        queue.offer(new int[]{row, col});
-    }
-
-    private void bfs(char[][] board, Queue<int[]> queue) {
-        int n = board.length;
-        int m = board[0].length;
-
-        int[] dRow = {-1, 0, 1, 0};
-        int[] dCol = {0, 1, 0, -1};
-
-        while (!queue.isEmpty()) { // : BFS traversal
-            int[] cell = queue.poll();
-            int row = cell[0];
-            int col = cell[1];
-
-            for (int k = 0; k < 4; k++) { // : 4-directional spread
-                int newRow = row + dRow[k];
-                int newCol = col + dCol[k];
-
-                if (newRow >= 0 && newRow < n && newCol >= 0 && newCol < m && board[newRow][newCol] == 'O') {
-                    // Mark before enqueueing to avoid duplicates
-                    board[newRow][newCol] = '#';
-                    queue.offer(new int[]{newRow, newCol});
-                }
-            }
-        }
-    }
-}`,
-          time: 'O(N * M)',
-          timeDesc: 'O(N * M) grid traversal and border BFS.',
-          space: 'O(N * M)',
-          spaceDesc: 'O(N * M) queue space for border BFS.'
-        }
-      },
-      {
-        id: 'course-schedule',
-        title: 'Course Schedule',
-        difficulty: 'Medium',
-        leetcodeUrl: 'https://leetcode.com/problems/course-schedule/description/',
-        youtubeUrl: 'https://www.youtube.com/watch?v=Oa4Srx9mDqs',
-        image: null,
-        definition: 'Given numCourses and prerequisite pairs [a, b], determine if it is possible to finish all courses without cyclic dependencies.',
-        examples: [
-          {
-            input: 'numCourses = 2, prerequisites = [[1,0]]',
-            output: 'true',
-            explanation: 'To take course 1 you must finish course 0. So you can take 0 then 1.'
-          },
-          {
-            input: 'numCourses = 2, prerequisites = [[1,0],[0,1]]',
-            output: 'false',
-            explanation: 'To take course 1 you need 0, and to take 0 you need 1, creating a cyclic dependency.'
-          }
-        ],
-        optimal: {
-          idea: 'Use Kahn algorithm (BFS topological sort): enqueue courses with in-degree 0 and decrement dependent courses. If total processed equals numCourses, no cycle exists.',
-          code: `class Solution {
-    public boolean canFinish(int numCourses, int[][] prerequisites) {
-        List<List<Integer>> adj = new ArrayList<>(); // : O(V + E) adjacency list
-
-        for (int i = 0; i < numCourses; i++) { // : O(V) initialize graph nodes
-            adj.add(new ArrayList<>());
-        }
-
-        for (int edge[] : prerequisites) { // : O(E) build directed edges
-            int course = edge[0];
-            int prerequisite = edge[1];
-
-            adj.get(prerequisite).add(course);  // prerequisite -> course
-        }
-
-        int indegree[] = new int[numCourses]; // : O(V) in-degree array
-        for (int i = 0; i < numCourses; i++) { // : O(V + E) calculate in-degrees
-            for (int neighbor : adj.get(i)) {
-                indegree[neighbor]++;
-            }
-        }
-
-        Queue<Integer> queue = new LinkedList<>(); // : O(V) BFS queue
-        for (int i = 0; i < numCourses; i++) { // : O(V) find zero in-degree sources
-            if (indegree[i] == 0) {
-                queue.offer(i);
-            }
-        }
-
-        int count = 0;
-        while (!queue.isEmpty()) { // : Kahn algorithm BFS processing
-            int curr = queue.poll();
-            count++;
-
-            for (int neighbor : adj.get(curr)) { // : decrement dependent courses
-                indegree[neighbor]--;
-
-                if (indegree[neighbor] == 0) {
-                    queue.offer(neighbor);
-                }
-            }
-        }
-
-        return count == numCourses;
-    }
-}`,
-          time: 'O(V + E)',
-          timeDesc: 'O(V + E) building graph and Kahn BFS.',
-          space: 'O(V + E)',
-          spaceDesc: 'O(V + E) for adjacency list, in-degree array, and queue.'
-        }
-      },
-      {
-        id: 'course-schedule-ii',
-        title: 'Course Schedule II',
-        difficulty: 'Medium',
-        leetcodeUrl: 'https://leetcode.com/problems/course-schedule-ii/description/',
-        image: null,
-        definition: 'Given numCourses and prerequisites, return a valid topological ordering of courses to finish all of them, or empty array if impossible.',
-        examples: [
-          {
-            input: 'numCourses = 2, prerequisites = [[1,0]]',
-            output: '[0,1]',
-            explanation: 'To take course 1 you must have finished course 0. So the correct course order is [0,1].'
-          },
-          {
-            input: 'numCourses = 4, prerequisites = [[1,0],[2,0],[3,1],[3,2]]',
-            output: '[0,2,1,3]',
-            explanation: 'There are multiple valid orderings. Both [0,1,2,3] and [0,2,1,3] are valid topological orders.'
-          },
-          {
-            input: 'numCourses = 1, prerequisites = []',
-            output: '[0]',
-            explanation: 'There is only one course with no prerequisites.'
-          }
-        ],
-        optimal: {
-          idea: 'Use Kahn algorithm to find a valid course ordering. Enqueue in-degree 0 courses and record them into the order array. Return an empty array if a cycle is detected.',
-          code: `class Solution {
-    public int[] findOrder(int numCourses, int[][] prerequisites) {
-        List<List<Integer>> adj = new ArrayList<>(); // : O(V + E) adjacency list
-        for (int i = 0; i < numCourses; i++) { // : O(V) initialize nodes
-            adj.add(new ArrayList<>());
-        }
-
-        for (int edge[] : prerequisites) { // : O(E) build directed edges
-            int course = edge[0];
-            int prerequisite = edge[1];
-
-            // prerequisite -> course
-            adj.get(prerequisite).add(course);
-        }
-
-        int indegree[] = new int[numCourses]; // : O(V) in-degree array
-        for (int i = 0; i < numCourses; i++) { // : O(V + E) compute in-degrees
-            for (int neighbour : adj.get(i)) {
-                indegree[neighbour]++;
-            }
-        }
-
-        Queue<Integer> queue = new LinkedList<>(); // : O(V) BFS queue
-        for (int i = 0; i < numCourses; i++) { // : O(V) find zero in-degree sources
-            if (indegree[i] == 0) {
-                queue.offer(i);
-            }
-        }
-
-        int order[] = new int[numCourses]; // : O(V) topological ordering output
-        int index = 0;
-        
-        while (!queue.isEmpty()) { // : Kahn algorithm BFS processing
-            int curr = queue.poll();
-            order[index] = curr;
-            index++;
-
-            for (int neighbour : adj.get(curr)) { // : decrement dependent courses
-                indegree[neighbour]--;
-                if (indegree[neighbour] == 0) {
-                    queue.offer(neighbour);
-                }
-            }
-        }
-
-        // cycle exists
-        if (index != numCourses) {
-            return new int[]{};
-        }
-
-        return order;
-    }
-}`,
-          time: 'O(V + E)',
-          timeDesc: 'O(V + E) building graph and Kahn BFS.',
-          space: 'O(V + E)',
-          spaceDesc: 'O(V + E) for adjacency list, in-degree array, and order array.'
         }
       },
       {
@@ -925,10 +574,513 @@ export const graphs = {
         }
       },
       {
+        id: 'course-schedule',
+        title: 'Course Schedule',
+        difficulty: 'Medium',
+        leetcodeUrl: 'https://leetcode.com/problems/course-schedule/description/',
+        youtubeUrl: 'https://www.youtube.com/watch?v=Oa4Srx9mDqs',
+        image: null,
+        definition: 'Given numCourses and prerequisite pairs [a, b], determine if it is possible to finish all courses without cyclic dependencies.',
+        examples: [
+          {
+            input: 'numCourses = 2, prerequisites = [[1,0]]',
+            output: 'true',
+            explanation: 'To take course 1 you must finish course 0. So you can take 0 then 1.'
+          },
+          {
+            input: 'numCourses = 2, prerequisites = [[1,0],[0,1]]',
+            output: 'false',
+            explanation: 'To take course 1 you need 0, and to take 0 you need 1, creating a cyclic dependency.'
+          }
+        ],
+        optimal: {
+          idea: 'Use Kahn algorithm (BFS topological sort): enqueue courses with in-degree 0 and decrement dependent courses. If total processed equals numCourses, no cycle exists.',
+          code: `class Solution {
+    public boolean canFinish(int numCourses, int[][] prerequisites) {
+        List<List<Integer>> adj = new ArrayList<>();
+        int indegree[] = new int[numCourses];
+
+        for(int i=0; i<numCourses; i++){
+            adj.add(new ArrayList<>());
+        }
+
+        for(int edge[] : prerequisites){
+            int course = edge[0];
+            int prerequisite = edge[1];
+
+            adj.get(prerequisite).add(course);
+            indegree[course]++;
+        }
+
+        Queue<Integer> queue = new LinkedList<>();
+        for(int i=0; i<numCourses; i++){
+            if(indegree[i] == 0){
+                queue.offer(i);
+            }
+        }
+
+        int count = 0;
+        while(!queue.isEmpty()){
+            int curr = queue.poll();
+            count++;
+
+            for(int neighbor : adj.get(curr)){
+                indegree[neighbor]--;
+
+                if(indegree[neighbor] == 0){
+                    queue.offer(neighbor);
+                }
+            }
+        }
+
+        return count == numCourses;
+    }
+}`,
+          time: 'O(V + E)',
+          timeDesc: 'O(V + E) building graph and Kahn BFS.',
+          space: 'O(V + E)',
+          spaceDesc: 'O(V + E) for adjacency list, in-degree array, and queue.'
+        }
+      },
+      {
+        id: 'course-schedule-ii',
+        title: 'Course Schedule II',
+        difficulty: 'Medium',
+        leetcodeUrl: 'https://leetcode.com/problems/course-schedule-ii/description/',
+        image: null,
+        definition: 'Given numCourses and prerequisites, return a valid topological ordering of courses to finish all of them, or empty array if impossible.',
+        examples: [
+          {
+            input: 'numCourses = 2, prerequisites = [[1,0]]',
+            output: '[0,1]',
+            explanation: 'To take course 1 you must have finished course 0. So the correct course order is [0,1].'
+          },
+          {
+            input: 'numCourses = 4, prerequisites = [[1,0],[2,0],[3,1],[3,2]]',
+            output: '[0,2,1,3]',
+            explanation: 'There are multiple valid orderings. Both [0,1,2,3] and [0,2,1,3] are valid topological orders.'
+          },
+          {
+            input: 'numCourses = 1, prerequisites = []',
+            output: '[0]',
+            explanation: 'There is only one course with no prerequisites.'
+          }
+        ],
+        optimal: {
+          idea: 'Use Kahn algorithm to find a valid course ordering. Enqueue in-degree 0 courses and record them into the order array. Return an empty array if a cycle is detected.',
+          code: `class Solution {
+    public int[] findOrder(int numCourses, int[][] prerequisites) {
+        List<List<Integer>> adj = new ArrayList<>();
+        int indegree[] = new int[numCourses];
+
+        for(int i=0; i<numCourses; i++){
+            adj.add(new ArrayList<>());
+        }
+
+        for(int edge[] : prerequisites){
+            int course = edge[0];
+            int prerequisite = edge[1];
+
+            adj.get(prerequisite).add(course);
+            indegree[course]++;
+        }
+
+        Queue<Integer> queue = new LinkedList<>();
+        for(int i=0; i<numCourses; i++){
+            if(indegree[i] == 0){
+                queue.offer(i);
+            }
+        }
+
+        int order[] = new int[numCourses];
+        int count = 0;
+
+        while(!queue.isEmpty()){
+            int curr = queue.poll();
+            order[count] = curr;
+            count++;
+
+            for (int neighbour : adj.get(curr)) { // : decrement dependent courses
+                indegree[neighbour]--;
+                if (indegree[neighbour] == 0) {
+                    queue.offer(neighbour);
+                }
+            }
+        }
+
+        return (count == numCourses) ? order : new int[]{};
+    }
+}`,
+          time: 'O(V + E)',
+          timeDesc: 'O(V + E) building graph and Kahn BFS.',
+          space: 'O(V + E)',
+          spaceDesc: 'O(V + E) for adjacency list, in-degree array, and order array.'
+        }
+      },
+      {
+        id: 'alien-dictionary',
+        title: 'Alien Dictionary',
+        difficulty: 'Hard',
+        leetcodeUrl: 'https://neetcode.io/problems/foreign-dictionary/question?list=neetcode150',
+        image: null,
+        definition: 'Given a sorted dictionary of words in an alien language, derive a valid character ordering of its alphabet, or return "" if no valid ordering exists.',
+        examples: [
+          {
+            input: 'words = ["hrn","hrf","er","enn","rfnn"]',
+            output: '"hernf"',
+            explanation: 'Comparing adjacent words gives h < e < r < n < f.'
+          },
+          {
+            input: 'words = ["z","x"]',
+            output: '"zx"',
+            explanation: 'From "z" and "x", z comes before x.'
+          },
+          {
+            input: 'words = ["abc","ab"]',
+            output: '""',
+            explanation: 'Invalid prefix order because a longer word precedes its own prefix.'
+          }
+        ],
+        optimal: {
+          idea: 'Compare adjacent words at their first differing character to build a directed dependency graph, check for invalid prefix cases, and run Kahn algorithm (BFS topological sort) to derive the character order.',
+          code: `class Solution {
+    public String foreignDictionary(String[] words) {
+        List<Set<Integer>> adj = new ArrayList<>();
+        for(int i=0; i<26; i++){
+            adj.add(new HashSet<>());
+        }
+
+        boolean present[] = new boolean[26];
+        int uniqueCount = 0;
+
+        for(String word : words){
+            for(char ch : word.toCharArray()){
+                if(!present[ch - 'a']){
+                    present[ch - 'a'] = true;
+                    uniqueCount++;
+                }
+            }
+        }
+
+        for(int i=0; i<words.length -1; i++){
+            String word1 = words[i];
+            String word2 = words[i+1];
+
+            int len = Math.min(word1.length(), word2.length());
+            boolean found = false;
+
+            for(int j=0; j<len; j++){
+                char ch1 = word1.charAt(j);
+                char ch2 = word2.charAt(j);
+
+                if(ch1 != ch2){
+                    adj.get(ch1 - 'a').add(ch2 - 'a');
+                    found = true;
+                    break;
+                }
+            }
+
+            if(!found && word1.length() > word2.length()){
+                return "";
+            }
+        }
+
+        int indegree[] = new int[26];
+        for(int i=0; i<26; i++){
+            for(int neighbor : adj.get(i)){
+                indegree[neighbor]++;
+            }
+        }
+
+        Queue<Integer> queue = new LinkedList<>();
+        for(int i=0; i<26; i++){
+            if(present[i] && indegree[i] == 0){
+                queue.offer(i);
+            }
+        }
+
+        StringBuilder result = new StringBuilder();
+        while(!queue.isEmpty()){
+            int curr = queue.poll();
+            result.append((char)(curr + 'a'));
+
+            for(int neighbor : adj.get(curr)){
+                indegree[neighbor]--;
+
+                if (indegree[neighbor] == 0) {
+                    queue.offer(neighbor);
+                }
+            }
+        }
+
+        if (result.length() != uniqueCount) {
+            return "";
+        }
+
+        return result.toString();
+    }
+}`,
+          time: 'O(N * L)',
+          timeDesc: 'O(N * L) scanning characters across N words of average length L, plus O(V + E) Kahn BFS over at most 26 letters.',
+          space: 'O(1)',
+          spaceDesc: 'O(1) fixed-size 26-letter adjacency sets, in-degree array, and queue.'
+        }
+      },
+      {
+        id: 'rotting-oranges',
+        title: 'Rotting Oranges',
+        difficulty: 'Medium',
+        leetcodeUrl: 'https://leetcode.com/problems/rotting-oranges/description/',
+        image: null,
+        definition: 'Given a grid with empty cells, fresh oranges, and rotten oranges, return the minimum minutes until no fresh oranges remain, or -1 if impossible.',
+        examples: [
+          {
+            input: 'grid = [[2,1,1],[1,1,0],[0,1,1]]',
+            output: '4',
+            explanation: 'Oranges rot layer by layer each minute until all are rotten after 4 minutes.'
+          },
+          {
+            input: 'grid = [[2,1,1],[0,1,1],[1,0,1]]',
+            output: '-1',
+            explanation: 'The orange in the bottom left corner (row 2, col 0) is never reached because rotting cannot spread through empty cells.'
+          },
+          {
+            input: 'grid = [[0,2]]',
+            output: '0',
+            explanation: 'Since there are already 0 fresh oranges at minute 0, the answer is just 0.'
+          }
+        ],
+        optimal: {
+          idea: 'Count fresh oranges and push all rotten oranges to a BFS queue. Spread rotting layer by layer each minute until all reachable fresh oranges turn rotten.',
+          code: `class Solution {
+    public int orangesRotting(int[][] grid) {
+        int n = grid.length;
+        int m = grid[0].length;
+
+        Queue<int[]> queue = new LinkedList<>(); // : O(N * M) queue space
+
+        int fresh = 0;
+
+        for (int i = 0; i < n; i++) { // : O(N) loop rows
+            for (int j = 0; j < m; j++) { // : O(M) loop cols
+
+                if (grid[i][j] == 2) {
+                    queue.offer(new int[]{i, j});
+                } else if (grid[i][j] == 1) {
+                    fresh++;
+                }
+            }
+        }
+
+        int minutes = 0;
+
+        int dRow[] = {-1, 0, 1, 0};
+        int dCol[] = {0, 1, 0, -1};
+
+        while (!queue.isEmpty() && fresh > 0) { // : multi-source BFS levels
+            int size = queue.size();
+
+            for (int i = 0; i < size; i++) { // : process current minute batch
+                int cell[] = queue.poll();
+                int row = cell[0];
+                int col = cell[1];
+
+                for (int k = 0; k < 4; k++) { // : 4-directional spread
+                    int newRow = row + dRow[k];
+                    int newCol = col + dCol[k];
+
+                    if (newRow >= 0 && newRow < n && newCol >= 0 && newCol < m &&
+                       grid[newRow][newCol] == 1) {
+
+                        grid[newRow][newCol] = 2;
+                        fresh--;
+
+                        queue.offer(new int[]{newRow, newCol});
+                    }
+                }
+            }
+
+            minutes++;
+        }
+
+        return fresh == 0 ? minutes : -1;
+    }
+}`,
+          time: 'O(N * M)',
+          timeDesc: 'O(N * M) each cell processed at most once.',
+          space: 'O(N * M)',
+          spaceDesc: 'O(N * M) queue space for BFS.'
+        }
+      },
+      {
+        id: 'islands-and-treasure',
+        title: 'Islands and Treasure',
+        difficulty: 'Medium',
+        leetcodeUrl: 'https://neetcode.io/problems/islands-and-treasure',
+        image: null,
+        definition: 'Given an m x n grid of rooms, obstacles, and gates, fill each empty room with the shortest distance to its nearest gate.',
+        examples: [
+          {
+            input: 'grid = [\n  [2147483647,-1,0,2147483647],\n  [2147483647,2147483647,2147483647,-1],\n  [2147483647,-1,2147483647,-1],\n  [0,-1,2147483647,2147483647]\n]',
+            output: '[\n  [3,-1,0,1],\n  [2,2,1,-1],\n  [1,-1,2,-1],\n  [0,-1,3,4]\n]',
+            explanation: 'Empty land cells are filled with the shortest distance to their nearest treasure chest (value 0).'
+          },
+          {
+            input: 'grid = [\n  [0,-1],\n  [2147483647,2147483647]\n]',
+            output: '[\n  [0,-1],\n  [1,2]\n]',
+            explanation: 'Starting from the chest at (0,0), distance increases by 1 for adjacent empty rooms.'
+          }
+        ],
+        optimal: {
+          idea: 'Enqueue all treasure chests (0) into a multi-source BFS queue, then expand level by level to compute the shortest distance to every empty land cell.',
+          code: `class Solution {
+    public void islandsAndTreasure(int[][] grid) {
+        int n = grid.length;
+        int m = grid[0].length;
+
+        Queue<int[]> queue = new LinkedList<>(); // : O(N * M) queue space
+
+        for (int i = 0; i < n; i++) { // : O(N) loop rows
+            for (int j = 0; j < m; j++) { // : O(M) loop cols
+                if (grid[i][j] == 0) {
+                    queue.offer(new int[] {i, j}); // : enqueue all treasure chests
+                }
+            }
+        }
+
+        while (!queue.isEmpty()) { // : multi-source BFS traversal
+            int cell[] = queue.poll();
+            int row = cell[0];
+            int col = cell[1];
+
+            int dRow[] = {1, -1, 0, 0};
+            int dCol[] = {0, 0, -1, 1};
+
+            for (int i = 0; i < 4; i++) { // : explore 4 adjacent directions
+                int newRow = row + dRow[i];
+                int newCol = col + dCol[i];
+
+                if (newRow >= 0 && newRow < n && newCol >= 0 && newCol < m && grid[newRow][newCol] == Integer.MAX_VALUE) {
+                    grid[newRow][newCol] = grid[row][col] + 1; // : update shortest distance
+
+                    queue.offer(new int[] {newRow, newCol});
+                }
+            }
+        }    
+    }
+}`,
+          time: 'O(N * M)',
+          timeDesc: 'O(N * M) visits each cell at most once.',
+          space: 'O(N * M)',
+          spaceDesc: 'O(N * M) queue space in worst case.'
+        }
+      },
+      {
+        id: 'pacific-atlantic-water-flow',
+        title: 'Pacific Atlantic Water Flow',
+        difficulty: 'Medium',
+        leetcodeUrl: 'https://leetcode.com/problems/pacific-atlantic-water-flow/description/',
+        youtubeUrl: 'https://www.youtube.com/watch?v=t0C4MzNf-1o',
+        image: null,
+        definition: 'Find all grid coordinates from which rain water can flow 4-directionally downhill to reach both the Pacific and Atlantic oceans.',
+        examples: [
+          {
+            input: 'heights = [\n  [1,2,2,3,5],\n  [3,2,3,4,4],\n  [2,4,5,3,1],\n  [6,7,1,4,5],\n  [5,1,1,2,4]\n]',
+            output: '[[0,4],[1,3],[1,4],[2,2],[3,0],[3,1],[4,0]]',
+            explanation: 'Water from these coordinates can flow uphill to both Pacific (top or left) and Atlantic (bottom or right).'
+          },
+          {
+            input: 'heights = [[1]]',
+            output: '[[0,0]]',
+            explanation: 'The single cell touches both oceans directly.'
+          }
+        ],
+        optimal: {
+          idea: 'Run reverse multi-source BFS from ocean borders inland to cells of equal or greater height, then collect cells visited from both oceans.',
+          code: `class Solution {
+    public List<List<Integer>> pacificAtlantic(int[][] heights) {
+        int n = heights.length;
+        int m = heights[0].length;
+
+        boolean[][] pacific = new boolean[n][m]; // : O(N * M) visited pacific
+        boolean[][] atlantic = new boolean[n][m]; // : O(N * M) visited atlantic
+
+        Queue<int[]> pQueue = new LinkedList<>(); // : O(N * M) queue space
+        Queue<int[]> aQueue = new LinkedList<>(); // : O(N * M) queue space
+
+        // Pacific: top and left borders
+        // Atlantic: bottom and right borders
+        for (int i = 0; i < n; i++) { // : O(N) left and right borders
+            addCell(pQueue, pacific, i, 0);
+            addCell(aQueue, atlantic, i, m - 1);
+        }
+
+        for (int j = 0; j < m; j++) { // : O(M) top and bottom borders
+            addCell(pQueue, pacific, 0, j);
+            addCell(aQueue, atlantic, n - 1, j);
+        }
+
+        bfs(heights, pQueue, pacific); // : multi-source BFS from Pacific
+        bfs(heights, aQueue, atlantic); // : multi-source BFS from Atlantic
+
+        List<List<Integer>> result = new ArrayList<>();
+
+        for (int i = 0; i < n; i++) { // : O(N) check overlap rows
+            for (int j = 0; j < m; j++) { // : O(M) check overlap cols
+                if (pacific[i][j] && atlantic[i][j]) {
+                    result.add(Arrays.asList(i, j));
+                }
+            }
+        }
+
+        return result;
+    }
+
+    private void addCell(Queue<int[]> queue, boolean[][] visited, int row, int col) {
+        if (!visited[row][col]) {
+            visited[row][col] = true;
+            queue.offer(new int[]{row, col});
+        }
+    }
+
+    private void bfs(int[][] heights, Queue<int[]> queue, boolean[][] visited) {
+        int n = heights.length;
+        int m = heights[0].length;
+
+        int[] dRow = {-1, 1, 0, 0};
+        int[] dCol = {0, 0, -1, 1};
+
+        while (!queue.isEmpty()) { // : reverse BFS traversal
+            int[] cell = queue.poll();
+            int row = cell[0];
+            int col = cell[1];
+
+            for (int k = 0; k < 4; k++) { // : 4-directional reverse flow
+                int newRow = row + dRow[k];
+                int newCol = col + dCol[k];
+
+                if (newRow >= 0 && newRow < n && newCol >= 0 && newCol < m && !visited[newRow][newCol] &&
+                    heights[newRow][newCol] >= heights[row][col]) {
+
+                    visited[newRow][newCol] = true;
+                    queue.offer(new int[]{newRow, newCol});
+                }
+            }
+        }
+    }
+}`,
+          time: 'O(N * M)',
+          timeDesc: 'O(N * M) each cell visited at most twice.',
+          space: 'O(N * M)',
+          spaceDesc: 'O(N * M) for ocean reachability matrices and queues.'
+        }
+      },
+      {
         id: 'word-ladder',
         title: 'Word Ladder',
         difficulty: 'Hard',
         leetcodeUrl: 'https://leetcode.com/problems/word-ladder/description/',
+        youtubeUrl: 'https://www.youtube.com/watch?v=kFKcWYCUpBg',
         image: null,
         definition: 'Given beginWord, endWord, and wordList, return the minimum length of a transformation sequence changing one letter at a time, or 0 if impossible.',
         examples: [
@@ -1318,7 +1470,61 @@ export const graphs = {
           spaceDesc: 'O(N²) for visited matrix and priority queue.'
         }
       },
-      p('Alien Dictionary', 'Hard', 'Derive character order from a sorted alien dictionary.'),
-      p('Reconstruct Itinerary', 'Hard', 'Reconstruct a travel itinerary from flight tickets (Eulerian path).'),
+      {
+        id: 'reconstruct-itinerary',
+        title: 'Reconstruct Itinerary',
+        difficulty: 'Hard',
+        leetcodeUrl: 'https://leetcode.com/problems/reconstruct-itinerary/description/',
+        image: null,
+        definition: 'Given a list of airline tickets [from, to], reconstruct the itinerary in order starting from "JFK" using all tickets exactly once, returning the lexicographically smallest valid itinerary.',
+        examples: [
+          {
+            input: 'tickets = [["MUC","LHR"],["JFK","MUC"],["SFO","SJC"],["LHR","SFO"]]',
+            output: '["JFK","MUC","LHR","SFO","SJC"]',
+            explanation: 'There is only one valid path starting from "JFK" that uses all tickets once.'
+          },
+          {
+            input: 'tickets = [["JFK","SFO"],["JFK","ATL"],["SFO","ATL"],["ATL","JFK"],["ATL","SFO"]]',
+            output: '["JFK","ATL","JFK","SFO","ATL","SFO"]',
+            explanation: 'Both ["JFK","ATL","JFK","SFO","ATL","SFO"] and ["JFK","SFO","ATL","JFK","ATL","SFO"] are valid, and the former is lexicographically smaller.'
+          }
+        ],
+        optimal: {
+          idea: 'Build a directed adjacency map using a min-heap (PriorityQueue) per airport so destinations are visited in lexical order. Run Hierholzer DFS from "JFK", polling and exhausting outgoing edges before prepending each airport to the front of a LinkedList.',
+          code: `class Solution {
+    Map<String, PriorityQueue<String>> adj = new HashMap<>();
+    List<String> ans = new LinkedList<>();
+
+    public List<String> findItinerary(List<List<String>> tickets) {
+        for(List<String> ticket : tickets){
+            String u = ticket.get(0);
+            String v = ticket.get(1);
+
+            adj.putIfAbsent(u, new PriorityQueue<>());
+            adj.get(u).add(v);
+        }
+
+        dfs("JFK");
+
+        return ans;
+    }
+
+    public void dfs(String src){
+        PriorityQueue<String> pq = adj.get(src);
+
+        while(pq != null && !pq.isEmpty()){
+            String neighbor = pq.poll();
+            dfs(neighbor);
+        }
+
+        ans.addFirst(src);
+    } 
+}`,
+          time: 'O(E log E)',
+          timeDesc: 'O(E log E) inserting and polling E tickets in min-heaps, with O(E) DFS traversal.',
+          space: 'O(V + E)',
+          spaceDesc: 'O(V + E) for the adjacency map, priority queues, recursion stack, and result list.'
+        }
+      },
     ]
   };
