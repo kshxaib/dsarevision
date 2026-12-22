@@ -1,11 +1,13 @@
 import { useState, useEffect } from 'react';
-import { Lock, ChevronRight } from 'lucide-react';
+import { Lock, ChevronRight, RotateCcw } from 'lucide-react';
 
 export default function AppSidebar({
   currentView = 'dsa-patterns',
   onNavigate,
   onOpenCommand,
   onLock,
+  onResetRevised,
+  revisedCount = 0,
   isOpen = false,
   onClose,
 }) {
@@ -319,17 +321,35 @@ export default function AppSidebar({
           </div>
         </nav>
 
-        {/* 5. Niche Vault Lock Ka Button */}
-        {onLock && (
-          <div className="border-x-sidebar-border border-t border-t-sidebar-border border-b-sidebar-border p-2 shrink-0 bg-sidebar flex items-center justify-start">
-            <button
-              onClick={onLock}
-              title="Lock Vault"
-              aria-label="Lock Vault"
-              className="rounded-md text-sidebar-foreground/80 hover:text-sidebar-accent-foreground flex items-center justify-center size-9 hover:bg-sidebar-accent cursor-pointer transition-colors"
-            >
-              <Lock className="size-4 text-muted-foreground hover:text-foreground" />
-            </button>
+        {/* 5. Niche Footer Actions (Lock Vault + Global Reset Revised) */}
+        {(onLock || onResetRevised) && (
+          <div className="border-x-sidebar-border border-t border-t-sidebar-border border-b-sidebar-border p-2 shrink-0 bg-sidebar flex items-center justify-between gap-2">
+            {onLock && (
+              <button
+                onClick={onLock}
+                title="Lock Vault"
+                aria-label="Lock Vault"
+                className="rounded-md text-sidebar-foreground/80 hover:text-sidebar-accent-foreground flex items-center justify-center size-9 hover:bg-sidebar-accent cursor-pointer transition-colors shrink-0"
+              >
+                <Lock className="size-4 text-muted-foreground hover:text-foreground" />
+              </button>
+            )}
+            {onResetRevised && (
+              <button
+                onClick={onResetRevised}
+                disabled={revisedCount === 0}
+                title="Clear all Mark as Revised checks"
+                aria-label="Clear all Mark as Revised checks"
+                className={`rounded-md text-xs flex items-center gap-1.5 px-2.5 h-9 transition-colors ${
+                  revisedCount === 0
+                    ? 'text-muted-foreground/40 cursor-not-allowed'
+                    : 'text-sidebar-foreground/80 hover:text-rose-400 hover:bg-sidebar-accent cursor-pointer'
+                }`}
+              >
+                <RotateCcw className="size-3.5 shrink-0" />
+                <span>Reset Revised{revisedCount > 0 ? ` (${revisedCount})` : ''}</span>
+              </button>
+            )}
           </div>
         )}
         </aside>

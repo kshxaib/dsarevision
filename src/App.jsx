@@ -132,6 +132,7 @@ export default function App() {
     () => resolveInitialState().vaultSubjectId
   );
   const [commandOpen, setCommandOpen] = useState(false);
+  const [showResetConfirm, setShowResetConfirm] = useState(false);
 
   // Authentication gate state
   const [isAuthenticated, setIsAuthenticated] = useState(() => {
@@ -209,6 +210,26 @@ export default function App() {
       }
       return next;
     });
+  };
+
+  // Open custom reset confirmation modal
+  const handleResetAllRevised = () => {
+    const total = revisedProblems.size + revisedVaultQuestions.size;
+    if (total === 0) return;
+    setShowResetConfirm(true);
+  };
+
+  // Actually clear all revised marks globally
+  const confirmResetAllRevised = () => {
+    setRevisedProblems(new Set());
+    setRevisedVaultQuestions(new Set());
+    try {
+      localStorage.removeItem('dsa_revised_problems');
+      localStorage.removeItem('vault_revised_questions');
+    } catch (e) {
+      console.error('Failed to clear localStorage', e);
+    }
+    setShowResetConfirm(false);
   };
 
   // Dynamic Statistics
@@ -506,6 +527,42 @@ export default function App() {
           <PasswordGate onAuthenticated={() => setIsAuthenticated(true)} />
         )}
 
+        {/* Custom Reset Revised Confirmation Modal */}
+        {showResetConfirm && (
+          <div
+            className="fixed inset-0 z-[100] flex items-center justify-center bg-black/60 backdrop-blur-xs p-4"
+            onClick={() => setShowResetConfirm(false)}
+          >
+            <div
+              className="w-full max-w-sm rounded-xl border border-border bg-card p-5 shadow-2xl space-y-4"
+              onClick={(e) => e.stopPropagation()}
+            >
+              <div className="space-y-1.5">
+                <h2 className="text-sm font-semibold text-foreground">Reset Revised Checks</h2>
+                <p className="text-xs text-muted-foreground leading-relaxed">
+                  Clear all {revisedProblems.size + revisedVaultQuestions.size} &ldquo;Mark as Revised&rdquo; checks?
+                </p>
+              </div>
+              <div className="flex items-center justify-end gap-2">
+                <button
+                  type="button"
+                  onClick={() => setShowResetConfirm(false)}
+                  className="px-3 py-1.5 rounded-md text-xs font-medium border border-border bg-background text-foreground hover:bg-accent cursor-pointer transition-colors"
+                >
+                  Cancel
+                </button>
+                <button
+                  type="button"
+                  onClick={confirmResetAllRevised}
+                  className="px-3 py-1.5 rounded-md text-xs font-medium bg-rose-500 text-white hover:bg-rose-600 cursor-pointer transition-colors"
+                >
+                  Clear All
+                </button>
+              </div>
+            </div>
+          </div>
+        )}
+
         <div
           className={`flex min-h-screen transition-all duration-300 ${
             !isAuthenticated
@@ -521,6 +578,8 @@ export default function App() {
             onNavigate={handleNavigate}
             onOpenCommand={() => setCommandOpen(true)}
             onLock={handleLock}
+            onResetRevised={handleResetAllRevised}
+            revisedCount={revisedProblems.size + revisedVaultQuestions.size}
             isOpen={sidebarOpen}
             onClose={() => setSidebarOpen(false)}
           />
